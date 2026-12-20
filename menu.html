@@ -49,7 +49,7 @@ img{display:block}
 .st b{width:7px;height:7px;border-radius:50%;background:var(--bad)}.st.on b{background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .hsp{flex:1;min-width:0}
 .ibtn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--gold2)}
-.ibtn svg{width:18px}
+.ibtn svg{width:18px}.ibtn[hidden]{display:none}[dir=ltr] #backSite svg{transform:scaleX(-1)}
 .srch{display:none;padding:0 14px 10px}.srch.on{display:block}
 .srch input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;outline:0;font-size:15px}
 .cats{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
@@ -218,7 +218,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:5px}
 <div id="app">
   <header class="hd">
     <div class="hrow">
-      <div class="logo ruq nmA" id="logo">الشركسي</div>
+      <a class="ibtn" id="backSite" href="index.html#/" hidden aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></a><div class="logo ruq nmA" id="logo">الشركسي</div>
       <div class="hsp"><span class="st" id="st"><b></b><span></span></span></div>
       <button class="ibtn" id="sBtn" aria-label="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
       <button class="ibtn" id="lang">EN</button>
@@ -255,12 +255,13 @@ label{font-size:13px;color:var(--mut);display:grid;gap:5px}
 <script>
 (()=>{
 const KEY='elsharksy_menu_v2',PASS='1234',SELLER='201000000000',IMG='img/';
+const SALES=true; // demo only: set false in a client's copy (turns off the sales page and its login shortcut)
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,8);
 const low=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
 if(low)document.documentElement.classList.add('lite');
-const P=new URLSearchParams(location.search),TABLE=(P.get('t')||'').replace(/\D/g,'').slice(0,3);
+const P=new URLSearchParams(location.search),FROM=P.get('from')==='site',TABLE=(P.get('t')||'').replace(/\D/g,'').slice(0,3);
 
 /* ---------- data ---------- */
 function DEF(){
@@ -468,7 +469,7 @@ $('#wifiBtn').onclick=()=>{const v=$('#wifiV');v.classList.toggle('on');if(v.cla
 /* ---------- cover ---------- */
 function cover(){
   const c=$('#cover');
-  if(sessionStorage.getItem('els_cv')||P.has('nocover')){c.classList.add('gone');return}
+  if(sessionStorage.getItem('els_cv')||P.has('nocover')||FROM){c.classList.add('gone');return}
   if(TABLE){$('#cvTable').hidden=false;$('#cvTable').textContent=`${t('table')} ${TABLE} · ${t('welcome')}`}
   let done=false;c.addEventListener('click',()=>{if(done)return;done=true;sessionStorage.setItem('els_cv','1');c.classList.add('open');setTimeout(()=>c.classList.add('fade'),650);setTimeout(()=>c.classList.add('gone'),1150)});
 }
@@ -498,7 +499,7 @@ $('#sm').addEventListener('click',e=>{
   if(e.target.closest('[data-try]')){$('#sm').classList.remove('on');authed=true;sessionStorage.setItem('els_auth','1');openAdm()}
   if(e.target.closest('[data-hh]')){hhForce=!hhForce;if(hhForce)D.hh.on=1;renderAll();$('#sm').classList.remove('on');window.scrollTo(0,0);toast(hhForce?'الهابي آور شغال للتجربة 🔥':'رجع عادي')}
 });
-let lp;const lg=$('#logo'),lpStart=()=>{clearTimeout(lp);lp=setTimeout(openSales,900)},lpEnd=()=>clearTimeout(lp);
+let lp;const lg=$('#logo'),lpStart=()=>{if(!SALES)return;clearTimeout(lp);lp=setTimeout(openSales,900)},lpEnd=()=>clearTimeout(lp);
 lg.addEventListener('touchstart',lpStart,{passive:true});lg.addEventListener('touchend',lpEnd);lg.addEventListener('touchmove',lpEnd,{passive:true});
 lg.addEventListener('mousedown',lpStart);lg.addEventListener('mouseup',lpEnd);lg.addEventListener('contextmenu',e=>e.preventDefault());
 
@@ -540,7 +541,9 @@ $('#admB').addEventListener('input',e=>{if(!e.target.matches('input.p'))return;c
 $('#admB').addEventListener('change',e=>{if(e.target.matches('input.p'))toast('السعر اتغيّر ✓');if(e.target.matches('.bsel')){const it=D.items.find(x=>x.id===e.target.closest('.ar').dataset.id);it.b=e.target.value;refresh();toast()}});
 
 renderAll();cover();
-if(P.has('demo'))openSales();
+if(FROM)$('#backSite').hidden=false;
+if(P.has('admin'))openAdm();
+if(SALES&&P.has('demo'))openSales();
 let wasHH=hhActive();
 setInterval(()=>{renderInfo();const now=hhActive();if(now!==wasHH){wasHH=now;renderAll()}else renderHH()},60000);
 })();
