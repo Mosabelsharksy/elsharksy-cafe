@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090c11">
+<title>الصفوة موتورز | SAFWA MOTORS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090c11;--bg2:#10151d;--card:#141a24;--line:#232c3b;--acc:#e63946;--acc2:#ff6b75;--txt:#eef1f6;--mut:#8b96a8;--ok:#3ddc84;--warn:#ffb020;--bad:#ff5a5f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:Cairo,Tahoma,sans-serif;overflow-x:hidden;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+.lz{font-family:Lalezar,Cairo,sans-serif;font-weight:400}
+#app{max-width:520px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:84px}
+@media(min-width:700px){body{background:#04060a}#app{background:var(--bg);box-shadow:0 0 0 1px var(--line),0 30px 80px #000}}
+.view{display:none}.view.on{display:block;animation:vin .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .back{width:38px;height:38px;border-radius:12px;background:var(--card);display:grid;place-items:center}
+.top .back svg{width:20px}.top h1{font-size:24px;flex:1;line-height:1.2}
+.pad{padding:16px}
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:22px 16px 0;text-align:center;background:radial-gradient(120% 80% at 50% 0,#1a2232,transparent 70%)}
+.logo{font-size:44px;line-height:1.1;letter-spacing:0}
+.logo em{font-style:normal;color:var(--acc)}
+.lat{direction:ltr;letter-spacing:9px;font-size:11px;font-weight:700;color:var(--mut);margin-top:4px}
+.hello{margin:14px 0 0;font-size:17px;line-height:1.7}.hello b{color:var(--acc2)}
+.road{position:relative;height:150px;margin:6px -16px 0;overflow:hidden}
+.road:after{content:"";position:absolute;left:0;right:0;bottom:22px;height:4px;background:repeating-linear-gradient(90deg,#39455a 0 26px,transparent 26px 56px);animation:rd 1s linear infinite}
+@keyframes rd{to{background-position:-56px 0}}
+.road .car{position:absolute;bottom:20px;left:50%;width:230px;margin-left:-115px;animation:drive 1.6s cubic-bezier(.15,.9,.25,1) both}
+@keyframes drive{from{transform:translateX(-130%)}}
+.beam{position:absolute;bottom:50px;left:calc(50% + 100px);width:190px;height:44px;background:linear-gradient(90deg,rgba(255,244,200,.55),transparent);clip-path:polygon(0 35%,100% 0,100% 100%,0 65%);opacity:0;animation:beam .6s steps(1) 1.5s forwards}
+@keyframes beam{0%{opacity:0}30%{opacity:1}45%{opacity:.2}60%{opacity:1}100%{opacity:1}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--acc2)}.stat span{font-size:11px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 8px}
+.tile{position:relative;display:block;border-radius:20px;padding:16px;min-height:118px;background:var(--card);border:1px solid var(--line);transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile.wide{grid-column:span 2;background:linear-gradient(120deg,#2a1218,#14181f);border-color:#4a1f28;min-height:96px}
+.tile .ti{width:42px;height:42px;border-radius:13px;background:#1d2533;color:var(--acc2);display:grid;place-items:center}
+.tile .ti svg{width:24px;height:24px}
+.tile h3{font-size:22px;margin-top:10px;line-height:1.2}.tile p{font-size:12px;color:var(--mut);margin-top:2px}
+.tile .go{position:absolute;left:14px;top:16px;color:var(--acc2);font-size:18px}
+.sec-t{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 0}.sec-t h2{font-size:24px}.sec-t a{font-size:13px;color:var(--acc2)}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;scroll-snap-type:x mandatory}.strip::-webkit-scrollbar{display:none}
+.strip .cc{flex:0 0 220px;scroll-snap-align:start}
+.homefoot{text-align:center;padding:22px 16px 6px;color:var(--mut);font-size:12px}.homefoot button{color:var(--acc2);text-decoration:underline;font-size:12px;margin-top:6px}
+/* cars */
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.search input{flex:1;background:none;border:0;outline:0;font-size:15px;min-width:0}.search svg{width:18px;opacity:.6}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 15px;border-radius:30px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.filt{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 16px}
+.filt label{font-size:12px;color:var(--mut);display:grid;gap:4px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;outline:0;font-size:14px;width:100%;color-scheme:dark}.f:focus{border-color:var(--acc)}
+.count{padding:6px 16px;font-size:13px;color:var(--mut)}
+.grid{display:grid;gap:14px;padding:6px 16px 10px}
+.cc{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:right;transition:transform .15s;position:relative}
+.cc:active{transform:scale(.98)}
+.cp{height:128px;display:grid;place-items:end center;background:radial-gradient(90% 100% at 50% 100%,var(--cg,#26324a),#0d1118);padding-bottom:8px}
+.cp svg{width:78%}
+.cb{padding:12px 14px 14px}.cn{font-weight:900;font-size:17px}.cm{font-size:12px;color:var(--mut);margin-top:2px}
+.cpr{margin-top:8px;font-size:20px;font-weight:900;color:var(--acc2)}.cpr small{font-size:11px;color:var(--mut);font-weight:400}
+.cmo{font-size:12px;color:var(--mut);margin-top:2px}.cmo b{color:var(--txt)}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;background:#0008;border:1px solid var(--line)}
+.tag.pin{background:var(--acc);border-color:var(--acc);color:#fff}
+.tag.res{background:var(--warn);color:#241800;border-color:var(--warn)}
+.tag.sold{background:var(--bad);color:#fff;border-color:var(--bad)}
+.cc.sold .cp,.cc.sold .cb{opacity:.45}
+.empty{text-align:center;color:var(--mut);padding:30px}
+/* detail */
+.dp{height:210px;display:grid;place-items:end center;background:radial-gradient(90% 100% at 50% 100%,var(--cg,#26324a),#0d1118);padding-bottom:12px}
+.dp svg{width:84%;animation:pop .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:translateX(-30px) scale(.9);opacity:0}}
+.dh{padding:16px}.dh h2{font-size:28px;line-height:1.2}.dh .pr{font-size:30px;font-weight:900;color:var(--acc2);margin-top:6px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.sp small{display:block;color:var(--mut);font-size:11px}.sp b{font-size:15px}
+.dnote{margin:14px 16px 0;color:var(--mut);line-height:1.8;font-size:14px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 18px;border-radius:15px;font-weight:700;font-size:15px;text-align:center}
+.b1{background:var(--acc);color:#fff;box-shadow:0 4px 0 #8f1823}.b1:active{transform:translateY(3px);box-shadow:0 1px 0 #8f1823}
+.b2{border:1.5px solid var(--acc);color:var(--acc2)}
+.b3{background:#1f9d55;color:#fff;box-shadow:0 4px 0 #136b39}
+.full{width:100%;grid-column:1/-1}.sm{padding:8px 14px;font-size:13px;border-radius:12px}
+/* forms/calc */
+form{display:grid;gap:12px}label{font-size:13px;color:var(--mut);display:grid;gap:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lead{color:var(--mut);font-size:14px;margin-bottom:14px;line-height:1.7}
+.res-box{margin-top:16px;border-radius:22px;padding:18px;background:linear-gradient(130deg,#2a1218,#141a24);border:1px solid #4a1f28;text-align:center}
+.res-box small{color:var(--mut);display:block;font-size:12px}.res-box .big{font-size:38px;font-weight:900;color:var(--acc2);line-height:1.2}
+.res-box .sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;font-size:12px;color:var(--mut)}.res-box .sub b{display:block;color:var(--txt);font-size:15px}
+input[type=range]{accent-color:var(--acc);width:100%}
+.note{font-size:12px;color:var(--mut);text-align:center;line-height:1.7;margin-top:8px}
+/* place */
+.ic{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.ic svg{flex:0 0 22px;height:22px;color:var(--acc2)}.ic small{display:block;color:var(--mut);font-size:12px}
+.mapc{position:relative;height:150px;border-radius:20px;overflow:hidden;background:#0d1219;border:1px solid var(--line);display:block}
+.mapc span{position:absolute;bottom:10px;right:12px;background:var(--acc);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}.acts .btn{padding:12px 6px}
+/* nav */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#090c11;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav .in{max-width:520px;margin:0 auto;display:flex;justify-content:space-around}
+nav a{display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--mut);padding:4px 10px;border-radius:12px;position:relative}
+nav a svg{width:23px;height:23px}nav a.on{color:#fff}
+nav a.on:after{content:"";position:absolute;top:-7px;width:22px;height:3px;border-radius:3px;background:var(--acc)}
+/* admin */
+.adm{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.adm.show{transform:none}
+.adm .wrapA{max-width:520px;margin:0 auto}
+.ahead{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}.ahead b{font-size:22px}
+.x{width:38px;height:38px;border-radius:12px;background:var(--card);font-size:18px}
+.abody{padding:16px 16px 60px}
+.tabs{display:flex;gap:6px;background:var(--card);padding:4px;border-radius:14px;margin-bottom:16px}
+.tabs button{flex:1;padding:9px 4px;border-radius:10px;font-size:13px;color:var(--mut)}.tabs button.on{background:var(--acc);color:#fff;font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}.box summary{font-weight:700;color:var(--acc2);cursor:pointer}.box form{margin-top:12px}
+.arow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px}
+.arow .t{font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:8px}.arow .t small{color:var(--mut);font-weight:400}
+.arow .ctl{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.arow input.p{width:118px;background:#0b0f15;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-weight:900;color:var(--acc2)}
+.arow select{background:#0b0f15;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:13px}
+.mini{padding:7px 12px;border-radius:10px;border:1px solid var(--line);font-size:12px;color:var(--mut)}.mini.on{border-color:var(--acc);color:var(--acc2);background:#2a1218}
+.del{color:var(--bad);font-size:12px;font-weight:700;margin-right:auto}
+.login{max-width:340px;margin:30px auto;text-align:center}.login .logo{font-size:40px}.login p{color:var(--mut);font-size:13px;margin:8px 0 16px;line-height:1.8}
+.toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);z-index:80;background:var(--acc);color:#fff;font-weight:700;padding:9px 20px;border-radius:30px;transition:.3s;font-size:14px;box-shadow:0 10px 30px #000}.toast.show{transform:translate(-50%,0)}
+.lite .road:after{animation-duration:2s}.lite .beam{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.beam{opacity:1}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="logo lz" id="logoH"></div>
+    <div class="lat">SAFWA · MOTORS</div>
+    <p class="hello">عربيتك الجاية <b>مضمونة</b> هنا.. وبالتقسيط المريح</p>
+    <div class="road"><div class="beam"></div><div class="car" id="heroCar"></div></div>
+  </div>
+  <div class="stats"><div class="stat"><b id="sAv">0</b><span>عربية متاحة</span></div><div class="stat"><b id="sBr">0</b><span>ماركة</span></div><div class="stat"><b id="sSold">0</b><span>اتباعت</span></div></div>
+  <div class="tiles">
+    <a class="tile wide" href="#/cars"><span class="go">←</span><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15v-3l2-5h14l2 5v3"/><path d="M3 15h18v3H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></svg></div><h3 class="lz">كل العربيات</h3><p>دوّر بالماركة والسعر والموديل</p></a>
+    <a class="tile" href="#/calc"><span class="go">←</span><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></div><h3 class="lz">حاسبة التقسيط</h3><p>اعرف القسط قبل ما تيجي</p></a>
+    <a class="tile" href="#/sell"><span class="go">←</span><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div><h3 class="lz">عايز أبيع عربيتي</h3><p>سعّرها واعرضها علينا</p></a>
+  </div>
+  <div class="sec-t"><h2 class="lz">أحدث العربيات</h2><a href="#/cars">الكل ←</a></div>
+  <div class="strip" id="homeStrip"></div>
+  <div class="homefoot"><div id="footTxt"></div><button class="ownerBtn">🔑 دخول صاحب المعرض</button></div>
+</section>
+
+<section class="view" id="v-cars">
+  <div class="top"><a class="back" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a><h1 class="lz">العربيات</h1></div>
+  <div class="pad" style="padding-bottom:0"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="دوّر: كيا، إلنترا، 2021..."></div></div>
+  <div class="chips" id="brandChips"></div>
+  <div class="filt">
+    <label>أقصى سعر<select class="f" id="fPrice"></select></label>
+    <label>ترتيب<select class="f" id="fSort"><option value="new">الأحدث</option><option value="lo">الأرخص</option><option value="hi">الأغلى</option><option value="km">أقل كيلومترات</option></select></label>
+    <label>ناقل الحركة<select class="f" id="fTrans"><option value="">الكل</option><option>أوتوماتيك</option><option>مانوال</option></select></label>
+    <label>النوع<select class="f" id="fBody"><option value="">الكل</option><option value="sedan">سيدان</option><option value="suv">SUV</option><option value="hatch">هاتش</option></select></label>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="view" id="v-car"></section>
+
+<section class="view" id="v-calc">
+  <div class="top"><a class="back" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a><h1 class="lz">حاسبة التقسيط</h1></div>
+  <div class="pad">
+    <p class="lead">اختار العربية أو اكتب السعر، وهتعرف القسط الشهري تقريبًا.</p>
+    <form id="calcF" onsubmit="return false">
+      <label>العربية<select class="f" id="cCar"></select></label>
+      <label>السعر (جنيه)<input class="f" id="cPrice" type="number" inputmode="numeric" min="0"></label>
+      <label>المقدّم: <b id="dpL" style="color:var(--txt)"></b><input type="range" id="cDown" min="0" max="70" step="5" value="30"></label>
+      <label>المدة: <b id="yrL" style="color:var(--txt)"></b><input type="range" id="cYears" min="1" max="5" step="1" value="3"></label>
+    </form>
+    <div class="res-box"><small>القسط الشهري تقريبًا</small><div class="big" id="rMonth">0</div><div class="sub"><div><small>المقدّم</small><b id="rDown">0</b></div><div><small>إجمالي الأقساط</small><b id="rTotal">0</b></div></div></div>
+    <p class="note" id="calcNote"></p>
+    <a class="btn b3 full" style="margin-top:14px" id="calcWa" target="_blank" rel="noopener">ابعت الحساب لينا على واتساب</a>
+  </div>
+</section>
+
+<section class="view" id="v-sell">
+  <div class="top"><a class="back" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a><h1 class="lz">عايز أبيع عربيتي</h1></div>
+  <div class="pad">
+    <p class="lead">اكتب بيانات عربيتك، وفريقنا بيكلمك على الواتساب بتقييم مبدئي.</p>
+    <form id="sellF">
+      <div class="row2"><label>الماركة<input class="f" name="brand" required placeholder="مثلاً: كيا"></label><label>الموديل<input class="f" name="model" required placeholder="سبورتاج"></label></div>
+      <div class="row2"><label>سنة الصنع<input class="f" name="year" type="number" inputmode="numeric" required placeholder="2020"></label><label>الكيلومترات<input class="f" name="km" type="number" inputmode="numeric" required placeholder="80000"></label></div>
+      <label>السعر اللي عايزه (اختياري)<input class="f" name="price" type="number" inputmode="numeric" placeholder="جنيه"></label>
+      <div class="row2"><label>اسمك<input class="f" name="name" required></label><label>رقمك<input class="f" name="phone" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx"></label></div>
+      <label>حاجة عايز تقولها؟<textarea class="f" name="note" rows="2" placeholder="الحالة، الصيانة، الرخصة..."></textarea></label>
+      <button class="btn b1 full" type="submit">ابعت على الواتساب</button>
+    </form>
+  </div>
+</section>
+
+<section class="view" id="v-place">
+  <div class="top"><a class="back" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a><h1 class="lz">المعرض</h1></div>
+  <div class="pad">
+    <a class="mapc" id="aMap" target="_blank" rel="noopener"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><g stroke="#1b2536" stroke-width="10" fill="none"><path d="M-10 100 410 50"/><path d="M130-10 170 160"/><path d="M290-10 250 160"/></g><g stroke="#151d2b" stroke-width="4" fill="none"><path d="M-10 30h420M-10 130 410 112M60-10v170M350-10v170"/></g></svg><svg viewBox="0 0 24 24" width="44" height="44" style="position:absolute;left:50%;top:38%;transform:translate(-50%,-100%)"><path d="M12 22s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z" fill="#e63946"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg><span>افتح اللوكيشن ←</span></a>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>المواعيد</small><span id="iHours"></span></div></div>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><small>العنوان</small><span id="iAddr"></span></div></div>
+    <div class="acts"><a class="btn b1" id="aCall">اتصل</a><a class="btn b2" id="aWa" target="_blank" rel="noopener">واتساب</a><a class="btn b2" id="aFb" target="_blank" rel="noopener">فيسبوك</a></div>
+    <div class="homefoot"><button class="ownerBtn">🔑 دخول صاحب المعرض</button></div>
+  </div>
+</section>
+</div>
+
+<nav><div class="in">
+  <a href="#/" data-r="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>الرئيسية</a>
+  <a href="#/cars" data-r="cars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15v-3l2-5h14l2 5v3"/><path d="M3 15h18v3H3z"/><circle cx="7.5" cy="18" r="1.4"/><circle cx="16.5" cy="18" r="1.4"/></svg>العربيات</a>
+  <a href="#/calc" data-r="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg>التقسيط</a>
+  <a href="#/sell" data-r="sell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>بيع عربيتك</a>
+  <a href="#/place" data-r="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>المعرض</a>
+</div></nav>
+
+<div class="adm" id="adm"><div class="wrapA"><div class="ahead"><b class="lz">لوحة صاحب المعرض</b><button class="x" id="admClose" aria-label="قفل">✕</button></div><div class="abody" id="admBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const KEY='safwa_v1',PASS='1234';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const low=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+if(low)document.documentElement.classList.add('lite');
+const nf=n=>Math.round(+n||0).toLocaleString('en-US');
+const BR=['هيونداي','كيا','تويوتا','نيسان','بي إم دبليو','مرسيدس','سكودا','MG','شيفروليه','ميتسوبيشي'];
+function DEF(){
+  const C=(b,m,y,km,p,t,body,col,pin,st,note)=>({id:uid(),b,m,y,km,p,t,body,col,pin:pin?1:0,st:st||'a',hide:0,note:note||'',fuel:'بنزين'});
+  return {v:1,
+  info:{name:'الصفوة موتورز',wa:'201000000000',phone:'01000000000',hours:'كل يوم من 10 الصبح لحد 10 بالليل ما عدا الجمعة',addr:'القاهرة، مدينة نصر',map:'https://maps.google.com/?q=Cairo',fb:'https://facebook.com',rate:18,minDown:20},
+  cars:[
+    C('هيونداي','إلنترا',2021,42000,1050000,'أوتوماتيك','sedan','#2c3e5c',1,'a','فابريكا بالكامل، صيانة توكيل، رخصة سارية.'),
+    C('كيا','سبورتاج',2020,68000,1350000,'أوتوماتيك','suv','#8b1e2b',1,'a','فتحة سقف، كاميرا خلفية، حالة ممتازة.'),
+    C('تويوتا','كورولا',2019,85000,890000,'أوتوماتيك','sedan','#c9ced6',0,'a','سيرفيس منتظم، من أول مالك.'),
+    C('نيسان','صني',2022,21000,760000,'أوتوماتيك','sedan','#d9d9d9',0,'a','زيرو تقريبًا، ضمان ساري.'),
+    C('بي إم دبليو','320i',2018,96000,1850000,'أوتوماتيك','sedan','#1a1d24',1,'a','فل أوبشن، جلد وفتحة سقف.'),
+    C('مرسيدس','C180',2017,110000,1650000,'أوتوماتيك','sedan','#6b7280',0,'r','اتحجزت بعربون، بنراجع الورق.'),
+    C('سكودا','أوكتافيا',2020,57000,980000,'أوتوماتيك','sedan','#2a6f5c',0,'a','تربو، اقتصادية في البنزين.'),
+    C('MG','ZS',2022,30000,830000,'أوتوماتيك','suv','#e3a008',0,'a','شاشة كبيرة، حساسات وكاميرا.'),
+    C('هيونداي','أكسنت',2018,120000,520000,'مانوال','sedan','#8a94a6',0,'a','اقتصادية وسعر ممتاز.'),
+    C('شيفروليه','أوبترا',2016,140000,390000,'مانوال','sedan','#b0b7c3',0,'s','اتباعت.'),
+    C('ميتسوبيشي','أوتلاندر',2019,72000,1150000,'أوتوماتيك','suv','#3a3f4b',0,'a','7 راكب، حالة نادرة.'),
+    C('نيسان','كيكس',2021,35000,870000,'أوتوماتيك','hatch','#d44a2a',0,'a','مدينة ومريحة، ضمان.')
+  ]};
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY));if(!S||S.v!==1)S=DEF()}catch(e){S=DEF()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* car drawings */
+function carSvg(body,col,id){
+  const g='#0c1017',w='#a9d3ee';
+  const B={
+   sedan:`<path d="M8 66l5-14q3-7 12-9l36-4 18-22q4-5 11-5h40q8 0 14 7l20 20 32 4q9 2 9 12v11q0 4-4 4H12q-4 0-4-4z" fill="${col}"/><path d="M80 40l14-18q2-3 7-3h39q5 0 9 4l15 17z" fill="${w}" opacity=".55"/><path d="M124 18v22" stroke="${col}" stroke-width="3"/>`,
+   suv:`<path d="M8 66l4-16q2-7 11-9l22-3 14-22q3-5 10-5h72q7 0 12 6l22 20 24 5q8 2 8 12v12q0 4-4 4H12q-4 0-4-4z" fill="${col}"/><path d="M72 39l11-15q2-3 7-3h70q4 0 8 5l14 13z" fill="${w}" opacity=".55"/><path d="M130 21v18" stroke="${col}" stroke-width="3"/>`,
+   hatch:`<path d="M8 66l5-14q3-7 12-9l32-4 16-20q4-5 11-5h46q8 0 13 6l16 20 22 5q9 2 9 12v9q0 4-4 4H12q-4 0-4-4z" fill="${col}"/><path d="M76 38l12-16q2-3 7-3h44q5 0 8 4l11 15z" fill="${w}" opacity=".55"/><path d="M128 20v18" stroke="${col}" stroke-width="3"/>`
+  }[body]||'';
+  return `<svg viewBox="0 0 224 92" aria-hidden="true"><ellipse cx="112" cy="84" rx="100" ry="5" fill="#000" opacity=".4"/>${B}<rect x="196" y="52" width="12" height="6" rx="2" fill="#ffe9a8"/><rect x="14" y="54" width="8" height="5" rx="2" fill="#ff4d4d"/><g><circle cx="58" cy="74" r="14" fill="${g}"/><circle cx="58" cy="74" r="7" fill="#9aa4b4"/><circle cx="166" cy="74" r="14" fill="${g}"/><circle cx="166" cy="74" r="7" fill="#9aa4b4"/></g></svg>`;
+}
+const glow=c=>c;
+const monthly=(price,down,yrs,rate)=>{const fin=price-down,tot=fin*(1+rate/100*yrs);return{m:tot/(yrs*12),total:tot}};
+
+/* helpers */
+const vis=()=>S.cars.filter(c=>!c.hide);
+const label={a:'',r:'محجوزة',s:'اتباعت'};
+function card(c){
+  const mo=monthly(c.p,c.p*S.info.minDown/100,4,S.info.rate).m;
+  return `<a class="cc ${c.st==='s'?'sold':''}" href="#/car/${c.id}"><div class="cp" style="--cg:${c.col}55">${carSvg(c.body,c.col)}</div>${c.st!=='a'?`<span class="tag ${c.st==='r'?'res':'sold'}">${label[c.st]}</span>`:c.pin?'<span class="tag pin">مميزة</span>':''}<div class="cb"><div class="cn">${esc(c.b)} ${esc(c.m)} ${esc(c.y)}</div><div class="cm">${nf(c.km)} كم · ${esc(c.t)}</div><div class="cpr">${nf(c.p)} <small>جنيه</small></div><div class="cmo">قسط يبدأ من <b>${nf(mo)}</b> جنيه/شهر</div></div></a>`;
+}
+function renderInfo(){
+  const i=S.info;$('#logoH').innerHTML=esc(i.name).replace(/^(\S+)/,'$1');document.title=i.name+' | SAFWA MOTORS';
+  $('#iHours').textContent=i.hours;$('#iAddr').textContent=i.addr;$('#aMap').href=i.map;$('#aCall').href='tel:'+i.phone;$('#aWa').href='https://wa.me/'+i.wa;$('#aFb').href=i.fb;
+  $('#footTxt').textContent=i.name+' · سيارات مستعملة مفحوصة وتقسيط';
+}
+function renderHome(){
+  const v=vis(),av=v.filter(c=>c.st==='a');
+  $('#sAv').textContent=av.length;$('#sBr').textContent=new Set(v.map(c=>c.b)).size;$('#sSold').textContent=v.filter(c=>c.st==='s').length;
+  const first=av[0]||v[0];$('#heroCar').innerHTML=first?carSvg(first.body,first.col):'';
+  const ls=[...av].sort((a,b)=>b.pin-a.pin).slice(0,6);
+  $('#homeStrip').innerHTML=ls.map(card).join('')||'<p class="empty">مفيش عربيات متاحة دلوقتي</p>';
+}
+let brand='',q='';
+function priceOpts(){const mx=Math.max(...vis().map(c=>c.p),1000000);const steps=[500000,800000,1000000,1500000,2000000,3000000].filter(x=>x<mx+500000);$('#fPrice').innerHTML='<option value="0">الكل</option>'+steps.map(s=>`<option value="${s}">لحد ${nf(s)}</option>`).join('')}
+function renderCars(){
+  const bs=[...new Set(vis().map(c=>c.b))];
+  $('#brandChips').innerHTML=`<button class="chip ${!brand?'on':''}" data-b="">الكل</button>`+bs.map(b=>`<button class="chip ${brand===b?'on':''}" data-b="${esc(b)}">${esc(b)}</button>`).join('');
+  const pmax=+$('#fPrice').value||0,tr=$('#fTrans').value,bd=$('#fBody').value,so=$('#fSort').value;
+  let l=vis().filter(c=>(!brand||c.b===brand)&&(!pmax||c.p<=pmax)&&(!tr||c.t===tr)&&(!bd||c.body===bd)&&(!q||(c.b+' '+c.m+' '+c.y).includes(q)));
+  l.sort((a,b)=>{if(a.st==='s'&&b.st!=='s')return 1;if(b.st==='s'&&a.st!=='s')return -1;if(b.pin!==a.pin)return b.pin-a.pin;return so==='lo'?a.p-b.p:so==='hi'?b.p-a.p:so==='km'?a.km-b.km:b.y-a.y});
+  $('#count').textContent=l.length+' عربية';
+  $('#grid').innerHTML=l.length?l.map(card).join(''):'<p class="empty">مفيش عربية بالمواصفات دي.. جرّب تغيّر الفلتر 🚗</p>';
+}
+function renderCar(id){
+  const c=S.cars.find(x=>x.id===id),v=$('#v-car');
+  if(!c||c.hide){v.innerHTML='<div class="top"><a class="back" href="#/cars">›</a><h1 class="lz">العربية مش موجودة</h1></div><p class="empty">العربية دي اتشالت أو اتباعت.</p>';return}
+  const mo=monthly(c.p,c.p*S.info.minDown/100,4,S.info.rate).m,i=S.info;
+  const msg=`مهتم بعربية ${c.b} ${c.m} ${c.y} (${nf(c.p)} جنيه) من ${i.name}`;
+  v.innerHTML=`<div class="top"><a class="back" href="#/cars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a><h1 class="lz">${esc(c.b)} ${esc(c.m)}</h1></div>
+  <div class="dp" style="--cg:${c.col}66">${carSvg(c.body,c.col)}</div>
+  <div class="dh"><h2 class="lz">${esc(c.b)} ${esc(c.m)} ${esc(c.y)}</h2>${c.st!=='a'?`<span class="tag ${c.st==='r'?'res':'sold'}" style="position:static;display:inline-block;margin-top:6px">${label[c.st]}</span>`:''}<div class="pr">${nf(c.p)} جنيه</div><div class="cmo">قسط يبدأ من <b>${nf(mo)}</b> جنيه/شهر</div></div>
+  <div class="specs"><div class="sp"><small>السنة</small><b>${esc(c.y)}</b></div><div class="sp"><small>الكيلومترات</small><b>${nf(c.km)}</b></div><div class="sp"><small>ناقل الحركة</small><b>${esc(c.t)}</b></div><div class="sp"><small>الوقود</small><b>${esc(c.fuel)}</b></div></div>
+  ${c.note?`<p class="dnote">${esc(c.note)}</p>`:''}
+  <div class="cta">${c.st==='s'?'':`<a class="btn b3" target="_blank" rel="noopener" href="https://wa.me/${i.wa}?text=${encodeURIComponent(msg)}">واتساب</a><a class="btn b2" href="tel:${esc(i.phone)}">اتصل</a><a class="btn b1 full" href="#/calc/${c.id}">احسب القسط</a>`}<a class="btn b2 full" href="#/cars">كل العربيات</a></div>`;
+}
+/* calc */
+function calcInit(id){
+  const sel=$('#cCar');sel.innerHTML='<option value="">سعر يدوي</option>'+vis().filter(c=>c.st!=='s').map(c=>`<option value="${c.id}">${esc(c.b)} ${esc(c.m)} ${esc(c.y)}</option>`).join('');
+  if(id){sel.value=id;const c=S.cars.find(x=>x.id===id);if(c)$('#cPrice').value=c.p}else if(!$('#cPrice').value)$('#cPrice').value=1000000;
+  $('#cDown').min=S.info.minDown;if(+$('#cDown').value<S.info.minDown)$('#cDown').value=S.info.minDown;
+  calc();
+}
+function calc(){
+  const p=+$('#cPrice').value||0,dp=+$('#cDown').value,yr=+$('#cYears').value,down=p*dp/100,r=monthly(p,down,yr,S.info.rate);
+  $('#dpL').textContent=dp+'% ('+nf(down)+' جنيه)';$('#yrL').textContent=yr+(yr<3?' سنة':' سنين');
+  $('#rMonth').textContent=nf(r.m)+' جنيه';$('#rDown').textContent=nf(down);$('#rTotal').textContent=nf(r.total);
+  $('#calcNote').textContent='الحساب تقريبي بفايدة '+S.info.rate+'% في السنة وأقل مقدّم '+S.info.minDown+'%. الأرقام النهائية بتتأكد في المعرض.';
+  const car=S.cars.find(x=>x.id===$('#cCar').value);
+  const msg=`حاسبت القسط من موقع ${S.info.name}\n${car?`العربية: ${car.b} ${car.m} ${car.y}\n`:''}السعر: ${nf(p)}\nالمقدّم: ${nf(down)} (${dp}%)\nالمدة: ${yr} سنة\nالقسط تقريبًا: ${nf(r.m)} جنيه/شهر`;
+  $('#calcWa').href='https://wa.me/'+S.info.wa+'?text='+encodeURIComponent(msg);
+}
+$('#cCar').onchange=()=>{const c=S.cars.find(x=>x.id===$('#cCar').value);if(c)$('#cPrice').value=c.p;calc()};
+['#cPrice','#cDown','#cYears'].forEach(s=>$(s).addEventListener('input',calc));
+/* sell */
+$('#sellF').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+  const m=`عايز أبيع عربيتي (من موقع ${S.info.name})\nالعربية: ${f.brand} ${f.model} ${f.year}\nالكيلومترات: ${f.km}\n${f.price?`السعر المطلوب: ${f.price}\n`:''}الاسم: ${f.name}\nالرقم: ${f.phone}`+(f.note?`\nملاحظات: ${f.note}`:'');
+  window.open('https://wa.me/'+S.info.wa+'?text='+encodeURIComponent(m),'_blank')};
+/* filters */
+$('#brandChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;brand=b.dataset.b;renderCars()};
+$('#q').oninput=e=>{q=e.target.value.trim();renderCars()};
+['#fPrice','#fSort','#fTrans','#fBody'].forEach(s=>$(s).onchange=renderCars);
+function renderAll(){renderInfo();renderHome();renderCars()}
+/* router */
+const ROUTES=['home','cars','car','calc','sell','place'];
+function route(){
+  const parts=location.hash.replace(/^#\/?/,'').split('/');let r=parts[0]||'home';if(!ROUTES.includes(r))r='home';
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+r));
+  $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(r==='car'?'cars':r)));
+  window.scrollTo(0,0);
+  if(r==='car')renderCar(parts[1]);if(r==='calc')calcInit(parts[1]);if(r==='cars')renderCars();
+}
+addEventListener('hashchange',route);
+/* toast */
+let tt;function toast(t){const el=$('#toast');el.textContent=t||'اتحفظ ✓';el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),1500)}
+/* admin */
+let authed=sessionStorage.getItem('sf_auth')==='1',tab='cars';
+const openAdm=()=>{$('#adm').classList.add('show');document.body.style.overflow='hidden';renderAdm()};
+const closeAdm=()=>{$('#adm').classList.remove('show');document.body.style.overflow=''};
+$$('.ownerBtn').forEach(b=>b.onclick=openAdm);$('#admClose').onclick=closeAdm;
+function renderAdm(){
+  const B=$('#admBody');
+  if(!authed){B.innerHTML=`<div class="login"><div class="logo lz">${esc(S.info.name)}</div><p>من هنا بتضيف عربية، وتغيّر السعر، وتعلّمها محجوزة أو اتباعت من تليفونك.<br><span style="color:var(--acc2)">كلمة سر التجربة: 1234</span></p><form id="lf"><input class="f" type="password" id="pw" inputmode="numeric" placeholder="كلمة السر" autocomplete="off"><button class="btn b1 full" style="margin-top:10px">ادخل</button></form></div>`;
+    $('#lf').onsubmit=e=>{e.preventDefault();if($('#pw').value===PASS){authed=true;sessionStorage.setItem('sf_auth','1');renderAdm()}else toast('كلمة السر غلط')};return}
+  let h=`<div class="tabs">${[['cars','العربيات'],['info','الأرقام والتقسيط'],['data','بيانات المعرض']].map(([k,n])=>`<button data-t="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>`;
+  if(tab==='cars'){
+    h+=`<details class="box"><summary>+ ضيف عربية جديدة</summary><form id="addCar"><div class="row2"><input class="f" name="b" placeholder="الماركة" required list="brl"><input class="f" name="m" placeholder="الموديل" required></div><datalist id="brl">${BR.map(b=>`<option>${b}</option>`).join('')}</datalist><div class="row2"><input class="f" name="y" type="number" placeholder="السنة" required><input class="f" name="km" type="number" placeholder="الكيلومترات" required></div><input class="f" name="p" type="number" placeholder="السعر بالجنيه" required><div class="row2"><select class="f" name="t"><option>أوتوماتيك</option><option>مانوال</option></select><select class="f" name="body"><option value="sedan">سيدان</option><option value="suv">SUV</option><option value="hatch">هاتش</option></select></div><label>لون العربية<input class="f" name="col" type="color" value="#2c3e5c" style="height:44px;padding:4px"></label><input class="f" name="note" placeholder="وصف قصير (اختياري)"><button class="btn b1 full">ضيف</button></form></details><p class="note" style="text-align:right">غيّر السعر، واختار حالة العربية. كله بيتحفظ لوحده.</p>`;
+    h+=S.cars.map(c=>`<div class="arow" data-id="${c.id}"><div class="t"><span>${esc(c.b)} ${esc(c.m)} ${esc(c.y)}</span><small>${c.hide?'مخفية':label[c.st]||'متاحة'}</small></div><div class="ctl"><input class="p" type="number" inputmode="numeric" value="${esc(c.p)}" aria-label="السعر"><select class="st"><option value="a" ${c.st==='a'?'selected':''}>متاحة</option><option value="r" ${c.st==='r'?'selected':''}>محجوزة</option><option value="s" ${c.st==='s'?'selected':''}>اتباعت</option></select><button class="mini pin ${c.pin?'on':''}">★ مميزة</button><button class="mini hd ${c.hide?'on':''}">إخفاء</button><button class="del">مسح</button></div></div>`).join('');
+  }else if(tab==='info'){const i=S.info;
+    h+=`<form id="rateF" class="box"><label>نسبة الفايدة السنوية % (بتتحسب على الحاسبة)<input class="f" name="rate" type="number" step="0.5" min="0" value="${esc(i.rate)}"></label><label>أقل مقدّم %<input class="f" name="minDown" type="number" min="0" max="70" value="${esc(i.minDown)}"></label><button class="btn b1 full">احفظ</button></form><p class="note">الأرقام دي بتأثر على الحاسبة وعلى "قسط يبدأ من" في كل العربيات.</p>`;
+  }else{const i=S.info;
+    h+=`<form id="infoF" class="box"><label>اسم المعرض<input class="f" name="name" value="${esc(i.name)}"></label><label>المواعيد<input class="f" name="hours" value="${esc(i.hours)}"></label><label>التليفون<input class="f" name="phone" value="${esc(i.phone)}" dir="ltr"></label><label>الواتساب (يبدأ بـ 20)<input class="f" name="wa" value="${esc(i.wa)}" dir="ltr"></label><label>العنوان<input class="f" name="addr" value="${esc(i.addr)}"></label><label>لينك اللوكيشن<input class="f" name="map" value="${esc(i.map)}" dir="ltr"></label><label>لينك الفيسبوك<input class="f" name="fb" value="${esc(i.fb)}" dir="ltr"></label><button class="btn b1 full">احفظ</button></form><button class="btn b2 full" id="reset">رجّع النسخة التجريبية زي ما كانت</button>`;}
+  B.innerHTML=h;
+}
+const refresh=()=>{save();renderAll();if(location.hash.startsWith('#/car/'))renderCar(location.hash.split('/')[2])};
+$('#admBody').addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;renderAdm();$('#adm').scrollTop=0;return}
+  const row=e.target.closest('.arow'),c=row&&S.cars.find(x=>x.id===row.dataset.id);
+  if(c&&e.target.closest('.pin')){c.pin=c.pin?0:1;refresh();renderAdm();toast(c.pin?'اتعلّمت مميزة ★':'اتشالت من المميزة');return}
+  if(c&&e.target.closest('.hd')){c.hide=c.hide?0:1;refresh();renderAdm();toast(c.hide?'اتخفت من الموقع':'ظهرت تاني ✓');return}
+  if(c&&e.target.closest('.del')){if(!confirm('متأكد عايز تمسحها؟'))return;S.cars=S.cars.filter(x=>x.id!==c.id);refresh();renderAdm();toast('اتمسحت');return}
+  if(e.target.id==='reset'){if(!confirm('ترجّع كل حاجة زي الأول؟'))return;S=DEF();refresh();renderAdm();toast('رجعت زي الأول')}
+});
+$('#admBody').addEventListener('input',e=>{if(!e.target.matches('input.p'))return;const c=S.cars.find(x=>x.id===e.target.closest('.arow').dataset.id);c.p=Math.max(0,parseInt(e.target.value)||0);save();renderAll()});
+$('#admBody').addEventListener('change',e=>{
+  if(e.target.matches('input.p')){toast('السعر اتغيّر ✓');return}
+  if(e.target.matches('select.st')){const c=S.cars.find(x=>x.id===e.target.closest('.arow').dataset.id);c.st=e.target.value;refresh();renderAdm();toast('الحالة اتغيّرت ✓')}});
+$('#admBody').addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+  if(e.target.id==='addCar'){S.cars.unshift({id:uid(),b:f.b.trim(),m:f.m.trim(),y:+f.y,km:+f.km,p:+f.p,t:f.t,body:f.body,col:f.col,pin:0,st:'a',hide:0,note:(f.note||'').trim(),fuel:'بنزين'});priceOpts();toast('العربية نزلت ✓')}
+  if(e.target.id==='rateF'){S.info.rate=Math.max(0,+f.rate||0);S.info.minDown=Math.min(70,Math.max(0,+f.minDown||0));toast()}
+  if(e.target.id==='infoF'){Object.assign(S.info,f);toast()}
+  refresh();renderAdm()});
+priceOpts();renderAll();route();
+})();
+</script>
+</body>
+</html>
