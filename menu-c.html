@@ -281,6 +281,78 @@ html.dark .foot{background:#0b0806;border:1px solid var(--line)}
 html.dark .pr{color:#f3c27a}
 html.dark .tg{background:#4a3c2c}
 html.dark .toast{background:#f3c27a;color:#1b130c}
+
+/* ===== C2: tray (الصينية) ===== */
+.addrow{display:flex;gap:10px;margin-top:16px;align-items:stretch}
+.qty{display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:4px}
+.qty button{width:32px;height:32px;border-radius:12px;background:var(--card);font-weight:900;font-size:17px;color:var(--acc2);display:grid;place-items:center}
+.qty span{min-width:20px;text-align:center;font-weight:900}
+.qty.big button{width:40px;height:44px}
+.addb{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;border-radius:18px;background:linear-gradient(110deg,#8a3d18,#c4612c);color:#fff;font-weight:900;font-size:15px;box-shadow:0 10px 24px rgba(138,61,24,.35)}
+.addb:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:shine 2.6s ease-in-out infinite}
+.addb:active{transform:scale(.97)}
+.addb svg{width:26px;flex:0 0 26px}
+.addb .al{display:flex;align-items:center;gap:8px}
+.hint1{margin-top:10px;font-size:12px;color:var(--mut);text-align:center}
+.tbar{position:fixed;z-index:31;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:496px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:22px;background:linear-gradient(110deg,#8a3d18,#c4612c);color:#fff;box-shadow:0 14px 30px rgba(138,61,24,.45);transform:translateY(calc(100% + 100px));transition:transform .6s cubic-bezier(.3,1.5,.5,1);text-align:start}
+body.hastray .tbar{transform:none}
+body.hastray #app{padding-bottom:160px}
+.tic{position:relative;flex:0 0 46px;height:46px;border-radius:16px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.tic svg{width:38px;overflow:visible}
+.tic .sm{animation:smk 2.2s ease-in-out infinite}
+@keyframes smk{0%{opacity:0;transform:translateY(3px)}50%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
+.tic em{position:absolute;top:-7px;inset-inline-end:-7px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#f3c27a;color:#24170e;font-style:normal;font-weight:900;font-size:12px;display:grid;place-items:center;box-shadow:0 0 0 2px #9a4520}
+.tbar.bump .tic{animation:bump .55s cubic-bezier(.3,1.8,.5,1)}
+.tbar.bump em{animation:bump .55s .1s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{35%{transform:scale(1.28) rotate(-8deg)}}
+.tl{flex:1;min-width:0;display:grid;line-height:1.3}.tl b{font-size:15px}.tl small{font-size:11px;opacity:.85}
+.tt{font-weight:900;font-size:17px;white-space:nowrap}
+.tgo{padding:10px 14px;border-radius:15px;background:#fff;color:#8a3d18;font-weight:900;font-size:14px;white-space:nowrap}
+.flyer{position:fixed;top:0;left:0;width:70px;height:70px;border-radius:50%;object-fit:cover;z-index:95;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4);border:3px solid #fff}
+.coach{position:fixed;z-index:32;left:20px;right:20px;max-width:440px;margin:0 auto;bottom:calc(146px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:16px;font-size:14px;font-weight:700;line-height:1.6;opacity:0;transform:translateY(12px);transition:.35s;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.coach.on{opacity:1;transform:none;pointer-events:auto}
+.coach:after{content:"";position:absolute;bottom:-7px;inset-inline-start:34px;width:14px;height:14px;background:var(--ink);transform:rotate(45deg)}
+.tray{padding:0 16px calc(22px + env(safe-area-inset-bottom))}
+.trh{position:sticky;top:0;z-index:2;background:var(--bg2);padding:10px 0 12px;margin:0 -16px;padding-inline:16px;border-bottom:1px solid var(--line)}
+.grab{display:block;width:44px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 10px}
+.trt{display:flex;align-items:center;gap:12px}.trt h3{font-size:30px;line-height:1.1;color:var(--acc2)}.trt small{color:var(--mut);font-size:12px}
+.trt .tic{background:linear-gradient(110deg,#8a3d18,#c4612c)}
+.x2{margin-inline-start:auto;width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:15px}
+.tli{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);transition:opacity .25s,transform .25s}
+.tli.out{opacity:0;transform:translateX(-40%)}
+.tli .th{flex:0 0 56px;height:56px}
+.lp{display:block;margin-top:2px;color:var(--acc);font-weight:900;font-size:14px}
+.ds.w{white-space:normal}
+.tfo{display:grid;gap:10px;margin-top:14px}
+.tfo textarea{resize:none}
+.ttot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1.5px dashed var(--line)}.ttot b{font-size:30px;color:var(--acc2)}
+.svc2{font-size:11px;color:var(--mut);text-align:end}
+.sendh{margin:18px 0 8px;font-weight:800;font-size:15px}
+.sends{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.snd{display:grid;justify-items:center;align-content:start;gap:4px;padding:16px 10px;border-radius:20px;border:1.5px solid var(--line);text-align:center;transition:transform .15s}
+.snd:active{transform:scale(.96)}
+.snd .si{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.14);margin-bottom:4px}
+.snd .si svg{width:26px}
+.snd b{font-size:15px}.snd small{font-size:11px;opacity:.8;line-height:1.5}
+.snd.w{background:var(--dark);color:#f3e3c3;border-color:var(--dark)}
+.snd.g{background:#1f9d55;color:#fff;border-color:#1f9d55}
+html.dark .snd.w{border-color:var(--line)}
+.clr{display:block;margin:18px auto 0;color:var(--bad);font-size:13px;font-weight:700;padding:8px 16px;border-radius:20px;transition:.2s}
+.clr.sure{background:var(--bad);color:#fff}
+.tempty{text-align:center;padding:36px 10px}.tempty .tic{margin:0 auto 12px;width:70px;height:70px;background:linear-gradient(110deg,#8a3d18,#c4612c)}.tempty p{color:var(--mut);margin-bottom:14px}
+/* بون الويتر */
+.bon{--z:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/16px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/16px 51% repeat-x;-webkit-mask:var(--z);mask:var(--z);width:min(350px,100%);background:#fffaf0;color:#24170e;padding:28px 20px 30px;text-align:start;max-height:66vh;overflow:auto}
+.wc.on .bon{animation:print .8s cubic-bezier(.2,.9,.3,1)}
+@keyframes print{from{transform:translateY(-40px);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+.bn{font-size:32px;text-align:center;color:#8a3d18;line-height:1.2}
+.bt{text-align:center;margin:4px 0 10px;font-size:16px;padding-bottom:12px;border-bottom:2px dashed #d8c7ad}.bt b{font-size:34px;color:#b5562a;font-weight:900;margin-inline-start:4px}
+.br{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #e4d6c0;font-size:18px;font-weight:800}
+.bq{color:#b5562a;font-weight:900;min-width:30px}.bnm{flex:1}.bnm small{display:block;font-size:12px;font-weight:600;color:#86735f}.bp{font-weight:900}
+.bno{margin-top:10px;font-size:14px;background:#f6ecdb;padding:8px 10px;border-radius:10px}
+.btot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:2px dashed #d8c7ad;font-weight:800}.btot b{font-size:30px;color:#8a3d18}
+.btm{text-align:center;font-size:11px;color:#86735f;margin-top:8px;direction:ltr}
+.bhint{margin-top:16px;color:#f3c27a;font-size:15px;font-weight:700}
+.lite .addb:after{animation:none}.lite .tic .sm{animation:none}
 /* weak phones: no sticky stack, no ken burns, no shine */
 .lite .card{position:relative;top:0;height:400px;box-shadow:0 8px 20px rgba(36,23,14,.18)}
 .lite .play .hero img,.lite .hero img{animation:none;transform:none}
@@ -340,6 +412,9 @@ html.dark .toast{background:#f3c27a;color:#1b130c}
 
 <div class="shade" id="shade"></div>
 <div class="sheet" id="sheet"></div>
+<div class="sheet tray" id="tray"></div>
+<button class="tbar" id="tbar" aria-label="tray"></button>
+<div class="coach" id="coach"></div>
 <div class="wc" id="wc"></div>
 <div class="sm" id="sm"></div>
 <div class="adm" id="adm"><div class="w"><div class="ah"><b class="ruq">لوحة صاحب المكان</b><button class="xx" id="admX">✕</button></div><div class="ab" id="admB"></div></div></div>
@@ -455,8 +530,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 
 /* ---------- i18n ---------- */
 let L=localStorage.getItem('els_lang')||'ar';
-const T={ar:{open:'افتح المنيو',hint:'اضغط في أي حتة',menuWord:'المنيو',popular:'الناس بتطلب إيه',swipe:'اسحب ←',wifi:'باسورد الواي فاي',owner:'🔑 دخول صاحب المكان',wa:'واتساب',map:'اللوكيشن',call:'اتصل',search:'دوّر على مشروب أو أكلة...',nores:'مش لاقيين حاجة بالاسم ده 🤔',soldout:'خلص النهارده',pop:'الأكتر طلب',new:'جديد',size:'الحجم',sugar:'السكر',sugars:['سادة','مظبوط','زيادة'],extras:'إضافات',total:'الإجمالي',show:'اعرضها على الويتر',back:'رجوع',table:'ترابيزة',welcome:'أهلاً بيك',hhOn:p=>`🔥 هابي آور دلوقتي: خصم ${p}%`,hhOff:(f,t)=>`⏰ الهابي آور كل يوم من ${f} لـ ${t}`,hhLeft:m=>`فاضل ${m}`,on:t=>`فاتحين لحد ${t}`,off:t=>`قافلين.. بنفتح ${t}`,svc:['الأسعار شاملة الضريبة والخدمة','الأسعار شاملة الضريبة · يضاف 12% خدمة','يضاف 14% ضريبة و12% خدمة'],net:'الشبكة',pass:'الباسورد',copy:'الباسورد اتنسخ ✓',cur:'ج',extrasT:'الإضافات',pour:'ثواني.. بنصبّلك',seeAll:'المنيو كله',tour:'اتفرّج الأول ↓',fullMenu:'المنيو كله',seeSec:'شوف القسم كله ←',tag:'قهوة على الرملة · وقعدة على مزاجك',greet:h=>h>=5&&h<12?'صباح الفل ☀️':h>=12&&h<17?'نهارك فل يا باشا 🌤️':'مساء الفل 🌙',lines:['اتفضل.. الكرسي مستنيك','الشاي بالنعناع بـ 30 بس 🌿','القهوة التركي على الرملة ☕','الماتش الليلة على الشاشة الكبيرة ⚽'],dmOn:'الوضع الليلي 🌙',dmOff:'الوضع النهاري ☀️'},
-en:{open:'Open the menu',hint:'Tap anywhere',menuWord:'MENU',popular:'Most ordered',swipe:'Swipe →',wifi:'Wi-Fi password',owner:'🔑 Owner login',wa:'WhatsApp',map:'Location',call:'Call',search:'Search drinks or food...',nores:'Nothing found 🤔',soldout:'Sold out today',pop:'Popular',new:'New',size:'Size',sugar:'Sugar',sugars:['No sugar','Medium','Sweet'],extras:'Extras',total:'Total',show:'Show it to the waiter',back:'Back',table:'Table',welcome:'Welcome',hhOn:p=>`🔥 Happy hour now: ${p}% off`,hhOff:(f,t)=>`⏰ Happy hour daily ${f} – ${t}`,hhLeft:m=>`${m} left`,on:t=>`Open until ${t}`,off:t=>`Closed · opens ${t}`,svc:['Prices include tax & service','Prices include tax · 12% service added','14% VAT & 12% service added'],net:'Network',pass:'Password',copy:'Password copied ✓',cur:'EGP',extrasT:'Extras',pour:'Pouring your cup...',seeAll:'Full menu',tour:'Take a look ↓',fullMenu:'Full menu',seeSec:'See all →',tag:'Sand-brewed coffee · stay as long as you like',greet:h=>h>=5&&h<12?'Good morning ☀️':h>=12&&h<17?'Good afternoon 🌤️':'Good evening 🌙',lines:['Have a seat.. we\'ve got you','Mint tea for 30 only 🌿','Turkish coffee on hot sand ☕','Tonight\'s match on the big screen ⚽'],dmOn:'Night mode 🌙',dmOff:'Day mode ☀️'}};
+const T={ar:{open:'افتح المنيو',hint:'اضغط في أي حتة',menuWord:'المنيو',popular:'الناس بتطلب إيه',swipe:'اسحب ←',wifi:'باسورد الواي فاي',owner:'🔑 دخول صاحب المكان',wa:'واتساب',map:'اللوكيشن',call:'اتصل',search:'دوّر على مشروب أو أكلة...',nores:'مش لاقيين حاجة بالاسم ده 🤔',soldout:'خلص النهارده',pop:'الأكتر طلب',new:'جديد',size:'الحجم',sugar:'السكر',sugars:['سادة','مظبوط','زيادة'],extras:'إضافات',total:'الإجمالي',show:'اعرضها على الويتر',back:'رجوع',table:'ترابيزة',welcome:'أهلاً بيك',hhOn:p=>`🔥 هابي آور دلوقتي: خصم ${p}%`,hhOff:(f,t)=>`⏰ الهابي آور كل يوم من ${f} لـ ${t}`,hhLeft:m=>`فاضل ${m}`,on:t=>`فاتحين لحد ${t}`,off:t=>`قافلين.. بنفتح ${t}`,svc:['الأسعار شاملة الضريبة والخدمة','الأسعار شاملة الضريبة · يضاف 12% خدمة','يضاف 14% ضريبة و12% خدمة'],net:'الشبكة',pass:'الباسورد',copy:'الباسورد اتنسخ ✓',cur:'ج',extrasT:'الإضافات',pour:'ثواني.. بنصبّلك',seeAll:'المنيو كله',tour:'اتفرّج الأول ↓',fullMenu:'المنيو كله',seeSec:'شوف القسم كله ←',tag:'قهوة على الرملة · وقعدة على مزاجك',greet:h=>h>=5&&h<12?'صباح الفل ☀️':h>=12&&h<17?'نهارك فل يا باشا 🌤️':'مساء الفل 🌙',lines:['اتفضل.. الكرسي مستنيك','الشاي بالنعناع بـ 30 بس 🌿','القهوة التركي على الرملة ☕','الماتش الليلة على الشاشة الكبيرة ⚽'],dmOn:'الوضع الليلي 🌙',dmOff:'الوضع النهاري ☀️',addTray:'حطها على الصينية',trayName:'الصينية',items:n=>n===1?'صنف واحد':n===2?'صنفين':n<=10?n+' أصناف':n+' صنف',viewTray:'اطلب ←',yourTray:'صينيتك',note:'ملاحظة للويتر (اختياري)',notePh:'مثلاً: من غير تلج، السكر على جنب..',tableQ:'رقم الترابيزة',howSend:'تحب تطلب إزاي؟',toWaiter:'اعرضها على الويتر',toWaiterS:'هيظهر بون كبير توريه للويتر',toWa:'ابعتها واتساب',toWaS:'الطلب يوصل للكاشير على طول',empty:'الصينية لسه فاضية.. اختار حاجة حلوة',pick:'يلا نختار',clear:'فضّي الصينية',sure:'متأكد؟ دوس تاني',hint1:'💡 تقدر تحط كذا حاجة على الصينية وتطلبهم مرة واحدة',coach:'اتحطت على الصينية 👌 كمّل اختار براحتك، ولما تخلص دوس هنا واطلب',order:'طلب',showHint:'وري الشاشة دي للويتر 👆',waHead:'طلب جديد',waSent:'فتحنالك واتساب.. دوس إرسال ✓',cleared:'الصينية فضيت'},
+en:{open:'Open the menu',hint:'Tap anywhere',menuWord:'MENU',popular:'Most ordered',swipe:'Swipe →',wifi:'Wi-Fi password',owner:'🔑 Owner login',wa:'WhatsApp',map:'Location',call:'Call',search:'Search drinks or food...',nores:'Nothing found 🤔',soldout:'Sold out today',pop:'Popular',new:'New',size:'Size',sugar:'Sugar',sugars:['No sugar','Medium','Sweet'],extras:'Extras',total:'Total',show:'Show it to the waiter',back:'Back',table:'Table',welcome:'Welcome',hhOn:p=>`🔥 Happy hour now: ${p}% off`,hhOff:(f,t)=>`⏰ Happy hour daily ${f} – ${t}`,hhLeft:m=>`${m} left`,on:t=>`Open until ${t}`,off:t=>`Closed · opens ${t}`,svc:['Prices include tax & service','Prices include tax · 12% service added','14% VAT & 12% service added'],net:'Network',pass:'Password',copy:'Password copied ✓',cur:'EGP',extrasT:'Extras',pour:'Pouring your cup...',seeAll:'Full menu',tour:'Take a look ↓',fullMenu:'Full menu',seeSec:'See all →',tag:'Sand-brewed coffee · stay as long as you like',greet:h=>h>=5&&h<12?'Good morning ☀️':h>=12&&h<17?'Good afternoon 🌤️':'Good evening 🌙',lines:['Have a seat.. we\'ve got you','Mint tea for 30 only 🌿','Turkish coffee on hot sand ☕','Tonight\'s match on the big screen ⚽'],dmOn:'Night mode 🌙',dmOff:'Day mode ☀️',addTray:'Add to tray',trayName:'Your tray',items:n=>n===1?'1 item':n+' items',viewTray:'Order →',yourTray:'Your tray',note:'Note for the waiter (optional)',notePh:'e.g. no ice, sugar on the side..',tableQ:'Table number',howSend:'How do you want to order?',toWaiter:'Show the waiter',toWaiterS:'A big receipt to show the waiter',toWa:'Send on WhatsApp',toWaS:'Goes straight to the cashier',empty:'Your tray is empty.. pick something nice',pick:'Let\'s pick',clear:'Clear the tray',sure:'Sure? Tap again',hint1:'💡 Add several things to the tray and order them together',coach:'Added to your tray 👌 keep picking, then tap here to order',order:'Order',showHint:'Show this screen to the waiter 👆',waHead:'New order',waSent:'WhatsApp opened.. tap send ✓',cleared:'Tray cleared'}};
 const SZEN={'سنجل':'Single','دبل':'Double','صغير':'Small','كبير':'Large','وسط':'Medium'};
 const t=k=>T[L][k];
 const nm=o=>L==='en'&&o.en?o.en:o.n;
@@ -517,7 +592,7 @@ function renderStack(){
   $('#stack').innerHTML=STK.map(([id,im,c],k)=>{const s=sec(id);if(!s)return'';const its=D.items.filter(i=>i.c===id&&!i.off).slice(0,4);if(!its.length)return'';
     return `<div class="card" style="--c:${c}"><img class="bg" src="${IMG}${im}.webp" alt="" loading="${k?'lazy':'eager'}" decoding="async"><span class="n">0${k+1}</span><div class="ct">${L==='ar'?`<div class="en">${esc(s.en.toUpperCase())}</div>`:''}<h2 class="ruq">${esc(nm(s))}</h2>${its.map(i=>`<div class="crow"><span>${esc(nm(i))}</span><span>${inHH(i)?`<s>${i.p[0]}</s>${disc(i.p[0])}`:i.p[0]} ${t('cur')}</span></div>`).join('')}<button class="cgo" data-go="${id}">${t('seeSec')}</button></div></div>`}).join('');
 }
-function renderAll(){applyLang();renderInfo();renderHH();renderStack();renderCats();renderPop();renderList();reveal()}
+function renderAll(){applyLang();renderInfo();renderHH();renderStack();renderCats();renderPop();renderList();reveal();drawBar()}
 
 /* ---------- scroll spy ---------- */
 let io;
@@ -544,34 +619,87 @@ if(document.documentElement.classList.contains('dark'))setTheme(true);
 
 /* ---------- item sheet ---------- */
 let cur=null,sel={};
-function openItem(id){const it=D.items.find(x=>x.id===id);if(!it)return;cur=it;sel={sz:0,sug:1,ex:[]};drawSheet();$('#sheet').scrollTop=0;$('#shade').classList.add('on');$('#sheet').classList.add('on')}
+function openItem(id){const it=D.items.find(x=>x.id===id);if(!it)return;cur=it;sel={sz:0,sug:1,ex:[],q:1};drawSheet();$('#sheet').scrollTop=0;$('#shade').classList.add('on');$('#sheet').classList.add('on')}
 function price(){const it=cur,base=it.p[Math.min(sel.sz,it.p.length-1)],hh=inHH(it),ex=sel.ex.reduce((a,e)=>a+(D.extras.find(x=>x.id===e)?.p||0),0);return{old:hh?base+ex:0,now:(hh?disc(base):base)+ex}}
 function drawSheet(){
   const it=cur,s=sec(it.c),pr=price();
   const sizes=s.sz&&it.p.length>1?`<div class="opt"><small>${t('size')}</small><div class="seg" data-g="sz">${s.sz.map((z,i)=>`<button class="${sel.sz===i?'on':''}" data-v="${i}">${szn(z)}<i>${inHH(it)?disc(it.p[i]):it.p[i]} ${t('cur')}</i></button>`).join('')}</div></div>`:'';
   const sug=s.sugar?`<div class="opt"><small>${t('sugar')}</small><div class="seg" data-g="sug">${t('sugars').map((z,i)=>`<button class="${sel.sug===i?'on':''}" data-v="${i}">${z}</button>`).join('')}</div></div>`:'';
   const ex=s.ex.length?`<div class="opt"><small>${t('extras')}</small>${s.ex.map(id=>D.extras.find(e=>e.id===id)).filter(Boolean).map(e=>`<button class="chk ${sel.ex.includes(e.id)?'on':''}" data-ex="${e.id}"><span class="bx">${sel.ex.includes(e.id)?'✓':''}</span><span class="lb">${esc(nm(e))}</span><b>+${e.p}</b></button>`).join('')}</div>`:'';
-  $('#sheet').innerHTML=`<div class="hero2">${it.img?`<img src="${IMG}${esc(it.img)}.webp" alt="">`:''}<button class="x" data-close>✕</button></div><div class="sb"><h3 class="ruq">${esc(nm(it))}</h3>${L==='ar'?`<p class="d">${esc(it.d)}</p>`:''}<div style="margin-top:6px">${badge(it)}</div>${it.off?`<p class="d" style="color:var(--bad);font-weight:700;margin-top:12px">${t('soldout')}</p>`:sizes+sug+ex+`<div class="tot"><span>${t('total')}</span><span>${pr.old?`<s>${pr.old}</s>`:''}<b>${pr.now} ${t('cur')}</b></span></div><button class="btn b1 full" style="margin-top:14px" data-show>${t('show')}</button>`}</div>`;
+  $('#sheet').innerHTML=`<div class="hero2">${it.img?`<img src="${IMG}${esc(it.img)}.webp" alt="">`:''}<button class="x" data-close>✕</button></div><div class="sb"><h3 class="ruq">${esc(nm(it))}</h3>${L==='ar'?`<p class="d">${esc(it.d)}</p>`:''}<div style="margin-top:6px">${badge(it)}</div>${it.off?`<p class="d" style="color:var(--bad);font-weight:700;margin-top:12px">${t('soldout')}</p>`:sizes+sug+ex+`<div class="tot"><span>${t('total')}</span><span>${pr.old?`<s>${pr.old*sel.q}</s>`:''}<b>${pr.now*sel.q} ${t('cur')}</b></span></div><div class="addrow"><div class="qty big"><button data-sq="1">+</button><span>${sel.q}</span><button data-sq="-1">−</button></div><button class="addb" data-add><span class="al">${TRAY_SVG}${t('addTray')}</span></button></div><p class="hint1">${t('hint1')}</p>`}</div>`;
 }
 const closeSheet=()=>{$('#shade').classList.remove('on');$('#sheet').classList.remove('on')};
-$('#shade').onclick=closeSheet;
+$('#shade').onclick=()=>{closeSheet();closeTray()};
 $('#sheet').addEventListener('click',e=>{
   if(e.target.closest('[data-close]'))return closeSheet();
   const g=e.target.closest('.seg button');if(g){sel[g.parentNode.dataset.g]=+g.dataset.v;drawSheet();return}
   const c=e.target.closest('[data-ex]');if(c){const id=c.dataset.ex;sel.ex=sel.ex.includes(id)?sel.ex.filter(x=>x!==id):[...sel.ex,id];drawSheet();return}
-  if(e.target.closest('[data-show]'))showWaiter();
+  const q=e.target.closest('[data-sq]');if(q){sel.q=Math.max(1,Math.min(20,sel.q+ +q.dataset.sq));drawSheet();return}
+  const ad=e.target.closest('[data-add]');if(ad)addToTray(ad);
 });
 let ty=0;$('#sheet').addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
 $('#sheet').addEventListener('touchend',e=>{if($('#sheet').scrollTop<=0&&e.changedTouches[0].clientY-ty>90)closeSheet()});
 $('#app').addEventListener('click',e=>{const b=e.target.closest('.it,.pc');if(b)openItem(b.dataset.id)});
-function showWaiter(){
-  const it=cur,s=sec(it.c),pr=price(),o=[];
-  if(s.sz&&it.p.length>1)o.push(szn(s.sz[sel.sz]));
-  if(s.sugar)o.push(t('sugars')[sel.sug]);
-  sel.ex.forEach(id=>{const e=D.extras.find(x=>x.id===id);if(e)o.push('+ '+nm(e))});
-  $('#wc').innerHTML=`<div class="k ruq">${esc(D.info.name)}</div><h2 class="ruq">${esc(nm(it))}</h2><div class="o">${o.map(esc).join('<br>')}</div><div class="p">${pr.now} ${t('cur')}</div>${TABLE?`<div class="tb">${t('table')} ${esc(TABLE)}</div>`:''}<button data-wc>${t('back')}</button>`;
-  $('#wc').classList.add('on');
-}
+const TRAY_SVG='<svg viewBox="0 0 48 44"><path class="sm" d="M21 9c-2-2.5 2-4 0-7M27 9c-2-2.5 2-4 0-7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M16 12h16l-2.2 9c-.5 2 .8 3.2.8 5.5 0 2.8-2.4 4.5-6.6 4.5s-6.6-1.7-6.6-4.5c0-2.3 1.3-3.5.8-5.5z" fill="rgba(255,255,255,.92)"/><path d="M18.4 21.5h11.2c-.4 1.6.9 2.8.9 5 0 2.1-2 3.4-6.5 3.4s-6.5-1.3-6.5-3.4c0-2.2 1.3-3.4.9-5z" fill="#c0392b" opacity=".85"/><ellipse cx="24" cy="37" rx="22" ry="5.5" fill="#f3c27a"/><ellipse cx="24" cy="36" rx="16" ry="3" fill="#d29a4f"/></svg>';
+/* ---------- tray ---------- */
+let TR=[];try{TR=JSON.parse(sessionStorage.getItem('els_tray')||'[]')}catch(e){}
+const saveTR=()=>sessionStorage.setItem('els_tray',JSON.stringify(TR));
+const itm=id=>D.items.find(x=>x.id===id);
+function lineP(l){const it=itm(l.id);if(!it)return 0;const base=it.p[Math.min(l.sz,it.p.length-1)],ex=l.ex.reduce((a,e)=>a+(D.extras.find(x=>x.id===e)?.p||0),0);return((inHH(it)?disc(base):base)+ex)*l.q}
+function lineOpts(l){const it=itm(l.id),s=sec(it.c),o=[];if(s.sz&&it.p.length>1)o.push(szn(s.sz[Math.min(l.sz,s.sz.length-1)]));if(s.sugar)o.push(t('sugars')[l.sug]);l.ex.forEach(id=>{const e=D.extras.find(x=>x.id===id);if(e)o.push('+ '+nm(e))});return o}
+const trCount=()=>TR.reduce((a,l)=>a+l.q,0),trTotal=()=>TR.reduce((a,l)=>a+lineP(l),0);
+function validTR(){TR=TR.filter(l=>{const it=itm(l.id);return it&&!it.off})}
+function drawBar(bump){validTR();const n=trCount(),b=$('#tbar');document.body.classList.toggle('hastray',n>0);
+  b.innerHTML=`<span class="tic">${TRAY_SVG}<em>${n}</em></span><span class="tl"><b>${t('trayName')}</b><small>${t('items')(n)}</small></span><span class="tt">${trTotal()} ${t('cur')}</span><span class="tgo">${t('viewTray')}</span>`;
+  if(bump){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}}
+function addToTray(btn){const it=cur,l={id:it.id,sz:sel.sz,sug:sel.sug,ex:[...sel.ex].sort(),q:sel.q||1};l.k=[l.id,l.sz,l.sug,l.ex.join('+')].join('|');
+  const ex=TR.find(x=>x.k===l.k);if(ex)ex.q=Math.min(50,ex.q+l.q);else TR.push(l);saveTR();
+  const from=btn.getBoundingClientRect();closeSheet();if(navigator.vibrate)try{navigator.vibrate(18)}catch(e){}
+  const first=!document.body.classList.contains('hastray');drawBar(false);
+  fly(it.img,from,()=>{drawBar(true);coach()},first)}
+function fly(im,from,done){
+  if(!im||matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate){done();return}
+  const b=$('#tbar'),ic=b.querySelector('.tic'),f=document.createElement('img');
+  const tx=b.offsetLeft+ic.offsetLeft+ic.offsetWidth/2-35,ty=b.offsetTop+ic.offsetTop+ic.offsetHeight/2-35;
+  f.src=IMG+im+'.webp';f.className='flyer';document.body.appendChild(f);
+  const x0=from.left+from.width/2-35,y0=from.top-50;
+  const an=f.animate([{transform:`translate(${x0}px,${y0}px) scale(1.15)`},{transform:`translate(${(x0+tx)/2}px,${Math.min(y0,ty)-140}px) scale(.85) rotate(-25deg)`,offset:.45},{transform:`translate(${tx}px,${ty}px) scale(.22) rotate(-50deg)`,opacity:.7}],{duration:low?500:820,easing:'cubic-bezier(.45,0,.55,1)'});
+  an.onfinish=()=>{f.remove();done()}}
+let coT;function coach(){if(localStorage.getItem('els_coach'))return;localStorage.setItem('els_coach','1');const c=$('#coach');c.textContent=t('coach');c.classList.add('on');clearTimeout(coT);coT=setTimeout(()=>c.classList.remove('on'),5000)}
+$('#coach').onclick=()=>$('#coach').classList.remove('on');
+$('#tbar').onclick=()=>{$('#coach').classList.remove('on');openTray()};
+function openTray(){drawTray();$('#tray').scrollTop=0;$('#shade').classList.add('on');$('#tray').classList.add('on')}
+function closeTray(){$('#tray').classList.remove('on');if(!$('#sheet').classList.contains('on'))$('#shade').classList.remove('on')}
+const WA_SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+function drawTray(){validTR();const n=trCount();
+  $('#tray').innerHTML=`<div class="trh"><span class="grab"></span><div class="trt"><span class="tic">${TRAY_SVG}</span><div><h3 class="ruq">${t('yourTray')}</h3><small>${t('items')(n)}</small></div><button class="x2" data-tx>✕</button></div></div>`+
+  (n?`<div class="tls">${TR.map((l,i)=>{const it=itm(l.id);return `<div class="tli" data-i="${i}"><div class="th">${it.img?`<img src="${IMG}${esc(it.img)}.webp" alt="">`:''}</div><div class="ib"><div class="nm">${esc(nm(it))}</div><div class="ds w">${lineOpts(l).map(esc).join(' · ')}</div><b class="lp">${lineP(l)} ${t('cur')}</b></div><div class="qty"><button data-q="1">+</button><span>${l.q}</span><button data-q="-1">${l.q>1?'−':'🗑'}</button></div></div>`}).join('')}</div>
+  <div class="tfo"><label>${t('tableQ')}<input class="f" id="tTable" inputmode="numeric" maxlength="6" value="${esc(TABLE||sessionStorage.getItem('els_tbl')||'')}"></label><label>${t('note')}<textarea class="f" id="tNote" rows="2" maxlength="200" placeholder="${t('notePh')}">${esc(sessionStorage.getItem('els_note')||'')}</textarea></label></div>
+  <div class="ttot"><span>${t('total')}</span><b>${trTotal()} ${t('cur')}</b></div><div class="svc2">${esc(t('svc')[D.info.svc]||'')}</div>
+  <div class="sendh">${t('howSend')}</div>
+  <div class="sends"><button class="snd w" data-send="waiter"><span class="si">🧾</span><b>${t('toWaiter')}</b><small>${t('toWaiterS')}</small></button><button class="snd g" data-send="wa"><span class="si">${WA_SVG}</span><b>${t('toWa')}</b><small>${t('toWaS')}</small></button></div>
+  <button class="clr" data-clr>${t('clear')}</button>`
+  :`<div class="tempty"><span class="tic">${TRAY_SVG}</span><p>${t('empty')}</p><button class="btn b1" data-tx>${t('pick')}</button></div>`)}
+$('#tray').addEventListener('input',e=>{if(e.target.id==='tTable')sessionStorage.setItem('els_tbl',e.target.value);if(e.target.id==='tNote')sessionStorage.setItem('els_note',e.target.value)});
+let clrT;
+$('#tray').addEventListener('click',e=>{
+  if(e.target.closest('[data-tx]'))return closeTray();
+  const q=e.target.closest('[data-q]');if(q){const row=q.closest('.tli'),i=+row.dataset.i,l=TR[i];l.q+= +q.dataset.q;
+    if(l.q<=0){row.classList.add('out');setTimeout(()=>{TR.splice(i,1);saveTR();drawTray();drawBar()},250)}else{saveTR();drawTray();drawBar(true)}return}
+  const sd=e.target.closest('[data-send]');if(sd){sd.dataset.send==='wa'?sendWa():showOrder();return}
+  const c=e.target.closest('[data-clr]');if(c){if(c.classList.contains('sure')){TR=[];saveTR();drawBar();closeTray();toast(t('cleared'))}else{c.classList.add('sure');c.textContent=t('sure');clearTimeout(clrT);clrT=setTimeout(()=>{c.classList.remove('sure');c.textContent=t('clear')},2500)}}
+});
+let tty=0;$('#tray').addEventListener('touchstart',e=>tty=e.touches[0].clientY,{passive:true});
+$('#tray').addEventListener('touchend',e=>{if($('#tray').scrollTop<=0&&e.changedTouches[0].clientY-tty>90)closeTray()});
+const ordTable=()=>($('#tTable')?.value||'').trim(),ordNote=()=>($('#tNote')?.value||'').trim();
+function showOrder(){const tb=ordTable(),no=ordNote();
+  $('#wc').innerHTML=`<div class="bon"><div class="bn ruq">${esc(D.info.name)}</div><div class="bt">${tb?`${t('table')} <b>${esc(tb)}</b>`:t('order')}</div>${TR.map(l=>`<div class="br"><span class="bq">${l.q}×</span><span class="bnm">${esc(nm(itm(l.id)))}<small>${lineOpts(l).map(esc).join(' · ')}</small></span><span class="bp">${lineP(l)}</span></div>`).join('')}${no?`<div class="bno">✍️ ${esc(no)}</div>`:''}<div class="btot"><span>${t('total')}</span><b>${trTotal()} ${t('cur')}</b></div><div class="btm">${new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</div></div><p class="bhint">${t('showHint')}</p><button data-wc>${t('back')}</button>`;
+  $('#wc').classList.add('on')}
+function sendWa(){const tb=ordTable(),no=ordNote(),c=t('cur');
+  const out=[`🧾 ${t('waHead')} · ${D.info.name}`];if(tb)out.push(`📍 ${t('table')} ${tb}`);out.push('');
+  TR.forEach(l=>{const o=lineOpts(l);out.push(`▪️ ${l.q}× ${nm(itm(l.id))}${o.length?` (${o.join('، ')})`:''} = ${lineP(l)} ${c}`)});
+  out.push('',`💰 ${t('total')}: ${trTotal()} ${c}`);if(no)out.push(`✍️ ${no}`);
+  window.open(`https://wa.me/${String(D.info.wa).replace(/\D/g,'')}?text=${encodeURIComponent(out.join('\n'))}`,'_blank');toast(t('waSent'))}
 $('#wc').onclick=e=>{if(e.target.closest('[data-wc]'))$('#wc').classList.remove('on')};
 
 /* ---------- wifi ---------- */
