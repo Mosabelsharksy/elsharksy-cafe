@@ -353,6 +353,64 @@ html.dark .snd.w{border-color:var(--line)}
 .btm{text-align:center;font-size:11px;color:#86735f;margin-top:8px;direction:ltr}
 .bhint{margin-top:16px;color:#f3c27a;font-size:15px;font-weight:700}
 .lite .addb:after{animation:none}.lite .tic .sm{animation:none}
+
+/* ===== C3: search overlay ===== */
+.so{position:fixed;inset:0;z-index:38;background:var(--bg);overflow-y:auto;clip-path:circle(0px at var(--x,85%) var(--y,30px));visibility:hidden;transition:clip-path .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s}
+.so.on{clip-path:circle(160% at var(--x,85%) var(--y,30px));visibility:visible;transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s}
+body.sopen{overflow:hidden}body.sopen .tbar{z-index:39}
+.sow{max-width:520px;margin:0 auto;padding:0 14px 130px}
+.sobar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:8px;padding:12px 0 10px}
+.sinp{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:0 12px;height:50px;transition:border-color .2s,box-shadow .2s}
+.sinp:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px rgba(181,86,42,.15)}
+.sinp svg{width:20px;flex:0 0 20px;color:var(--acc)}
+.sinp input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:17px;height:100%}
+.sinp input::-webkit-search-cancel-button{display:none}
+.sx{width:26px;height:26px;border-radius:50%;background:var(--line);font-size:12px;display:none}.sx.on{display:grid;place-items:center}
+.scl{font-weight:800;color:var(--acc2);padding:8px 4px;font-size:15px}
+.sfl{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.sfl::-webkit-scrollbar{display:none}
+.sch{flex:0 0 auto;padding:7px 14px;border-radius:30px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;transition:.2s}
+.sch.on{background:var(--dark);border-color:var(--dark);color:#f3e3c3}
+html.dark .sch.on{background:#f3c27a;border-color:#f3c27a;color:#1b130c}
+.sgt{font-size:13px;color:var(--mut);font-weight:700;margin:10px 0 8px}
+.ssg{display:flex;flex-wrap:wrap;gap:8px}
+.sw{padding:8px 14px;border-radius:14px;border:1.5px dashed #d9b98f;font-size:14px;font-weight:700;color:var(--acc2);animation:sin .4s both}
+.ssec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ssec button{padding:12px 6px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:800;animation:sin .4s both}
+.scount{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.sr{display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:8px;border-radius:20px;background:var(--card);border:1px solid var(--line);cursor:pointer;animation:sin .4s var(--d,0ms) both}
+.sr .th{flex:0 0 58px;height:58px}
+.sr .sp{color:var(--acc);font-weight:900;font-size:15px;white-space:nowrap}
+.sr.off{opacity:.5}
+@keyframes sin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+mark{background:#f3c27a;color:#24170e;border-radius:4px;padding:0 2px}
+.qa{flex:0 0 38px;width:38px;height:38px;border-radius:13px;background:linear-gradient(110deg,#8a3d18,#c4612c);color:#fff;font-size:22px;font-weight:900;display:grid;place-items:center;box-shadow:0 6px 14px rgba(138,61,24,.3)}
+.qa:active{transform:scale(.88)}
+.snr{text-align:center;padding:30px 10px}.snri{font-size:46px;animation:shk 1.2s ease-in-out infinite}.snr b{display:block;margin:8px 0 4px;font-size:16px}.snr p{color:var(--mut);font-size:13px;margin-bottom:12px}.snr .ssg{justify-content:center}
+@keyframes shk{0%,100%{rotate:0}25%{rotate:-12deg}75%{rotate:12deg}}
+/* ===== C3: dock buttons ===== */
+.bar{background:none!important;border-top:0;padding:0 12px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
+.dock{pointer-events:auto;max-width:430px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;height:64px;border-radius:24px;background:rgba(36,23,14,.96);box-shadow:0 12px 30px rgba(36,23,14,.35);padding:0 6px 7px}
+html.dark .dock{background:rgba(33,26,19,.97);border:1px solid var(--line)}
+.dk{display:grid;justify-items:center;gap:3px;color:#f3e3c3;font-size:11px;font-weight:700;padding-top:6px}
+.di{width:32px;height:32px;display:grid;place-items:center;border-radius:12px;transition:transform .15s}
+.di svg{width:22px;height:22px}
+.dk:active .di{transform:scale(.85)}
+.dk.wa{font-size:12px}.dk.wa .di{margin-top:-34px}
+.dk.wa .di{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4be08a,#1da851);color:#fff;box-shadow:0 10px 22px rgba(29,168,81,.45),0 0 0 5px var(--bg);position:relative}
+.dk.wa .di svg{width:30px;height:30px}
+.dk.wa .di:before,.dk.wa .di:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2.6s ease-out infinite}
+.dk.wa .di:after{animation-delay:1.3s}
+.dk.wa b{color:#7fe3a6}
+@keyframes ring{from{transform:scale(1);opacity:.85}to{transform:scale(1.75);opacity:0}}
+.dph svg{animation:wig 4.5s ease-in-out infinite}
+@keyframes wig{0%,82%,100%{rotate:0deg}85%{rotate:-18deg}88%{rotate:16deg}91%{rotate:-12deg}94%{rotate:8deg}97%{rotate:0deg}}
+.dpin svg{animation:hop 3.5s ease-in-out infinite}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-7px)}86%{transform:translateY(0)}91%{transform:translateY(-2px)}}
+.tbar{bottom:calc(86px + env(safe-area-inset-bottom))}
+.coach{bottom:calc(160px + env(safe-area-inset-bottom))}
+body.hastray #app{padding-bottom:176px}
+.lite .dk.wa .di:before,.lite .dk.wa .di:after,.lite .dph svg,.lite .dpin svg,.lite .snri{animation:none}
+.lite .so{transition:none;clip-path:none}
 /* weak phones: no sticky stack, no ken burns, no shine */
 .lite .card{position:relative;top:0;height:400px;box-shadow:0 8px 20px rgba(36,23,14,.18)}
 .lite .play .hero img,.lite .hero img{animation:none;transform:none}
@@ -377,7 +435,6 @@ html.dark .snd.w{border-color:var(--line)}
       <button class="tgl" id="theme" aria-label="dark mode"><span class="ray"></span><span class="knob"></span><i></i><i></i><i></i></button>
       <button class="lng" id="lang" aria-label="language"><span class="lk"></span><b>ع</b><b>EN</b></button>
     </div>
-    <div class="srch" id="srch"><input id="q" type="search" autocomplete="off"></div>
     <nav class="cats" id="cats"></nav>
   </header>
 
@@ -404,12 +461,13 @@ html.dark .snd.w{border-color:var(--line)}
   </div>
 </div>
 
-<div class="bar"><div class="in">
-  <a class="btn b1" id="bWa" target="_blank" rel="noopener" data-t="wa">واتساب</a>
-  <a class="btn b2" id="bMap" target="_blank" rel="noopener" data-t="map">اللوكيشن</a>
-  <a class="btn b2" id="bCall" data-t="call">اتصل</a>
-</div></div>
+<div class="bar"><nav class="dock">
+  <a class="dk" id="bCall"><span class="di dph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><b data-t="call">اتصل</b></a>
+  <a class="dk wa" id="bWa" target="_blank" rel="noopener"><span class="di"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span><b data-t="wa">واتساب</b></a>
+  <a class="dk" id="bMap" target="_blank" rel="noopener"><span class="di dpin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><b data-t="map">اللوكيشن</b></a>
+</nav></div>
 
+<div class="so" id="so"><div class="sow"><div class="sobar"><label class="sinp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button class="sx" id="qx" aria-label="clear">✕</button></label><button class="scl" id="sClose" data-t="cancel">إلغاء</button></div><div id="sRes"></div></div></div>
 <div class="shade" id="shade"></div>
 <div class="sheet" id="sheet"></div>
 <div class="sheet tray" id="tray"></div>
@@ -530,8 +588,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 
 /* ---------- i18n ---------- */
 let L=localStorage.getItem('els_lang')||'ar';
-const T={ar:{open:'افتح المنيو',hint:'اضغط في أي حتة',menuWord:'المنيو',popular:'الناس بتطلب إيه',swipe:'اسحب ←',wifi:'باسورد الواي فاي',owner:'🔑 دخول صاحب المكان',wa:'واتساب',map:'اللوكيشن',call:'اتصل',search:'دوّر على مشروب أو أكلة...',nores:'مش لاقيين حاجة بالاسم ده 🤔',soldout:'خلص النهارده',pop:'الأكتر طلب',new:'جديد',size:'الحجم',sugar:'السكر',sugars:['سادة','مظبوط','زيادة'],extras:'إضافات',total:'الإجمالي',show:'اعرضها على الويتر',back:'رجوع',table:'ترابيزة',welcome:'أهلاً بيك',hhOn:p=>`🔥 هابي آور دلوقتي: خصم ${p}%`,hhOff:(f,t)=>`⏰ الهابي آور كل يوم من ${f} لـ ${t}`,hhLeft:m=>`فاضل ${m}`,on:t=>`فاتحين لحد ${t}`,off:t=>`قافلين.. بنفتح ${t}`,svc:['الأسعار شاملة الضريبة والخدمة','الأسعار شاملة الضريبة · يضاف 12% خدمة','يضاف 14% ضريبة و12% خدمة'],net:'الشبكة',pass:'الباسورد',copy:'الباسورد اتنسخ ✓',cur:'ج',extrasT:'الإضافات',pour:'ثواني.. بنصبّلك',seeAll:'المنيو كله',tour:'اتفرّج الأول ↓',fullMenu:'المنيو كله',seeSec:'شوف القسم كله ←',tag:'قهوة على الرملة · وقعدة على مزاجك',greet:h=>h>=5&&h<12?'صباح الفل ☀️':h>=12&&h<17?'نهارك فل يا باشا 🌤️':'مساء الفل 🌙',lines:['اتفضل.. الكرسي مستنيك','الشاي بالنعناع بـ 30 بس 🌿','القهوة التركي على الرملة ☕','الماتش الليلة على الشاشة الكبيرة ⚽'],dmOn:'الوضع الليلي 🌙',dmOff:'الوضع النهاري ☀️',addTray:'حطها على الصينية',trayName:'الصينية',items:n=>n===1?'صنف واحد':n===2?'صنفين':n<=10?n+' أصناف':n+' صنف',viewTray:'اطلب ←',yourTray:'صينيتك',note:'ملاحظة للويتر (اختياري)',notePh:'مثلاً: من غير تلج، السكر على جنب..',tableQ:'رقم الترابيزة',howSend:'تحب تطلب إزاي؟',toWaiter:'اعرضها على الويتر',toWaiterS:'هيظهر بون كبير توريه للويتر',toWa:'ابعتها واتساب',toWaS:'الطلب يوصل للكاشير على طول',empty:'الصينية لسه فاضية.. اختار حاجة حلوة',pick:'يلا نختار',clear:'فضّي الصينية',sure:'متأكد؟ دوس تاني',hint1:'💡 تقدر تحط كذا حاجة على الصينية وتطلبهم مرة واحدة',coach:'اتحطت على الصينية 👌 كمّل اختار براحتك، ولما تخلص دوس هنا واطلب',order:'طلب',showHint:'وري الشاشة دي للويتر 👆',waHead:'طلب جديد',waSent:'فتحنالك واتساب.. دوس إرسال ✓',cleared:'الصينية فضيت'},
-en:{open:'Open the menu',hint:'Tap anywhere',menuWord:'MENU',popular:'Most ordered',swipe:'Swipe →',wifi:'Wi-Fi password',owner:'🔑 Owner login',wa:'WhatsApp',map:'Location',call:'Call',search:'Search drinks or food...',nores:'Nothing found 🤔',soldout:'Sold out today',pop:'Popular',new:'New',size:'Size',sugar:'Sugar',sugars:['No sugar','Medium','Sweet'],extras:'Extras',total:'Total',show:'Show it to the waiter',back:'Back',table:'Table',welcome:'Welcome',hhOn:p=>`🔥 Happy hour now: ${p}% off`,hhOff:(f,t)=>`⏰ Happy hour daily ${f} – ${t}`,hhLeft:m=>`${m} left`,on:t=>`Open until ${t}`,off:t=>`Closed · opens ${t}`,svc:['Prices include tax & service','Prices include tax · 12% service added','14% VAT & 12% service added'],net:'Network',pass:'Password',copy:'Password copied ✓',cur:'EGP',extrasT:'Extras',pour:'Pouring your cup...',seeAll:'Full menu',tour:'Take a look ↓',fullMenu:'Full menu',seeSec:'See all →',tag:'Sand-brewed coffee · stay as long as you like',greet:h=>h>=5&&h<12?'Good morning ☀️':h>=12&&h<17?'Good afternoon 🌤️':'Good evening 🌙',lines:['Have a seat.. we\'ve got you','Mint tea for 30 only 🌿','Turkish coffee on hot sand ☕','Tonight\'s match on the big screen ⚽'],dmOn:'Night mode 🌙',dmOff:'Day mode ☀️',addTray:'Add to tray',trayName:'Your tray',items:n=>n===1?'1 item':n+' items',viewTray:'Order →',yourTray:'Your tray',note:'Note for the waiter (optional)',notePh:'e.g. no ice, sugar on the side..',tableQ:'Table number',howSend:'How do you want to order?',toWaiter:'Show the waiter',toWaiterS:'A big receipt to show the waiter',toWa:'Send on WhatsApp',toWaS:'Goes straight to the cashier',empty:'Your tray is empty.. pick something nice',pick:'Let\'s pick',clear:'Clear the tray',sure:'Sure? Tap again',hint1:'💡 Add several things to the tray and order them together',coach:'Added to your tray 👌 keep picking, then tap here to order',order:'Order',showHint:'Show this screen to the waiter 👆',waHead:'New order',waSent:'WhatsApp opened.. tap send ✓',cleared:'Tray cleared'}};
+const T={ar:{open:'افتح المنيو',hint:'اضغط في أي حتة',menuWord:'المنيو',popular:'الناس بتطلب إيه',swipe:'اسحب ←',wifi:'باسورد الواي فاي',owner:'🔑 دخول صاحب المكان',wa:'واتساب',map:'اللوكيشن',call:'اتصل',search:'دوّر على مشروب أو أكلة...',nores:'مش لاقيين حاجة بالاسم ده 🤔',soldout:'خلص النهارده',pop:'الأكتر طلب',new:'جديد',size:'الحجم',sugar:'السكر',sugars:['سادة','مظبوط','زيادة'],extras:'إضافات',total:'الإجمالي',show:'اعرضها على الويتر',back:'رجوع',table:'ترابيزة',welcome:'أهلاً بيك',hhOn:p=>`🔥 هابي آور دلوقتي: خصم ${p}%`,hhOff:(f,t)=>`⏰ الهابي آور كل يوم من ${f} لـ ${t}`,hhLeft:m=>`فاضل ${m}`,on:t=>`فاتحين لحد ${t}`,off:t=>`قافلين.. بنفتح ${t}`,svc:['الأسعار شاملة الضريبة والخدمة','الأسعار شاملة الضريبة · يضاف 12% خدمة','يضاف 14% ضريبة و12% خدمة'],net:'الشبكة',pass:'الباسورد',copy:'الباسورد اتنسخ ✓',cur:'ج',extrasT:'الإضافات',pour:'ثواني.. بنصبّلك',seeAll:'المنيو كله',tour:'اتفرّج الأول ↓',fullMenu:'المنيو كله',seeSec:'شوف القسم كله ←',tag:'قهوة على الرملة · وقعدة على مزاجك',greet:h=>h>=5&&h<12?'صباح الفل ☀️':h>=12&&h<17?'نهارك فل يا باشا 🌤️':'مساء الفل 🌙',lines:['اتفضل.. الكرسي مستنيك','الشاي بالنعناع بـ 30 بس 🌿','القهوة التركي على الرملة ☕','الماتش الليلة على الشاشة الكبيرة ⚽'],dmOn:'الوضع الليلي 🌙',dmOff:'الوضع النهاري ☀️',addTray:'حطها على الصينية',trayName:'الصينية',items:n=>n===1?'صنف واحد':n===2?'صنفين':n<=10?n+' أصناف':n+' صنف',viewTray:'اطلب ←',yourTray:'صينيتك',note:'ملاحظة للويتر (اختياري)',notePh:'مثلاً: من غير تلج، السكر على جنب..',tableQ:'رقم الترابيزة',howSend:'تحب تطلب إزاي؟',toWaiter:'اعرضها على الويتر',toWaiterS:'هيظهر بون كبير توريه للويتر',toWa:'ابعتها واتساب',toWaS:'الطلب يوصل للكاشير على طول',empty:'الصينية لسه فاضية.. اختار حاجة حلوة',pick:'يلا نختار',clear:'فضّي الصينية',sure:'متأكد؟ دوس تاني',cancel:'إلغاء',cheap:'أقل من 50 ج',fHH:'عليها خصم',tryT:'جرّب تدوّر على',bySec:'أو اختار قسم',found:n=>`لقينا ${n} ${n===1?'صنف':n<=10?'أصناف':'صنف'}`,sugg:['قهوة','مانجا','لاتيه','شيك','فراولة','وافل'],hint1:'💡 تقدر تحط كذا حاجة على الصينية وتطلبهم مرة واحدة',coach:'اتحطت على الصينية 👌 كمّل اختار براحتك، ولما تخلص دوس هنا واطلب',order:'طلب',showHint:'وري الشاشة دي للويتر 👆',waHead:'طلب جديد',waSent:'فتحنالك واتساب.. دوس إرسال ✓',cleared:'الصينية فضيت'},
+en:{open:'Open the menu',hint:'Tap anywhere',menuWord:'MENU',popular:'Most ordered',swipe:'Swipe →',wifi:'Wi-Fi password',owner:'🔑 Owner login',wa:'WhatsApp',map:'Location',call:'Call',search:'Search drinks or food...',nores:'Nothing found 🤔',soldout:'Sold out today',pop:'Popular',new:'New',size:'Size',sugar:'Sugar',sugars:['No sugar','Medium','Sweet'],extras:'Extras',total:'Total',show:'Show it to the waiter',back:'Back',table:'Table',welcome:'Welcome',hhOn:p=>`🔥 Happy hour now: ${p}% off`,hhOff:(f,t)=>`⏰ Happy hour daily ${f} – ${t}`,hhLeft:m=>`${m} left`,on:t=>`Open until ${t}`,off:t=>`Closed · opens ${t}`,svc:['Prices include tax & service','Prices include tax · 12% service added','14% VAT & 12% service added'],net:'Network',pass:'Password',copy:'Password copied ✓',cur:'EGP',extrasT:'Extras',pour:'Pouring your cup...',seeAll:'Full menu',tour:'Take a look ↓',fullMenu:'Full menu',seeSec:'See all →',tag:'Sand-brewed coffee · stay as long as you like',greet:h=>h>=5&&h<12?'Good morning ☀️':h>=12&&h<17?'Good afternoon 🌤️':'Good evening 🌙',lines:['Have a seat.. we\'ve got you','Mint tea for 30 only 🌿','Turkish coffee on hot sand ☕','Tonight\'s match on the big screen ⚽'],dmOn:'Night mode 🌙',dmOff:'Day mode ☀️',addTray:'Add to tray',trayName:'Your tray',items:n=>n===1?'1 item':n+' items',viewTray:'Order →',yourTray:'Your tray',note:'Note for the waiter (optional)',notePh:'e.g. no ice, sugar on the side..',tableQ:'Table number',howSend:'How do you want to order?',toWaiter:'Show the waiter',toWaiterS:'A big receipt to show the waiter',toWa:'Send on WhatsApp',toWaS:'Goes straight to the cashier',empty:'Your tray is empty.. pick something nice',pick:'Let\'s pick',clear:'Clear the tray',sure:'Sure? Tap again',cancel:'Cancel',cheap:'Under 50 EGP',fHH:'On discount',tryT:'Try searching',bySec:'Or pick a section',found:n=>`${n} found`,sugg:['coffee','mango','latte','shake','strawberry','waffle'],hint1:'💡 Add several things to the tray and order them together',coach:'Added to your tray 👌 keep picking, then tap here to order',order:'Order',showHint:'Show this screen to the waiter 👆',waHead:'New order',waSent:'WhatsApp opened.. tap send ✓',cleared:'Tray cleared'}};
 const SZEN={'سنجل':'Single','دبل':'Double','صغير':'Small','كبير':'Large','وسط':'Medium'};
 const t=k=>T[L][k];
 const nm=o=>L==='en'&&o.en?o.en:o.n;
@@ -561,7 +619,6 @@ const row=it=>`<button class="it ${it.off?'off':''}" data-id="${it.id}"><div cla
 let q='';
 function renderList(){
   const el=$('#list');
-  if(q){const k=q.toLowerCase(),r=D.items.filter(i=>(i.n+' '+i.en+' '+i.d).toLowerCase().includes(k));el.innerHTML=`<section class="sec">${r.length?r.map(row).join(''):`<p class="empty">${t('nores')}</p>`}</section>`;return}
   el.innerHTML=D.secs.map(s=>{const its=D.items.filter(i=>i.c===s.id);if(!its.length)return'';
     const cols=s.sz?`<div class="cols">${s.sz.map(z=>`<span>${szn(z)}</span>`).join('')}</div>`:'';
     return `<section class="sec rv" id="s-${s.id}"><div class="sec-h"><div><h3 class="ruq">${esc(nm(s))}</h3>${L==='ar'?`<div class="en">${esc(s.en.toUpperCase())}</div>`:''}</div>${cols}</div>${its.map(row).join('')}</section>`}).join('')
@@ -599,13 +656,40 @@ let io;
 function spy(){if(io)io.disconnect();if(!('IntersectionObserver' in window))return;
   io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(2);$$('.cat').forEach(c=>{const on=c.dataset.s===id;c.classList.toggle('on',on);if(on){const p=c.parentNode;p.scrollLeft=c.offsetLeft-p.clientWidth/2+c.clientWidth/2}})}})},{rootMargin:'-120px 0px -70% 0px'});
   $$('.sec[id^="s-"]').forEach(s=>io.observe(s))}
-$('#cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;if(q){q='';$('#q').value='';$('#srch').classList.remove('on');renderList()}goSec(b.dataset.s)};
+$('#cats').onclick=e=>{const b=e.target.closest('.cat');if(b)goSec(b.dataset.s)};
 function goSec(id){const s=$('#s-'+id);if(s)window.scrollTo({top:s.getBoundingClientRect().top+scrollY-112,behavior:low?'auto':'smooth'})}
 $('#stack').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)goSec(g.dataset.go)});
 $('#goList').onclick=()=>{const l=$('#lhead');window.scrollTo({top:l.getBoundingClientRect().top+scrollY-70,behavior:low?'auto':'smooth'})};
 $('#goStack').onclick=()=>{const l=$('#stack');window.scrollTo({top:l.getBoundingClientRect().top+scrollY-50,behavior:low?'auto':'smooth'})};
-$('#sBtn').onclick=()=>{const s=$('#srch');s.classList.toggle('on');if(s.classList.contains('on'))$('#q').focus();else{q='';$('#q').value='';renderList()}};
-$('#q').oninput=e=>{q=e.target.value.trim();renderList()};
+/* ---------- search ---------- */
+let sf='',sdT,phT,phI=0;
+const norm=x=>String(x||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+function hl(txt,k){if(!k)return esc(txt);const i=norm(txt).indexOf(k.split(/\s+/)[0]);if(i<0)return esc(txt);const n=k.split(/\s+/)[0].length;return esc(txt.slice(0,i))+'<mark>'+esc(txt.slice(i,i+n))+'</mark>'+esc(txt.slice(i+n))}
+const SYN={'عصير':['عصير','عصاير','فريش'],'عصاير':['عصاير','عصير','فريش'],'بارد':['ايس','فرابيه','عصاير','موهيتو','شيك','سموذي','ساقع'],'ساقع':['ايس','فرابيه','عصاير','موهيتو','شيك','سموذي','ساقع'],'سخن':['قهوه','شاي','هوت','سحلب','اعشاب'],'اكل':['سناكس','ساندوتش','كلوب','بطاطس','راب','ناتشوز'],'حلويات':['حلو','وافل','كريب','كيك','براوني'],'شيكولاته':['شوكولا','شيكولا','نوتيلا','موكا'],'شوكولاته':['شوكولا','شيكولا','نوتيلا','موكا'],'cold':['iced','frappe','juice','shake','mojito','smoothie'],'hot':['coffee','tea','hot','sahlab']};
+function sItems(){const k=norm(q).trim();return D.items.filter(i=>{const s=sec(i.c),hay=norm([i.n,i.en,i.d,s&&s.n,s&&s.en].join(' '));
+  if(k&&!k.split(/\s+/).every(w=>(SYN[w]||[w]).some(x=>hay.includes(x))))return false;
+  if(sf==='cheap'&&i.p[0]>50)return false;if(sf==='hh'&&!inHH(i))return false;if(sf==='new'&&i.b!=='new')return false;if(sf==='pop'&&i.b!=='pop')return false;return true})}
+const sugBtns=()=>t('sugg').map((w,n)=>`<button class="sw" style="animation-delay:${n*40}ms" data-w="${esc(w)}">${esc(w)}</button>`).join('');
+function drawSearch(){const k=norm(q).trim(),F=[['pop','🔥 '+t('pop')],['new','✨ '+t('new')],['cheap','💸 '+t('cheap')]];if(hhActive())F.unshift(['hh','⏰ '+t('fHH')]);
+  let h=`<div class="sfl">${F.map(([id,l])=>`<button class="sch ${sf===id?'on':''}" data-f="${id}">${l}</button>`).join('')}</div>`;
+  if(!k&&!sf)h+=`<div class="sgt">${t('tryT')}</div><div class="ssg">${sugBtns()}</div><div class="sgt">${t('bySec')}</div><div class="ssec">${D.secs.map((s,n)=>`<button style="animation-delay:${n*30}ms" data-gs="${s.id}">${esc(nm(s))}</button>`).join('')}</div>`;
+  else{const r=sItems();h+=r.length?`<div class="scount">${t('found')(r.length)}</div>`+r.map((i,n)=>`<div class="sr ${i.off?'off':''}" style="--d:${Math.min(n,12)*35}ms" data-id="${i.id}"><div class="th">${i.img?`<img src="${IMG}${esc(i.img)}.webp" alt="" loading="lazy">`:''}</div><div class="ib"><div class="nm">${hl(nm(i),k)}</div><div class="ds">${esc(nm(sec(i.c)))}</div></div><b class="sp">${inHH(i)?disc(i.p[0]):i.p[0]} ${t('cur')}</b>${i.off?`<span class="gone">${t('soldout')}</span>`:`<button class="qa" data-qa="${i.id}" aria-label="add">+</button>`}</div>`).join('')
+    :`<div class="snr"><div class="snri">🤔</div><b>${t('nores')}</b><p>${t('tryT')}</p><div class="ssg">${sugBtns()}</div></div>`}
+  $('#sRes').innerHTML=h;$('#qx').classList.toggle('on',!!q)}
+function phLoop(){const ex=t('sugg');$('#q').placeholder=t('search')+'  '+(L==='ar'?'جرّب: ':'try: ')+ex[phI++%ex.length];phT=setTimeout(phLoop,1800)}
+function openSearch(){const r=$('#sBtn').getBoundingClientRect(),o=$('#so');o.style.setProperty('--x',r.left+r.width/2+'px');o.style.setProperty('--y',r.top+r.height/2+'px');
+  drawSearch();o.classList.add('on');document.body.classList.add('sopen');phLoop();setTimeout(()=>$('#q').focus(),low?0:350)}
+function closeSearch(){$('#so').classList.remove('on');document.body.classList.remove('sopen');clearTimeout(phT);$('#q').blur();setTimeout(()=>{q='';sf='';$('#q').value=''},500)}
+$('#sBtn').onclick=openSearch;$('#sClose').onclick=closeSearch;
+$('#qx').onclick=e=>{e.preventDefault();q='';$('#q').value='';drawSearch();$('#q').focus()};
+$('#q').oninput=e=>{q=e.target.value;clearTimeout(sdT);sdT=setTimeout(drawSearch,90)};
+$('#q').onkeydown=e=>{if(e.key==='Enter')$('#q').blur();if(e.key==='Escape')closeSearch()};
+$('#sRes').addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');if(f){sf=sf===f.dataset.f?'':f.dataset.f;drawSearch();return}
+  const w=e.target.closest('[data-w]');if(w){q=w.dataset.w;$('#q').value=q;drawSearch();return}
+  const g=e.target.closest('[data-gs]');if(g){closeSearch();setTimeout(()=>goSec(g.dataset.gs),low?0:300);return}
+  const a=e.target.closest('[data-qa]');if(a){const it=itm(a.dataset.qa);if(!it)return;cur=it;sel={sz:0,sug:1,ex:[],q:1};addToTray(a);return}
+  const r=e.target.closest('.sr');if(r)openItem(r.dataset.id)});
 $('#lang').onclick=()=>{const b=$('#lang');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
   const run=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('els_lang',L);renderAll();ci=0;li=0;typeLoop()};
   if(!low&&document.startViewTransition)document.startViewTransition(run);else run()};
