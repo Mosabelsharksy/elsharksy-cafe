@@ -466,6 +466,56 @@ html.dark .dlb{background:#3a1f1a}
 .xx{transition:transform .3s}.xx:active{transform:rotate(90deg) scale(.9)}
 .olink b{color:var(--acc2)}.olink code{display:block;margin:8px 0;padding:10px;border-radius:12px;background:var(--bg);font-size:12px;word-break:break-all;direction:ltr;text-align:left}
 .hint2{font-size:11px;color:var(--mut);font-weight:400}
+
+/* ===== place page ===== */
+.pl{position:fixed;inset:0;z-index:37;background:var(--bg);overflow-y:auto;transform:translateX(-100%);visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s}
+[dir=ltr] .pl{transform:translateX(100%)}
+.pl.on,[dir=ltr] .pl.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s}
+body.plopen{overflow:hidden}
+.plw{max-width:520px;margin:0 auto;padding:0 14px 120px}
+.plh{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 0;background:var(--bg)}
+.plh h2{font-size:28px;color:var(--acc2)}
+.plb{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}.plb svg{width:18px}
+[dir=ltr] .plb svg{transform:scaleX(-1)}
+.plhero{border-radius:26px;padding:20px;background:linear-gradient(140deg,#3b2213,#8a3d18);color:#f3e3c3;position:relative;overflow:hidden}
+.plhero h3{font-size:44px;line-height:1.1;color:#fff}.plhero p{font-size:13px;opacity:.85;margin-top:4px}
+.plhero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:30px solid rgba(243,194,122,.12);top:-60px;inset-inline-end:-50px}
+.ost{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:30px;background:rgba(0,0,0,.25);font-weight:800;font-size:14px}
+.ost b{width:9px;height:9px;border-radius:50%;background:#ff6b5b}.ost.on b{background:#5bd16b;box-shadow:0 0 0 0 rgba(91,209,107,.7);animation:lv 1.8s infinite}
+@keyframes lv{70%{box-shadow:0 0 0 10px rgba(91,209,107,0)}100%{box-shadow:0 0 0 0 rgba(91,209,107,0)}}
+.pc2{margin-top:12px;border-radius:24px;padding:16px;background:var(--card);border:1px solid var(--line);animation:sin .45s both}
+.pc2:nth-child(3){animation-delay:.06s}.pc2:nth-child(4){animation-delay:.12s}.pc2:nth-child(5){animation-delay:.18s}.pc2:nth-child(6){animation-delay:.24s}
+.pct{display:flex;align-items:center;gap:8px;font-weight:900;font-size:16px;margin-bottom:10px}.pct span{font-size:20px}.pct em{font-style:normal}
+.hrs{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:700}.hrs b{font-size:18px;color:var(--acc2)}
+.hbar{position:relative;height:12px;border-radius:12px;background:var(--bg);margin:12px 0 6px;overflow:hidden}
+.hbar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:12px;background:linear-gradient(90deg,#f3c27a,#c4612c);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .3s}
+[dir=rtl] .hbar i{background:linear-gradient(270deg,#f3c27a,#c4612c)}
+.hleft{font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
+.mapart{position:relative;height:150px;border-radius:18px;overflow:hidden;background:#eadfca;
+ background-image:linear-gradient(90deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(0deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(35deg,transparent 48%,#f6efe2 48% 52%,transparent 52%),radial-gradient(circle at 20% 30%,#cfe3c0 0 22px,transparent 23px),radial-gradient(circle at 80% 75%,#cfe3c0 0 28px,transparent 29px),linear-gradient(90deg,transparent 18%,#f6efe2 18% 21%,transparent 21%),linear-gradient(0deg,transparent 75%,#f6efe2 75% 78%,transparent 78%);
+ background-size:100% 100%}
+html.dark .mapart{filter:invert(.88) hue-rotate(180deg) saturate(.6)}
+.mpin{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-38px 0 0 -20px;color:#c63b2b;animation:pinb 2s ease-in-out infinite;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+html.dark .mpin{filter:invert(.88) hue-rotate(180deg) drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+.mpin:after{content:"";position:absolute}
+.msh{position:absolute;left:50%;top:50%;width:26px;height:8px;margin:2px 0 0 -13px;border-radius:50%;background:rgba(0,0,0,.18);animation:shd 2s ease-in-out infinite}
+@keyframes pinb{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shd{50%{transform:scale(.6);opacity:.5}}
+.mrip{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-28px 0 0 -30px;border-radius:50%;border:2px solid rgba(198,59,43,.5);animation:ring 2.4s ease-out infinite}
+.addr{margin-top:10px;font-weight:700;font-size:14px}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:13px;border-radius:16px;font-weight:900;font-size:15px;width:100%}
+.pbtn svg{width:20px}
+.pbtn.m{background:var(--dark);color:#f3e3c3}html.dark .pbtn.m{background:#f3c27a;color:#1b130c}
+.pbtn.g{background:#1f9d55;color:#fff}.pbtn.c{border:1.5px solid var(--line);background:var(--bg)}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wifi2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wifi2 small{display:block;color:var(--mut);font-size:12px}.wifi2 b{font-size:17px;direction:ltr;display:block}
+.wbtn{padding:11px 16px;border-radius:14px;background:#f3c27a;color:#24170e;font-weight:900;font-size:14px;white-space:nowrap}
+.pl .wifi-v{margin-top:12px;padding:12px;border-radius:14px;background:var(--bg);color:var(--ink);text-align:center}
+.pl .wifi-v b{color:var(--acc)}
+.svc3{margin-top:14px;text-align:center;font-size:12px;color:var(--mut)}
+.plk{margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:14px;background:#f3c27a;color:#24170e;font-weight:900;font-size:14px}
+.lite .pl{transition:none}.lite .mpin,.lite .msh,.lite .mrip,.lite .ost.on b{animation:none}
 /* weak phones: no sticky stack, no ken burns, no shine */
 .lite .card{position:relative;top:0;height:400px;box-shadow:0 8px 20px rgba(36,23,14,.18)}
 .lite .play .hero img,.lite .hero img{animation:none;transform:none}
@@ -510,17 +560,25 @@ html.dark .dlb{background:#3a1f1a}
   <main id="list"></main>
   <div class="foot">
     <div class="svc" id="svc"></div>
-    <button class="wifi" id="wifiBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg><span data-t="wifi">باسورد الواي فاي</span></button>
-    <div class="wifi-v" id="wifiV"></div>
+    <button class="plk" data-place>📍 <span data-t="plLink">المواعيد والمكان والواي فاي</span></button>
   </div>
 </div>
 
 <div class="bar"><nav class="dock">
   <a class="dk" id="bCall"><span class="di dph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><b data-t="call">اتصل</b></a>
   <a class="dk wa" id="bWa" target="_blank" rel="noopener"><span class="di"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span><b data-t="wa">واتساب</b></a>
-  <a class="dk" id="bMap" target="_blank" rel="noopener"><span class="di dpin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><b data-t="map">اللوكيشن</b></a>
+  <a class="dk" id="bMap" href="#place" data-place><span class="di dpin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><b data-t="map">اللوكيشن</b></a>
 </nav></div>
 
+<section class="pl" id="pl" aria-hidden="true"><div class="plw">
+  <div class="plh"><button class="plb" id="plBack" aria-label="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></button><h2 class="ruq" data-t="place">المكان</h2></div>
+  <div class="plhero"><h3 class="ruq nmA">الشركسي</h3><p data-t="tag">قهوة على الرملة · وقعدة على مزاجك</p><div class="ost" id="ost"><b></b><span></span></div></div>
+  <div class="pc2"><div class="pct"><span>🕘</span><em data-t="hours">المواعيد</em></div><div class="hrs"><span data-t="everyday">كل يوم</span><b id="hrsT"></b></div><div class="hbar"><i id="hbar"></i></div><div class="hleft"><span id="hO"></span><span id="hLeft"></span><span id="hC"></span></div></div>
+  <div class="pc2"><div class="pct"><span>📍</span><em data-t="where">إحنا فين</em></div><div class="mapart"><span class="mrip"></span><span class="msh"></span><span class="mpin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span></div><div class="addr" id="addr"></div><a class="pbtn m" id="plMap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-t="openMap">افتح على الخريطة</span></a></div>
+  <div class="pc2"><div class="pct"><span>📶</span><em data-t="wifi">باسورد الواي فاي</em></div><div class="wifi2"><div><small data-t="net">الشبكة</small><b id="wN"></b></div><button class="wbtn" id="wifiBtn" data-t="showPass">وريني الباسورد</button></div><div class="wifi-v" id="wifiV"></div></div>
+  <div class="pc2"><div class="pct"><span>💬</span><em data-t="talk">كلّمنا</em></div><div class="prow"><a class="pbtn g" id="plWa" target="_blank" rel="noopener" data-t="wa">واتساب</a><a class="pbtn c" id="plCall" data-t="call">اتصل</a></div></div>
+  <div class="svc3" id="svc3"></div>
+</div></section>
 <div class="so" id="so"><div class="sow"><div class="sobar"><label class="sinp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button class="sx" id="qx" aria-label="clear">✕</button></label><button class="scl" id="sClose" data-t="cancel">إلغاء</button></div><div id="sRes"></div></div></div>
 <div class="shade" id="shade"></div>
 <div class="sheet" id="sheet"></div>
@@ -550,7 +608,7 @@ function DEF(){
   const S=(id,n,en,sz,ex,sugar)=>({id,n,en,sz,ex:ex||[],sugar:sugar||0});
   const I=(c,n,en,d,p,img,b)=>({id:uid(),c,n,en,d,p,img,b:b||'',off:0});
   return {v:2,
-  info:{name:'الشركسي',wa:'201000000000',phone:'01000000000',map:'https://maps.google.com/?q=Alexandria',open:9,close:2,wifiN:'ELSHARKSY',wifiP:'sharksy2026',svc:1},
+  info:{name:'الشركسي',wa:'201000000000',phone:'01000000000',map:'https://maps.google.com/?q=Alexandria',addr:'سموحة، الإسكندرية · جنب النادي',open:9,close:2,wifiN:'ELSHARKSY',wifiP:'sharksy2026',svc:1},
   hh:{on:1,from:14,to:18,pct:20,cats:['fresh','mojito','shake']},
   secs:[
     S('coffee','قهوة','Coffee',['سنجل','دبل'],['shot'],1),
@@ -644,8 +702,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 
 /* ---------- i18n ---------- */
 let L=localStorage.getItem('els_lang')||'ar';
-const T={ar:{open:'افتح المنيو',hint:'اضغط في أي حتة',menuWord:'المنيو',popular:'الناس بتطلب إيه',swipe:'اسحب ←',wifi:'باسورد الواي فاي',owner:'🔑 دخول صاحب المكان',wa:'واتساب',map:'اللوكيشن',call:'اتصل',search:'دوّر على مشروب أو أكلة...',nores:'مش لاقيين حاجة بالاسم ده 🤔',soldout:'خلص النهارده',pop:'الأكتر طلب',new:'جديد',size:'الحجم',sugar:'السكر',sugars:['سادة','مظبوط','زيادة'],extras:'إضافات',total:'الإجمالي',show:'اعرضها على الويتر',back:'رجوع',table:'ترابيزة',welcome:'أهلاً بيك',hhOn:p=>`🔥 هابي آور دلوقتي: خصم ${p}%`,hhOff:(f,t)=>`⏰ الهابي آور كل يوم من ${f} لـ ${t}`,hhLeft:m=>`فاضل ${m}`,on:t=>`فاتحين لحد ${t}`,off:t=>`قافلين.. بنفتح ${t}`,svc:['الأسعار شاملة الضريبة والخدمة','الأسعار شاملة الضريبة · يضاف 12% خدمة','يضاف 14% ضريبة و12% خدمة'],net:'الشبكة',pass:'الباسورد',copy:'الباسورد اتنسخ ✓',cur:'ج',extrasT:'الإضافات',pour:'ثواني.. بنصبّلك',seeAll:'المنيو كله',tour:'اتفرّج الأول ↓',fullMenu:'المنيو كله',seeSec:'شوف القسم كله ←',tag:'قهوة على الرملة · وقعدة على مزاجك',greet:h=>h>=5&&h<12?'صباح الفل ☀️':h>=12&&h<17?'نهارك فل يا باشا 🌤️':'مساء الفل 🌙',lines:['اتفضل.. الكرسي مستنيك','الشاي بالنعناع بـ 30 بس 🌿','القهوة التركي على الرملة ☕','الماتش الليلة على الشاشة الكبيرة ⚽'],dmOn:'الوضع الليلي 🌙',dmOff:'الوضع النهاري ☀️',addTray:'حطها على الصينية',trayName:'الصينية',items:n=>n===1?'صنف واحد':n===2?'صنفين':n<=10?n+' أصناف':n+' صنف',viewTray:'اطلب ←',yourTray:'صينيتك',note:'ملاحظة للويتر (اختياري)',notePh:'مثلاً: من غير تلج، السكر على جنب..',tableQ:'رقم الترابيزة',howSend:'تحب تطلب إزاي؟',toWaiter:'اعرضها على الويتر',toWaiterS:'هيظهر بون كبير توريه للويتر',toWa:'ابعتها واتساب',toWaS:'الطلب يوصل للكاشير على طول',empty:'الصينية لسه فاضية.. اختار حاجة حلوة',pick:'يلا نختار',clear:'فضّي الصينية',sure:'متأكد؟ دوس تاني',cancel:'إلغاء',cheap:'أقل من 50 ج',fHH:'عليها خصم',tryT:'جرّب تدوّر على',bySec:'أو اختار قسم',found:n=>`لقينا ${n} ${n===1?'صنف':n<=10?'أصناف':'صنف'}`,sugg:['قهوة','مانجا','لاتيه','شيك','فراولة','وافل'],hint1:'💡 تقدر تحط كذا حاجة على الصينية وتطلبهم مرة واحدة',coach:'اتحطت على الصينية 👌 كمّل اختار براحتك، ولما تخلص دوس هنا واطلب',order:'طلب',showHint:'وري الشاشة دي للويتر 👆',waHead:'طلب جديد',waSent:'فتحنالك واتساب.. دوس إرسال ✓',cleared:'الصينية فضيت'},
-en:{open:'Open the menu',hint:'Tap anywhere',menuWord:'MENU',popular:'Most ordered',swipe:'Swipe →',wifi:'Wi-Fi password',owner:'🔑 Owner login',wa:'WhatsApp',map:'Location',call:'Call',search:'Search drinks or food...',nores:'Nothing found 🤔',soldout:'Sold out today',pop:'Popular',new:'New',size:'Size',sugar:'Sugar',sugars:['No sugar','Medium','Sweet'],extras:'Extras',total:'Total',show:'Show it to the waiter',back:'Back',table:'Table',welcome:'Welcome',hhOn:p=>`🔥 Happy hour now: ${p}% off`,hhOff:(f,t)=>`⏰ Happy hour daily ${f} – ${t}`,hhLeft:m=>`${m} left`,on:t=>`Open until ${t}`,off:t=>`Closed · opens ${t}`,svc:['Prices include tax & service','Prices include tax · 12% service added','14% VAT & 12% service added'],net:'Network',pass:'Password',copy:'Password copied ✓',cur:'EGP',extrasT:'Extras',pour:'Pouring your cup...',seeAll:'Full menu',tour:'Take a look ↓',fullMenu:'Full menu',seeSec:'See all →',tag:'Sand-brewed coffee · stay as long as you like',greet:h=>h>=5&&h<12?'Good morning ☀️':h>=12&&h<17?'Good afternoon 🌤️':'Good evening 🌙',lines:['Have a seat.. we\'ve got you','Mint tea for 30 only 🌿','Turkish coffee on hot sand ☕','Tonight\'s match on the big screen ⚽'],dmOn:'Night mode 🌙',dmOff:'Day mode ☀️',addTray:'Add to tray',trayName:'Your tray',items:n=>n===1?'1 item':n+' items',viewTray:'Order →',yourTray:'Your tray',note:'Note for the waiter (optional)',notePh:'e.g. no ice, sugar on the side..',tableQ:'Table number',howSend:'How do you want to order?',toWaiter:'Show the waiter',toWaiterS:'A big receipt to show the waiter',toWa:'Send on WhatsApp',toWaS:'Goes straight to the cashier',empty:'Your tray is empty.. pick something nice',pick:'Let\'s pick',clear:'Clear the tray',sure:'Sure? Tap again',cancel:'Cancel',cheap:'Under 50 EGP',fHH:'On discount',tryT:'Try searching',bySec:'Or pick a section',found:n=>`${n} found`,sugg:['coffee','mango','latte','shake','strawberry','waffle'],hint1:'💡 Add several things to the tray and order them together',coach:'Added to your tray 👌 keep picking, then tap here to order',order:'Order',showHint:'Show this screen to the waiter 👆',waHead:'New order',waSent:'WhatsApp opened.. tap send ✓',cleared:'Tray cleared'}};
+const T={ar:{open:'افتح المنيو',hint:'اضغط في أي حتة',menuWord:'المنيو',popular:'الناس بتطلب إيه',swipe:'اسحب ←',wifi:'باسورد الواي فاي',owner:'🔑 دخول صاحب المكان',wa:'واتساب',map:'المكان',call:'اتصل',search:'دوّر على مشروب أو أكلة...',nores:'مش لاقيين حاجة بالاسم ده 🤔',soldout:'خلص النهارده',pop:'الأكتر طلب',new:'جديد',size:'الحجم',sugar:'السكر',sugars:['سادة','مظبوط','زيادة'],extras:'إضافات',total:'الإجمالي',show:'اعرضها على الويتر',back:'رجوع',table:'ترابيزة',welcome:'أهلاً بيك',hhOn:p=>`🔥 هابي آور دلوقتي: خصم ${p}%`,hhOff:(f,t)=>`⏰ الهابي آور كل يوم من ${f} لـ ${t}`,hhLeft:m=>`فاضل ${m}`,on:t=>`فاتحين لحد ${t}`,off:t=>`قافلين.. بنفتح ${t}`,svc:['الأسعار شاملة الضريبة والخدمة','الأسعار شاملة الضريبة · يضاف 12% خدمة','يضاف 14% ضريبة و12% خدمة'],net:'الشبكة',pass:'الباسورد',copy:'الباسورد اتنسخ ✓',cur:'ج',extrasT:'الإضافات',pour:'ثواني.. بنصبّلك',seeAll:'المنيو كله',tour:'اتفرّج الأول ↓',fullMenu:'المنيو كله',seeSec:'شوف القسم كله ←',tag:'قهوة على الرملة · وقعدة على مزاجك',greet:h=>h>=5&&h<12?'صباح الفل ☀️':h>=12&&h<17?'نهارك فل يا باشا 🌤️':'مساء الفل 🌙',lines:['اتفضل.. الكرسي مستنيك','الشاي بالنعناع بـ 30 بس 🌿','القهوة التركي على الرملة ☕','الماتش الليلة على الشاشة الكبيرة ⚽'],dmOn:'الوضع الليلي 🌙',dmOff:'الوضع النهاري ☀️',addTray:'حطها على الصينية',trayName:'الصينية',items:n=>n===1?'صنف واحد':n===2?'صنفين':n<=10?n+' أصناف':n+' صنف',viewTray:'اطلب ←',yourTray:'صينيتك',note:'ملاحظة للويتر (اختياري)',notePh:'مثلاً: من غير تلج، السكر على جنب..',tableQ:'رقم الترابيزة',howSend:'تحب تطلب إزاي؟',toWaiter:'اعرضها على الويتر',toWaiterS:'هيظهر بون كبير توريه للويتر',toWa:'ابعتها واتساب',toWaS:'الطلب يوصل للكاشير على طول',empty:'الصينية لسه فاضية.. اختار حاجة حلوة',pick:'يلا نختار',clear:'فضّي الصينية',sure:'متأكد؟ دوس تاني',cancel:'إلغاء',place:'المكان',plLink:'المواعيد والمكان والواي فاي',hours:'المواعيد',everyday:'كل يوم',where:'إحنا فين',openMap:'افتح على الخريطة',showPass:'وريني الباسورد',talk:'كلّمنا',left:d=>`فاضل ${d} ونقفل`,opensIn:d=>`بنفتح كمان ${d}`,cheap:'أقل من 50 ج',fHH:'عليها خصم',tryT:'جرّب تدوّر على',bySec:'أو اختار قسم',found:n=>`لقينا ${n} ${n===1?'صنف':n<=10?'أصناف':'صنف'}`,sugg:['قهوة','مانجا','لاتيه','شيك','فراولة','وافل'],hint1:'💡 تقدر تحط كذا حاجة على الصينية وتطلبهم مرة واحدة',coach:'اتحطت على الصينية 👌 كمّل اختار براحتك، ولما تخلص دوس هنا واطلب',order:'طلب',showHint:'وري الشاشة دي للويتر 👆',waHead:'طلب جديد',waSent:'فتحنالك واتساب.. دوس إرسال ✓',cleared:'الصينية فضيت'},
+en:{open:'Open the menu',hint:'Tap anywhere',menuWord:'MENU',popular:'Most ordered',swipe:'Swipe →',wifi:'Wi-Fi password',owner:'🔑 Owner login',wa:'WhatsApp',map:'Info',call:'Call',search:'Search drinks or food...',nores:'Nothing found 🤔',soldout:'Sold out today',pop:'Popular',new:'New',size:'Size',sugar:'Sugar',sugars:['No sugar','Medium','Sweet'],extras:'Extras',total:'Total',show:'Show it to the waiter',back:'Back',table:'Table',welcome:'Welcome',hhOn:p=>`🔥 Happy hour now: ${p}% off`,hhOff:(f,t)=>`⏰ Happy hour daily ${f} – ${t}`,hhLeft:m=>`${m} left`,on:t=>`Open until ${t}`,off:t=>`Closed · opens ${t}`,svc:['Prices include tax & service','Prices include tax · 12% service added','14% VAT & 12% service added'],net:'Network',pass:'Password',copy:'Password copied ✓',cur:'EGP',extrasT:'Extras',pour:'Pouring your cup...',seeAll:'Full menu',tour:'Take a look ↓',fullMenu:'Full menu',seeSec:'See all →',tag:'Sand-brewed coffee · stay as long as you like',greet:h=>h>=5&&h<12?'Good morning ☀️':h>=12&&h<17?'Good afternoon 🌤️':'Good evening 🌙',lines:['Have a seat.. we\'ve got you','Mint tea for 30 only 🌿','Turkish coffee on hot sand ☕','Tonight\'s match on the big screen ⚽'],dmOn:'Night mode 🌙',dmOff:'Day mode ☀️',addTray:'Add to tray',trayName:'Your tray',items:n=>n===1?'1 item':n+' items',viewTray:'Order →',yourTray:'Your tray',note:'Note for the waiter (optional)',notePh:'e.g. no ice, sugar on the side..',tableQ:'Table number',howSend:'How do you want to order?',toWaiter:'Show the waiter',toWaiterS:'A big receipt to show the waiter',toWa:'Send on WhatsApp',toWaS:'Goes straight to the cashier',empty:'Your tray is empty.. pick something nice',pick:'Let\'s pick',clear:'Clear the tray',sure:'Sure? Tap again',cancel:'Cancel',place:'Info',plLink:'Hours, location & Wi-Fi',hours:'Opening hours',everyday:'Every day',where:'Find us',openMap:'Open in Maps',showPass:'Show password',talk:'Contact us',left:d=>`${d} until closing`,opensIn:d=>`Opens in ${d}`,cheap:'Under 50 EGP',fHH:'On discount',tryT:'Try searching',bySec:'Or pick a section',found:n=>`${n} found`,sugg:['coffee','mango','latte','shake','strawberry','waffle'],hint1:'💡 Add several things to the tray and order them together',coach:'Added to your tray 👌 keep picking, then tap here to order',order:'Order',showHint:'Show this screen to the waiter 👆',waHead:'New order',waSent:'WhatsApp opened.. tap send ✓',cleared:'Tray cleared'}};
 const SZEN={'سنجل':'Single','دبل':'Double','صغير':'Small','كبير':'Large','وسط':'Medium'};
 const t=k=>T[L][k];
 const nm=o=>L==='en'&&o.en?o.en:o.n;
@@ -687,7 +745,7 @@ function renderInfo(){
   const i=D.info;$$('.nmA').forEach(e=>e.textContent=i.name);document.title=(L==='en'?'Menu · ':'منيو ')+i.name;
   const h=new Date().getHours(),o=+i.open,c=+i.close,on=o<c?(h>=o&&h<c):(h>=o||h<c);
   $('#st').className='st'+(on?' on':'');$('#st span').textContent=on?T[L].on(hTxt(c)):T[L].off(hTxt(o));$('#hst').className='hst'+(on?' on':'');$('#hst span').textContent=$('#st span').textContent;
-  $('#bWa').href='https://wa.me/'+i.wa;$('#bMap').href=i.map;$('#bCall').href='tel:'+i.phone;
+  $('#bWa').href='https://wa.me/'+i.wa;$('#bCall').href='tel:'+i.phone;renderPlace();
   $('#svc').textContent=t('svc')[+i.svc]||'';
   $('#wifiBtn').style.display=i.wifiP?'':'none';
   $('#wifiV').innerHTML=`${t('net')}: <b>${esc(i.wifiN)}</b><br>${t('pass')}: <b>${esc(i.wifiP)}</b>`;
@@ -717,6 +775,21 @@ function goSec(id){const s=$('#s-'+id);if(s)window.scrollTo({top:s.getBoundingCl
 $('#stack').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)goSec(g.dataset.go)});
 $('#goList').onclick=()=>{const l=$('#lhead');window.scrollTo({top:l.getBoundingClientRect().top+scrollY-70,behavior:low?'auto':'smooth'})};
 $('#goStack').onclick=()=>{const l=$('#stack');window.scrollTo({top:l.getBoundingClientRect().top+scrollY-50,behavior:low?'auto':'smooth'})};
+/* ---------- place page ---------- */
+function fmtDur(hh){const h=Math.floor(hh),m=Math.round((hh-h)*60)%60;if(L==='ar'){const hs=h===1?'ساعة':h===2?'ساعتين':h>2&&h<11?h+' ساعات':h+' ساعة';return(h?hs:'')+(h&&m?' و':'')+(m?m+' دقيقة':'')||'دقيقة'}return(h?h+'h ':'')+(m?m+'m':'')||'1m'}
+function renderPlace(){const i=D.info,n=new Date(),x=n.getHours()+n.getMinutes()/60,o=+i.open,c=+i.close,tot=((c-o+24)%24)||24,el=(x-o+24)%24,on=el<tot;
+  $('#ost').className='ost'+(on?' on':'');$('#ost span').textContent=$('#st span').textContent;
+  $('#hrsT').textContent=(L==='ar'?'من ':'')+hTxt(o)+(L==='ar'?' لـ ':' – ')+hTxt(c);$('#hO').textContent=hTxt(o);$('#hC').textContent=hTxt(c);
+  $('#hLeft').textContent=on?t('left')(fmtDur(tot-el)):t('opensIn')(fmtDur((o-x+24)%24));
+  $('#hbar').style.width=$('#pl').classList.contains('on')?(on?el/tot*100:0)+'%':'0%';
+  $('#addr').textContent=i.addr||'';$('#plMap').href=i.map;$('#plWa').href='https://wa.me/'+i.wa;$('#plCall').href='tel:'+i.phone;
+  $('#wN').textContent=i.wifiN;$('#svc3').textContent=t('svc')[i.svc]||''}
+function openPlace(push){const p=$('#pl');if(p.classList.contains('on'))return;p.classList.add('on');p.setAttribute('aria-hidden','false');document.body.classList.add('plopen');p.scrollTop=0;$('#wifiV').classList.remove('on');
+  if(push!==false)history.pushState({pl:1},'','#place');setTimeout(renderPlace,low?0:80)}
+function closePlace(){const p=$('#pl');p.classList.remove('on');p.setAttribute('aria-hidden','true');document.body.classList.remove('plopen');$('#hbar').style.width='0%'}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-place]');if(a){e.preventDefault();openPlace()}});
+$('#plBack').onclick=()=>{if(history.state&&history.state.pl)history.back();else{closePlace();history.replaceState(null,'',location.pathname+location.search)}};
+addEventListener('popstate',()=>{if(location.hash!=='#place')closePlace();else openPlace(false)});
 /* ---------- search ---------- */
 let sf='',sdT,phT,phI=0;
 const norm=x=>String(x||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
@@ -911,7 +984,7 @@ function drawAdm(){
   }else if(tab==='hh'){const x=D.hh;
     h+=`<form id="hhF" class="box"><div class="cks"><label><input type="checkbox" name="on" ${x.on?'checked':''}> الهابي آور شغال</label></div><div class="row2"><label>من<select class="f" name="from">${hOpts(x.from)}</select></label><label>لحد<select class="f" name="to">${hOpts(x.to)}</select></label></div><label>نسبة الخصم %<input class="f" name="pct" type="number" min="5" max="70" value="${x.pct}"></label><label>على أنهي أقسام؟<div class="cks">${D.secs.map(s=>`<label><input type="checkbox" name="cats" value="${s.id}" ${x.cats.includes(s.id)?'checked':''}> ${esc(s.n)}</label>`).join('')}</div></label><button class="btn b1 full">احفظ</button></form><p class="note">الأسعار بتنزل لوحدها في المعاد ده كل يوم وترجع لوحدها.</p>`;
   }else{const i=D.info;
-    h+=`<form id="infoF" class="box"><label>اسم المكان<input class="f" name="name" value="${esc(i.name)}"></label><div class="row2"><label>بتفتحوا<select class="f" name="open">${hOpts(i.open)}</select></label><label>بتقفلوا<select class="f" name="close">${hOpts(i.close)}</select></label></div><label>سطر الضريبة والخدمة<select class="f" name="svc">${T.ar.svc.map((s,k)=>`<option value="${k}" ${+i.svc===k?'selected':''}>${s}</option>`).join('')}</select></label><div class="row2"><label>اسم الواي فاي<input class="f" name="wifiN" value="${esc(i.wifiN)}" dir="ltr"></label><label>باسورد الواي فاي<input class="f" name="wifiP" value="${esc(i.wifiP)}" dir="ltr"></label></div><label>رقم الواتساب اللي هتوصله الطلبات<input class="f" name="wa" value="${esc(waLocal(i.wa))}" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"><span class="hint2">اكتبه عادي زي 01012345678. طلبات الصينية وزرار واتساب بيروحوا عليه.</span></label><label>التليفون<input class="f" name="phone" value="${esc(i.phone)}" dir="ltr"></label><label>لينك اللوكيشن<input class="f" name="map" value="${esc(i.map)}" dir="ltr"></label><button class="btn b1 full">احفظ</button></form><div class="box olink"><b>🔑 لينك لوحة التحكم بتاعتك</b><p class="note">احفظه عندك ومتبعتهوش لحد. الزباين مش بيشوفوا أي زرار دخول في المنيو.</p><code>${esc(location.origin+location.pathname)}?admin</code><button class="btn b2 full" data-copyl>انسخ اللينك</button></div>${SALES?'<button class="btn b2 full" id="reset">رجّع النسخة التجريبية زي ما كانت</button>':''}`;
+    h+=`<form id="infoF" class="box"><label>اسم المكان<input class="f" name="name" value="${esc(i.name)}"></label><div class="row2"><label>بتفتحوا<select class="f" name="open">${hOpts(i.open)}</select></label><label>بتقفلوا<select class="f" name="close">${hOpts(i.close)}</select></label></div><label>سطر الضريبة والخدمة<select class="f" name="svc">${T.ar.svc.map((s,k)=>`<option value="${k}" ${+i.svc===k?'selected':''}>${s}</option>`).join('')}</select></label><div class="row2"><label>اسم الواي فاي<input class="f" name="wifiN" value="${esc(i.wifiN)}" dir="ltr"></label><label>باسورد الواي فاي<input class="f" name="wifiP" value="${esc(i.wifiP)}" dir="ltr"></label></div><label>رقم الواتساب اللي هتوصله الطلبات<input class="f" name="wa" value="${esc(waLocal(i.wa))}" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"><span class="hint2">اكتبه عادي زي 01012345678. طلبات الصينية وزرار واتساب بيروحوا عليه.</span></label><label>التليفون<input class="f" name="phone" value="${esc(i.phone)}" dir="ltr"></label><label>العنوان (بيظهر للزبون)<input class="f" name="addr" value="${esc(i.addr||'')}" placeholder="مثلاً: سموحة، شارع فوزي معاذ"></label><label>لينك اللوكيشن<input class="f" name="map" value="${esc(i.map)}" dir="ltr"></label><button class="btn b1 full">احفظ</button></form><div class="box olink"><b>🔑 لينك لوحة التحكم بتاعتك</b><p class="note">احفظه عندك ومتبعتهوش لحد. الزباين مش بيشوفوا أي زرار دخول في المنيو.</p><code>${esc(location.origin+location.pathname)}?admin</code><button class="btn b2 full" data-copyl>انسخ اللينك</button></div>${SALES?'<button class="btn b2 full" id="reset">رجّع النسخة التجريبية زي ما كانت</button>':''}`;
   }
   B.innerHTML=h;
 }
@@ -954,6 +1027,7 @@ $('#admB').addEventListener('change',e=>{if(e.target.matches('input.p')){const f
 renderAll();intro();onScroll();
 if(FROM)$('#backSite').hidden=false;
 if(P.has('admin'))openAdm();
+if(location.hash==='#place')openPlace(false);
 if(SALES&&P.has('demo'))openSales();
 let wasHH=hhActive();
 setInterval(()=>{renderInfo();const now=hhActive();if(now!==wasHH){wasHH=now;renderAll()}else renderHH()},60000);
