@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#24170e">
 <title>منيو الشركسي</title>
+<link rel="manifest" id="mf" href="app/menu.webmanifest">
+<link rel="icon" href="app/menu-192.png">
+<link rel="apple-touch-icon" id="ati" href="app/menu-apple.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" id="amt" content="الشركسي">
+<script>if(/[?&]admin/.test(location.search)){document.getElementById('mf').href='app/owner.webmanifest';document.getElementById('ati').href='app/owner-apple.png';document.getElementById('amt').content='لوحة الشركسي'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -775,6 +781,17 @@ function goSec(id){const s=$('#s-'+id);if(s)window.scrollTo({top:s.getBoundingCl
 $('#stack').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)goSec(g.dataset.go)});
 $('#goList').onclick=()=>{const l=$('#lhead');window.scrollTo({top:l.getBoundingClientRect().top+scrollY-70,behavior:low?'auto':'smooth'})};
 $('#goStack').onclick=()=>{const l=$('#stack');window.scrollTo({top:l.getBoundingClientRect().top+scrollY-50,behavior:low?'auto':'smooth'})};
+/* ---------- install as app (seller / owner only, no prompt for customers) ---------- */
+let bip=null;const isApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
+addEventListener('appinstalled',()=>{bip=null;toast('اتنزّل على الموبايل ✓')});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+function install(kind){const own=/[?&]admin/.test(location.search);
+  if(kind==='owner'&&!own){location.href=location.pathname+'?admin&nocover&inst=1';return}
+  if(kind==='menu'&&own){location.href=location.pathname+'?nocover&demo=1';return}
+  if(bip){bip.prompt();bip.userChoice.finally(()=>{bip=null});return}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  ask('📲',ios?'من <b>سفاري</b>: دوس على زرار المشاركة ⬆️ اللي تحت، وبعدين اختار <b>إضافة إلى الشاشة الرئيسية</b>.':'من <b>كروم</b>: دوس على ⋮ اللي فوق، وبعدين اختار <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.','تمام',()=>{},false)}
 /* ---------- place page ---------- */
 function fmtDur(hh){const h=Math.floor(hh),m=Math.round((hh-h)*60)%60;if(L==='ar'){const hs=h===1?'ساعة':h===2?'ساعتين':h>2&&h<11?h+' ساعات':h+' ساعة';return(h?hs:'')+(h&&m?' و':'')+(m?m+' دقيقة':'')||'دقيقة'}return(h?h+'h ':'')+(m?m+'m':'')||'1m'}
 function renderPlace(){const i=D.info,n=new Date(),x=n.getHours()+n.getMinutes()/60,o=+i.open,c=+i.close,tot=((c-o+24)%24)||24,el=(x-o+24)%24,on=el<tot;
@@ -949,6 +966,7 @@ function qrSvg(){let s='<svg viewBox="0 0 29 29" shape-rendering="crispEdges"><r
   return s+fin(0,0)+fin(22,0)+fin(0,22)+'</svg>'}
 function openSales(){
   $('#sm').innerHTML=`<div class="w"><div class="smh"><b class="ruq">ليه المنيو ده؟</b><button class="xx" data-smx>✕</button></div>
+  ${isApp?'':`<div class="smc"><h4><span class="n">📲</span>نزّله على موبايلك</h4><p>علشان تفتحه وإنت بتلف على الكافيهات بدوسة واحدة، حتى لو النت ضعيف.</p><div class="prow" style="margin-top:12px"><button class="btn b1" data-inst="menu">نزّل المنيو</button><button class="btn b2" data-inst="owner">نزّل لوحة المالك</button></div></div>`}
   <div class="smc"><h4><span class="n">1</span>غيّر أي سعر في ثانيتين</h4><p>من غير مصمم ولا طباعة. افتح اللوحة، اكتب السعر الجديد، والزبون يشوفه فورًا.</p><button class="btn b1 full" style="margin-top:12px" data-try>جرّب بنفسك دلوقتي</button></div>
   <div class="smc"><h4><span class="n">2</span>الورق بيكلفك كام في السنة؟</h4><p>حط أرقامك إنت:</p><div class="calc"><label>عدد المنيوهات<input class="f" id="c1" type="number" value="20" inputmode="numeric"></label><label>سعر الواحد<input class="f" id="c2" type="number" value="60" inputmode="numeric"></label><label>كام مرة بتغيّر في السنة<input class="f" id="c3" type="number" value="4" inputmode="numeric"></label></div><div class="res">بتصرف على الطباعة تقريبًا<b id="cr">0 ج</b>في السنة، غير المنيوهات اللي بتتقطع وتتبهدل.</div></div>
   <div class="smc"><h4><span class="n">3</span>هابي آور بيشتغل لوحده</h4><p>الأسعار بتنزل في الساعات الهادية وترجع لوحدها، والزبون شايف العرض أول ما يفتح.</p><button class="btn b2 full" style="margin-top:12px" data-hh>${hhForce?'وقّف التجربة':'شغّل الهابي آور دلوقتي للتجربة'}</button></div>
@@ -961,6 +979,7 @@ function calcPrint(){const v=['#c1','#c2','#c3'].map(s=>+$(s).value||0);$('#cr')
 $('#sm').addEventListener('input',e=>{if(e.target.matches('.f'))calcPrint()});
 $('#sm').addEventListener('click',e=>{
   if(e.target.closest('[data-smx]'))$('#sm').classList.remove('on');
+  const ins=e.target.closest('[data-inst]');if(ins){install(ins.dataset.inst);return}
   if(e.target.closest('[data-try]')){$('#sm').classList.remove('on');authed=true;sessionStorage.setItem('els_auth','1');openAdm()}
   if(e.target.closest('[data-hh]')){hhForce=!hhForce;if(hhForce)D.hh.on=1;renderAll();$('#sm').classList.remove('on');window.scrollTo(0,0);toast(hhForce?'الهابي آور شغال للتجربة 🔥':'رجع عادي')}
 });
@@ -969,7 +988,7 @@ lg.addEventListener('touchstart',lpStart,{passive:true});lg.addEventListener('to
 lg.addEventListener('mousedown',lpStart);lg.addEventListener('mouseup',lpEnd);lg.addEventListener('contextmenu',e=>e.preventDefault());
 
 /* ---------- admin ---------- */
-let authed=sessionStorage.getItem('els_auth')==='1',tab='items';
+let authed=sessionStorage.getItem('els_auth')==='1',tab=P.has('inst')?'info':'items';
 function openAdm(){$('#adm').classList.add('on');document.body.style.overflow='hidden';drawAdm()}
 $('#admX').onclick=()=>{$('#adm').classList.remove('on');document.body.style.overflow=''};
 const hOpts=v=>{const l=L;L='ar';const r=[...Array(24)].map((_,x)=>`<option value="${x}" ${+v===x?'selected':''}>${hTxt(x)}</option>`).join('');L=l;return r};
@@ -984,7 +1003,7 @@ function drawAdm(){
   }else if(tab==='hh'){const x=D.hh;
     h+=`<form id="hhF" class="box"><div class="cks"><label><input type="checkbox" name="on" ${x.on?'checked':''}> الهابي آور شغال</label></div><div class="row2"><label>من<select class="f" name="from">${hOpts(x.from)}</select></label><label>لحد<select class="f" name="to">${hOpts(x.to)}</select></label></div><label>نسبة الخصم %<input class="f" name="pct" type="number" min="5" max="70" value="${x.pct}"></label><label>على أنهي أقسام؟<div class="cks">${D.secs.map(s=>`<label><input type="checkbox" name="cats" value="${s.id}" ${x.cats.includes(s.id)?'checked':''}> ${esc(s.n)}</label>`).join('')}</div></label><button class="btn b1 full">احفظ</button></form><p class="note">الأسعار بتنزل لوحدها في المعاد ده كل يوم وترجع لوحدها.</p>`;
   }else{const i=D.info;
-    h+=`<form id="infoF" class="box"><label>اسم المكان<input class="f" name="name" value="${esc(i.name)}"></label><div class="row2"><label>بتفتحوا<select class="f" name="open">${hOpts(i.open)}</select></label><label>بتقفلوا<select class="f" name="close">${hOpts(i.close)}</select></label></div><label>سطر الضريبة والخدمة<select class="f" name="svc">${T.ar.svc.map((s,k)=>`<option value="${k}" ${+i.svc===k?'selected':''}>${s}</option>`).join('')}</select></label><div class="row2"><label>اسم الواي فاي<input class="f" name="wifiN" value="${esc(i.wifiN)}" dir="ltr"></label><label>باسورد الواي فاي<input class="f" name="wifiP" value="${esc(i.wifiP)}" dir="ltr"></label></div><label>رقم الواتساب اللي هتوصله الطلبات<input class="f" name="wa" value="${esc(waLocal(i.wa))}" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"><span class="hint2">اكتبه عادي زي 01012345678. طلبات الصينية وزرار واتساب بيروحوا عليه.</span></label><label>التليفون<input class="f" name="phone" value="${esc(i.phone)}" dir="ltr"></label><label>العنوان (بيظهر للزبون)<input class="f" name="addr" value="${esc(i.addr||'')}" placeholder="مثلاً: سموحة، شارع فوزي معاذ"></label><label>لينك اللوكيشن<input class="f" name="map" value="${esc(i.map)}" dir="ltr"></label><button class="btn b1 full">احفظ</button></form><div class="box olink"><b>🔑 لينك لوحة التحكم بتاعتك</b><p class="note">احفظه عندك ومتبعتهوش لحد. الزباين مش بيشوفوا أي زرار دخول في المنيو.</p><code>${esc(location.origin+location.pathname)}?admin</code><button class="btn b2 full" data-copyl>انسخ اللينك</button></div>${SALES?'<button class="btn b2 full" id="reset">رجّع النسخة التجريبية زي ما كانت</button>':''}`;
+    h+=`<form id="infoF" class="box"><label>اسم المكان<input class="f" name="name" value="${esc(i.name)}"></label><div class="row2"><label>بتفتحوا<select class="f" name="open">${hOpts(i.open)}</select></label><label>بتقفلوا<select class="f" name="close">${hOpts(i.close)}</select></label></div><label>سطر الضريبة والخدمة<select class="f" name="svc">${T.ar.svc.map((s,k)=>`<option value="${k}" ${+i.svc===k?'selected':''}>${s}</option>`).join('')}</select></label><div class="row2"><label>اسم الواي فاي<input class="f" name="wifiN" value="${esc(i.wifiN)}" dir="ltr"></label><label>باسورد الواي فاي<input class="f" name="wifiP" value="${esc(i.wifiP)}" dir="ltr"></label></div><label>رقم الواتساب اللي هتوصله الطلبات<input class="f" name="wa" value="${esc(waLocal(i.wa))}" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"><span class="hint2">اكتبه عادي زي 01012345678. طلبات الصينية وزرار واتساب بيروحوا عليه.</span></label><label>التليفون<input class="f" name="phone" value="${esc(i.phone)}" dir="ltr"></label><label>العنوان (بيظهر للزبون)<input class="f" name="addr" value="${esc(i.addr||'')}" placeholder="مثلاً: سموحة، شارع فوزي معاذ"></label><label>لينك اللوكيشن<input class="f" name="map" value="${esc(i.map)}" dir="ltr"></label><button class="btn b1 full">احفظ</button></form><div class="box olink"><b>🔑 لينك لوحة التحكم بتاعتك</b><p class="note">احفظه عندك ومتبعتهوش لحد. الزباين مش بيشوفوا أي زرار دخول في المنيو.</p><code>${esc(location.origin+location.pathname)}?admin</code><button class="btn b2 full" data-copyl>انسخ اللينك</button>${isApp?'':'<button class="btn b1 full" style="margin-top:8px" data-inst="owner">📲 نزّل اللوحة كتطبيق على موبايلك</button>'}</div>${SALES?'<button class="btn b2 full" id="reset">رجّع النسخة التجريبية زي ما كانت</button>':''}`;
   }
   B.innerHTML=h;
 }
@@ -995,7 +1014,7 @@ function admCard(i,s){const multi=s.sz&&i.p.length>1,mx=Math.max(...i.p),bad=mul
   <p class="warn" ${bad?'':'hidden'}>⚠️ الحجم الأكبر سعره أقل من الأصغر.. راجعه</p>
   <div class="abd"><button class="bdc ${i.b==='pop'?'on':''}" data-b="pop">🔥 الأكثر طلب</button><button class="bdc nw ${i.b==='new'?'on':''}" data-b="new">✨ جديد</button><button class="dlb" data-del aria-label="مسح">${TRASH}</button></div>
   <div class="cfm"><p>تشيل <b>${esc(i.n)}</b> من المنيو؟</p><div><button data-cy>أيوه شيله</button><button data-cn>لأ خلاص</button></div></div></div>`}
-function ask(icon,msg,yes,cb){const a=$('#ask');a.innerHTML=`<div class="askc"><div class="aski">${icon}</div><p>${msg}</p><div class="askb"><button class="btn b2" data-an>لأ</button><button class="btn danger" data-ay>${yes}</button></div></div>`;a.classList.add('on');
+function ask(icon,msg,yes,cb,no){const a=$('#ask');a.innerHTML=`<div class="askc"><div class="aski">${icon}</div><p>${msg}</p><div class="askb" ${no===false?'style="grid-template-columns:1fr"':''}>${no===false?'':`<button class="btn b2" data-an>${no||'لأ'}</button>`}<button class="btn ${no===false?'b1':'danger'}" data-ay>${yes}</button></div></div>`;a.classList.add('on');
   a.onclick=e=>{if(e.target.closest('[data-ay]')){a.classList.remove('on');cb()}else if(e.target.closest('[data-an]')||e.target===a)a.classList.remove('on')}}
 let lastDel=null,udT;
 function showUndo(){const u=$('#undo');u.innerHTML=`<span>اتشال «${esc(lastDel.it.n)}»</span><button data-undo>رجّعه ↩</button><i class="ubar"></i>`;u.classList.remove('on');void u.offsetWidth;u.classList.add('on');clearTimeout(udT);udT=setTimeout(()=>{u.classList.remove('on');lastDel=null},5000)}
@@ -1011,6 +1030,7 @@ $('#admB').addEventListener('submit',e=>{e.preventDefault();const fd=new FormDat
   refresh();drawAdm()});
 $('#admB').addEventListener('click',e=>{
   if(e.target.id==='reset'){ask('↩️','ترجّع كل الأسعار والأصناف زي النسخة الأصلية؟','أيوه رجّعها',()=>{D=DEF();hhForce=false;refresh();drawAdm();toast('رجعت زي الأول')});return}
+  const ins=e.target.closest('[data-inst]');if(ins){install(ins.dataset.inst);return}
   if(e.target.closest('[data-copyl]')){const l=location.origin+location.pathname+'?admin';(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast('اللينك اتنسخ ✓')).catch(()=>toast(l));return}
   const tb=e.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;drawAdm();$('#adm').scrollTop=0;return}
   const r=e.target.closest('.ac');if(!r)return;const it=D.items.find(x=>x.id===r.dataset.id);if(!it)return;
