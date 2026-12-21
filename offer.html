@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منيو إلكتروني لكافيهك — تيم الشركسي</title>
+<meta name="description" content="منيو إلكتروني لكافيهك: الزبون يطلب من موبايله، وإنت تغيّر الأسعار في ثواني. جاهز في 48 ساعة.">
+<meta property="og:title" content="منيو إلكتروني لكافيهك — تيم الشركسي">
+<meta property="og:description" content="شوف شكله، جرّبه، واعرف تكلفته في دقيقة.">
+<meta property="og:image" content="https://mosabelsharksy.github.io/elsharksy-cafe/offer/c-light.jpg">
+<meta name="theme-color" content="#1c130c">
+<link rel="icon" href="app/menu-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d8;--bg2:#f8f2e8;--card:#fffaf2;--line:#e2d4bf;--ink:#24170e;--acc:#b5562a;--acc2:#8a3d18;--gold:#c98a3e;--mut:#86735f;--ok:#2f9e5b;--bad:#c63b2b;--dk:#1c130c;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden;padding-bottom:84px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.ruq{font-family:'Aref Ruqaa',serif}
+h2{font-size:26px;font-weight:900;line-height:1.35;margin-bottom:8px}
+h2 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--mut);font-size:15px}
+section{padding:56px 0}
+.kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--acc);background:#b5562a14;border:1px solid #b5562a33;padding:2px 12px;border-radius:99px;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:16px;padding:14px 22px;border-radius:16px;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.b-wa{background:var(--wa);color:#05330f;box-shadow:0 8px 22px #25d36655}
+.b-acc{background:var(--acc);color:#fff;box-shadow:0 8px 22px #b5562a44}
+.b-ghost{border:1.5px solid currentColor}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* top */
+.top{position:fixed;top:0;inset-inline:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#1c130cf0;color:#f3e6d3;pointer-events:none;box-shadow:0 2px 12px #0003}
+.top b{font-family:'Aref Ruqaa',serif;font-size:20px}
+.top span{font-size:12px;opacity:.8}
+
+/* hero */
+.hero{background:radial-gradient(120% 80% at 50% 0%,#3a2516 0%,var(--dk) 60%);color:#f3e6d3;padding:84px 0 40px;position:relative;overflow:hidden;text-align:center}
+.hero:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='none' stroke='%23c98a3e' stroke-opacity='.08'/%3E%3C/svg%3E");pointer-events:none}
+.for{font-size:14px;color:#e8935a;font-weight:700}
+.hero h1{font-size:34px;font-weight:900;line-height:1.3;margin:6px 0 10px}
+.hero h1 .cn{font-family:'Aref Ruqaa',serif;color:#f3c27a;font-size:44px;display:block;line-height:1.25}
+.hero p{color:#cdb89d;font-size:16px;max-width:400px;margin:0 auto 20px}
+.pchip{display:inline-flex;align-items:center;gap:10px;background:#ffffff10;border:1px solid #f3c27a44;border-radius:99px;padding:6px 16px;margin-bottom:20px;font-weight:700}
+.pchip s{opacity:.55}
+.pchip b{color:#f3c27a;font-size:20px}
+.hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.steam{position:absolute;bottom:0;inset-inline:0;height:70px;background:linear-gradient(transparent,var(--bg));}
+.hph{margin:34px auto 0;width:210px;height:300px;border-radius:30px;border:7px solid #0b0806;background:#000 url(offer/c-light.jpg) top/cover;box-shadow:0 30px 60px #0008,0 0 0 1px #f3c27a33;position:relative;z-index:2;transform:perspective(800px) rotateX(10deg);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:perspective(800px) rotateX(4deg) translateY(-8px)}}
+
+/* story: paper -> phone */
+.story{display:grid;place-items:center;height:400px;position:relative}
+.paper{width:250px;background:#fbf4e4;border-radius:6px;padding:22px 20px;box-shadow:0 14px 30px #0002,inset 0 0 40px #d9c49a55;transform:rotate(-3deg);position:absolute;transition:transform .9s cubic-bezier(.6,-.3,.3,1.3),opacity .6s}
+.paper h4{font-family:'Aref Ruqaa',serif;font-size:24px;text-align:center;border-bottom:1px dashed #b59a6e;margin-bottom:8px}
+.pr{display:flex;justify-content:space-between;font-size:15px;padding:3px 0;position:relative}
+.pr i{font-style:normal;position:relative;font-weight:700}
+.pr i:after{content:"";position:absolute;right:-4px;left:-4px;top:52%;height:2px;background:#1a3ea8;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.pr u{text-decoration:none;position:absolute;left:-34px;top:-10px;font-family:'Aref Ruqaa',serif;color:#1a3ea8;font-size:20px;opacity:0;transform:rotate(-12deg) scale(.4);transition:.3s}
+.stain{position:absolute;width:70px;height:70px;border-radius:50%;border:7px solid #8a5a2b33;left:10px;bottom:6px;opacity:0;transition:opacity .6s 2.6s}
+.story.go .pr i:after{transform:scaleX(1)}
+.story.go .pr u{opacity:1;transform:rotate(-12deg)}
+.story.go .pr:nth-child(2) i:after,.story.go .pr:nth-child(2) u{transition-delay:.4s}
+.story.go .pr:nth-child(3) i:after,.story.go .pr:nth-child(3) u{transition-delay:1s}
+.story.go .pr:nth-child(4) i:after,.story.go .pr:nth-child(4) u{transition-delay:1.6s}
+.story.go .pr:nth-child(5) i:after,.story.go .pr:nth-child(5) u{transition-delay:2.2s}
+.story.go .stain{opacity:1}
+.story.fly .paper{transform:rotate(25deg) translate(-40px,60px) scale(.3);opacity:0}
+.sph{width:190px;height:340px;border-radius:28px;border:7px solid #0b0806;background:#000 url(offer/c-light.jpg) center/cover;box-shadow:0 24px 50px #0005;opacity:0;transform:scale(.6) rotate(8deg);transition:transform .8s cubic-bezier(.2,1.4,.4,1),opacity .4s;position:absolute}
+.story.fly .sph{opacity:1;transform:none}
+.cap{text-align:center;font-weight:800;font-size:18px;min-height:56px;transition:opacity .4s}
+.cap small{display:block;font-weight:600;color:var(--mut);font-size:14px}
+.replay{display:block;margin:8px auto 0;font-size:13px;color:var(--acc);font-weight:700}
+
+/* live phone */
+.live{background:var(--dk);color:#f3e6d3;border-radius:34px 34px 0 0}
+.live .sub{color:#cdb89d}
+.dev{margin:26px auto 0;width:300px;max-width:88vw;height:600px;max-height:78vh;border-radius:40px;border:10px solid #0b0806;box-shadow:0 0 0 2px #3a2e22,0 30px 70px #000a;overflow:hidden;position:relative;background:#efe6d8}
+.dev iframe{width:100%;height:100%;border:0;display:block}
+.dev .ld{position:absolute;inset:0;display:grid;place-items:center;background:#000 url(offer/c-light.jpg) top/cover;color:#fff}
+.dev .ld button{background:#000a;border:1px solid #fff6;padding:12px 20px;border-radius:14px;font-weight:800;backdrop-filter:blur(4px)}
+.tips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.tips span{font-size:13px;background:#ffffff12;border:1px solid #ffffff22;padding:4px 12px;border-radius:99px}
+.full{display:block;text-align:center;margin-top:14px;color:#f3c27a;font-weight:700;font-size:14px}
+
+/* owner */
+.own{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;font-size:14px;position:relative;overflow:hidden}
+.mini h5{font-size:12px;color:var(--mut);margin-bottom:8px;font-weight:700}
+.adm .pin{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0;font-weight:800}
+.adm .pin.f{border-color:var(--acc);box-shadow:0 0 0 3px #b5562a22}
+.cur{display:inline-block;width:2px;height:16px;background:var(--acc);margin-inline-start:2px;vertical-align:middle;animation:bl .8s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.tg{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-weight:700}
+.sw{width:40px;height:22px;border-radius:99px;background:var(--ok);position:relative;transition:.3s}
+.sw:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;right:2px;transition:.3s}
+.sw.off{background:#bbb}.sw.off:after{right:20px}
+.save{margin-top:10px;width:100%;background:var(--acc);color:#fff;border-radius:10px;padding:6px;font-weight:800;font-size:13px;transition:.2s}
+.save.p{transform:scale(.92);background:var(--acc2)}
+.cus .row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-weight:700;transition:opacity .3s}
+.cus .row:last-child{border:0}
+.cus .row.so{opacity:.4}
+.cus .row.so .nm:after{content:" · خلص";color:var(--bad);font-size:11px}
+.cus .pz{color:var(--acc);transition:.3s}
+.cus .pz.fl{animation:fl 1s}
+@keyframes fl{0%{background:#f3c27a;border-radius:6px;transform:scale(1.25)}100%{background:none}}
+.sync{position:absolute;top:50%;left:-8px;font-size:18px}
+.note{font-size:13px;color:var(--mut);margin-top:10px;text-align:center}
+
+/* features */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;transition:transform .2s}
+.f:active{transform:scale(.97)}
+.f .ic{font-size:26px;display:inline-block;animation:bob 3s ease-in-out infinite}
+.f:nth-child(2n) .ic{animation-delay:-1.5s}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}
+.f b{display:block;font-size:15px;margin-top:2px}
+.f span{font-size:13px;color:var(--mut);line-height:1.5;display:block}
+
+/* calc */
+.calc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:22px}
+.sl{margin-bottom:16px}
+.sl label{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.sl label b{color:var(--acc);font-size:17px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.rb{border-radius:16px;padding:12px;text-align:center}
+.rb small{display:block;font-size:12px;font-weight:700}
+.rb b{font-size:26px;font-weight:900;display:block;line-height:1.3}
+.rb.paper2{background:#c63b2b12;color:var(--bad)}
+.rb.us{background:#2f9e5b14;color:var(--ok)}
+.verdict{text-align:center;font-weight:800;margin-top:14px;font-size:16px;min-height:52px}
+.verdict small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+
+/* styles */
+.sty{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 18px 10px;margin:0 -18px;scrollbar-width:none}
+.sty::-webkit-scrollbar{display:none}
+.sc{flex:0 0 160px;scroll-snap-align:center;text-align:center}
+.sc .im{height:260px;border-radius:22px;border:5px solid #0b0806;background:#000 top/cover;box-shadow:0 12px 26px #0003;transition:transform .3s,box-shadow .3s;position:relative}
+.sc.on .im{transform:translateY(-8px);box-shadow:0 0 0 3px var(--acc),0 18px 30px #0004}
+.sc.on .im:after{content:"✓";position:absolute;top:-10px;left:-10px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:900;border:3px solid var(--bg)}
+.sc b{display:block;margin-top:8px;font-size:15px}
+.sc span{display:block;font-size:12px;color:var(--mut)}
+.sc .ac{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.sc .ac a,.sc .ac button{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.sc .ac button{background:var(--acc);color:#fff;border-color:var(--acc)}
+.idea{flex:0 0 170px;scroll-snap-align:center;border:2.5px dashed var(--acc);border-radius:22px;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;background:#b5562a0a}
+.idea .ic{font-size:40px;animation:bob 2.4s ease-in-out infinite}
+.idea b{font-size:16px;margin:6px 0 2px}
+.idea span{font-size:13px;color:var(--mut);line-height:1.5}
+.idea a{margin-top:10px;font-size:13px;padding:8px 12px}
+.picked{text-align:center;font-size:14px;color:var(--mut);margin-top:6px}
+.picked b{color:var(--acc)}
+
+/* price */
+.price{background:var(--dk);color:#f3e6d3;border-radius:28px;padding:26px 20px;text-align:center;position:relative;overflow:hidden;margin-top:22px}
+.price:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(#e8935a33,transparent 70%);top:-120px;right:-80px}
+.old{font-size:22px;color:#a8957f;position:relative;display:inline-block}
+.old:after{content:"";position:absolute;inset-inline:-6px;top:55%;height:3px;background:var(--bad);border-radius:3px;transform:scaleX(0);transform-origin:right;transition:transform .6s .3s}
+.price.in .old:after{transform:scaleX(1)}
+.now{font-size:64px;font-weight:900;color:#f3c27a;line-height:1.1}
+.now small{font-size:20px}
+.once{font-weight:700;color:#cdb89d}
+.cd{display:flex;gap:8px;justify-content:center;margin:16px 0 6px;direction:rtl}
+.cd div{background:#ffffff10;border:1px solid #ffffff1c;border-radius:12px;min-width:60px;padding:6px 4px}
+.cd b{display:block;font-size:24px;font-weight:900;color:#fff;line-height:1.2}
+.cd small{font-size:11px;color:#a8957f}
+.until{font-size:13px;color:#a8957f}
+.inc{text-align:start;margin:18px 0 18px;display:grid;gap:7px}
+.inc li{list-style:none;display:flex;gap:8px;font-size:15px}
+.inc li:before{content:"✓";color:#2f9e5b;font-weight:900;flex:none;width:22px;height:22px;border-radius:50%;background:#2f9e5b22;display:grid;place-items:center;font-size:12px;margin-top:3px}
+.exp .now{font-size:52px}
+
+/* steps */
+.steps{margin-top:22px;position:relative;padding-inline-start:30px}
+.steps:before{content:"";position:absolute;top:8px;bottom:8px;right:11px;width:3px;background:linear-gradient(var(--acc) var(--p,0%),var(--line) var(--p,0%));border-radius:3px}
+.st{position:relative;padding-bottom:20px}
+.st:before{content:attr(data-n);position:absolute;right:-30px;top:2px;width:25px;height:25px;border-radius:50%;background:var(--card);border:2.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:900;transition:.4s}
+.st.on:before{background:var(--acc);border-color:var(--acc);color:#fff}
+.st b{display:block;font-size:16px}
+.st span{font-size:14px;color:var(--mut)}
+.st em{font-style:normal;font-size:12px;font-weight:800;color:var(--ok);background:#2f9e5b14;padding:0 8px;border-radius:99px;margin-inline-start:4px}
+
+/* faq */
+.fq{margin-top:20px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+summary{list-style:none;padding:14px 16px;font-weight:800;display:flex;justify-content:space-between;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;color:var(--acc);transition:transform .3s;line-height:1}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 16px 14px;color:#5a4636;font-size:15px}
+
+.end{text-align:center;padding:50px 0 30px}
+.end .ruq{font-size:30px;color:var(--acc)}
+.foot{text-align:center;font-size:12px;color:var(--mut);padding:10px 0 20px}
+
+/* sticky */
+.bar{position:fixed;bottom:0;inset-inline:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#1c130cf2;color:#f3e6d3;display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.bar.on{transform:none}
+.bar .pp{flex:1;line-height:1.25}
+.bar .pp b{color:#f3c27a;font-size:20px}
+.bar .pp s{font-size:13px;opacity:.6;margin-inline-start:4px}
+.bar .pp small{display:block;font-size:11px;color:#a8957f}
+.bar .btn{padding:11px 18px;font-size:15px}
+.wai{width:20px;height:20px;flex:none}
+
+/* maker */
+.mk{display:none;padding:90px 18px 30px;max-width:560px;margin:0 auto}
+.mk input{width:100%;font:inherit;font-size:17px;padding:12px;border-radius:12px;border:1.5px solid var(--line);margin:8px 0}
+.mk textarea{width:100%;font:inherit;font-size:14px;padding:12px;border-radius:12px;border:1.5px solid var(--line);height:210px;direction:rtl}
+.mk .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+body.maker main,body.maker .bar{display:none}
+body.maker .mk{display:block}
+
+.lite *{animation:none!important}
+.lite .rv{opacity:1;transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><b>تيم الشركسي</b><span id="topFor"></span></div>
+
+<main>
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="for" id="hFor">عرض مخصوص</div>
+    <h1>منيو <span class="cn" id="cn">كافيهك</span>على موبايل كل زبون</h1>
+    <p>الزبون يفتح المنيو من موبايله ويطلب، وإنت تغيّر أسعارك من موبايلك في ثواني. من غير طباعة تاني.</p>
+    <div class="pchip"><s>1100</s> <b>900 ج</b> <span id="chipT">لمدة أسبوع</span></div>
+    <div class="hbtns">
+      <a class="btn b-acc" href="#live">جرّب المنيو بنفسك 👇</a>
+      <a class="btn b-ghost wa-link" href="#">كلمنا واتساب</a>
+    </div>
+    <div class="hph"></div>
+  </div>
+  <div class="steam"></div>
+</header>
+
+<!-- STORY -->
+<section id="story">
+  <div class="wrap">
+    <div class="kick">المشكلة اللي كلنا عارفينها</div>
+    <h2>كل ما الأسعار تتغيّر… <em>طباعة من الأول</em></h2>
+    <div class="story" id="stage">
+      <div class="paper">
+        <h4>المنيو</h4>
+        <div class="pr"><span>قهوة تركي</span><i>30</i><u>40</u></div>
+        <div class="pr"><span>كابتشينو</span><i>45</i><u>60</u></div>
+        <div class="pr"><span>عصير مانجا</span><i>35</i><u>50</u></div>
+        <div class="pr"><span>شاي بالنعناع</span><i>15</i><u>20</u></div>
+        <div class="stain"></div>
+      </div>
+      <div class="sph"></div>
+    </div>
+    <div class="cap" id="cap">أسعار متشطّبة بالقلم، ومنيو مبهدل<small>والزبون بيسأل: هو السعر كام بالظبط؟</small></div>
+    <button class="replay" id="replay">↺ تاني</button>
+  </div>
+</section>
+
+<!-- LIVE -->
+<section class="live" id="live">
+  <div class="wrap" style="text-align:center">
+    <div class="kick" style="color:#f3c27a;border-color:#f3c27a44;background:#f3c27a14">جرّبه دلوقتي — ده حقيقي مش صورة</div>
+    <h2>اطلب زي <em style="color:#f3c27a">الزبون بالظبط</em></h2>
+    <p class="sub">ده منيو نموذج (كافيه الشركسي). منيو كافيهك هيبقى بنفس الطريقة، بأصنافك وأسعارك وصورك.</p>
+    <div class="dev" id="dev"><div class="ld"><button id="ldBtn">▶ شغّل المنيو</button></div></div>
+    <div class="tips"><span>🛒 ضيف حاجة للصينية</span><span>📲 ابعت الطلب واتساب</span><span>🔎 دوّر على "مانجا"</span><span>🌙 جرّب الدارك</span><span>📍 صفحة المكان</span></div>
+    <a class="full" href="menu-c.html" target="_blank">افتحه في صفحة كاملة ↗</a>
+  </div>
+</section>
+
+<!-- OWNER -->
+<section id="owner">
+  <div class="wrap">
+    <div class="kick">لوحة صاحب المكان</div>
+    <h2>غيّرت السعر؟ <em>الزبون شافه في ثانية</em></h2>
+    <p class="sub">من موبايلك: تغيّر سعر، تقفل صنف خلص، تحط "الأكثر طلبًا". من غير ما ترجع لحد.</p>
+    <div class="own">
+      <div class="mini adm">
+        <h5>📱 موبايلك (اللوحة)</h5>
+        <div>كابتشينو</div>
+        <div class="pin" id="pin"><span id="pv">45</span><small>ج</small></div>
+        <div class="tg"><span>شاي بالنعناع متاح</span><div class="sw" id="sw"></div></div>
+        <button class="save" id="save">حفظ ✓</button>
+      </div>
+      <div class="mini cus">
+        <h5>📱 موبايل الزبون</h5>
+        <div class="row"><span>قهوة تركي</span><span class="pz">40</span></div>
+        <div class="row"><span>كابتشينو</span><span class="pz" id="cz">45</span></div>
+        <div class="row" id="tea"><span class="nm">شاي بالنعناع</span><span class="pz">20</span></div>
+        <div class="row"><span>عصير مانجا</span><span class="pz">50</span></div>
+        <span class="sync" id="sync"></span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:18px"><a class="btn b-ghost" style="color:var(--acc)" href="menu-c.html?admin&nocover" target="_blank">🔑 جرّب اللوحة بنفسك</a></div>
+    <div class="note">باسورد التجربة: <b>1234</b> — كافيهك هيبقى ليه لينك وباسورد خاصين بيه.</div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="feat" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kick">جوّه المنيو</div>
+    <h2>كل اللي الزبون <em>محتاجه</em></h2>
+    <div class="fg">
+      <div class="f rv"><span class="ic">📲</span><b>الطلب يوصلك واتساب</b><span>برقم الترابيزة والأصناف والحساب</span></div>
+      <div class="f rv"><span class="ic">🧾</span><b>بون للويتر</b><span>الزبون يوريه للويتر، من غير غلط في الطلب</span></div>
+      <div class="f rv"><span class="ic">🔎</span><b>بحث ذكي</b><span>يكتب "عصير" أو "بارد" يلاقي على طول</span></div>
+      <div class="f rv"><span class="ic">🌙</span><b>فاتح وغامق</b><span>وعربي وإنجليزي للأجانب</span></div>
+      <div class="f rv"><span class="ic">📍</span><b>صفحة المكان</b><span>المواعيد، اللوكيشن، والواي فاي</span></div>
+      <div class="f rv"><span class="ic">⏰</span><b>هابي أور وعروض</b><span>الخصم يتحسب لوحده في وقته</span></div>
+      <div class="f rv"><span class="ic">🔥</span><b>الأكثر طلبًا وجديد</b><span>توجّه الزبون للي إنت عايزه</span></div>
+      <div class="f rv"><span class="ic">⚡</span><b>خفيف وسريع</b><span>شغال على الموبايلات الضعيفة كمان</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALC -->
+<section id="calc" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kick">احسبها بنفسك</div>
+    <h2>المنيو الورق <em>بيكلفك كام في السنة؟</em></h2>
+    <p class="sub">حرّك الأرقام على حسب كافيهك.</p>
+    <div class="calc">
+      <div class="sl"><label>عدد نسخ المنيو <b id="v1">15</b></label><input type="range" id="r1" min="2" max="40" value="15"></div>
+      <div class="sl"><label>تمن النسخة الواحدة <b id="v2">60 ج</b></label><input type="range" id="r2" min="10" max="200" step="5" value="60"></div>
+      <div class="sl"><label>بتطبع كام مرة في السنة؟ <b id="v3">3</b></label><input type="range" id="r3" min="1" max="12" value="3"></div>
+      <div class="res">
+        <div class="rb paper2"><small>الورق في سنة</small><b id="o1">0</b><small>وبيتكرر كل سنة</small></div>
+        <div class="rb us"><small>المنيو الإلكتروني</small><b id="o2">900</b><small>مرة واحدة</small></div>
+      </div>
+      <div class="verdict" id="vd"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STYLES -->
+<section id="styles" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kick">الشكل على ذوقك</div>
+    <h2>اختار الشكل… <em>أو ابعتلنا اللي في دماغك</em></h2>
+    <p class="sub">كل شكل بيتعمل بألوان كافيهك ولوجوه. ولو في دماغك شكل تاني، ابعتهولنا ونعمله.</p>
+    <div class="sty" id="sty">
+      <div class="sc on" data-s="الفاتح (C)"><div class="im" style="background-image:url(offer/c-light.jpg)"></div><b>الفاتح</b><span>دافي وهادي</span><div class="ac"><a href="menu-c.html" target="_blank">شوفه</a><button>اختاره</button></div></div>
+      <div class="sc" data-s="الفاتح بالغامق (C dark)"><div class="im" style="background-image:url(offer/c-dark.jpg)"></div><b>نفسه غامق</b><span>للقعدات الليلي</span><div class="ac"><a href="menu-c.html?theme=dark" target="_blank">شوفه</a><button>اختاره</button></div></div>
+      <div class="sc" data-s="الغامق الكلاسيك (D)"><div class="im" style="background-image:url(offer/d-dark.jpg)"></div><b>الغامق الكلاسيك</b><span>فخم وبسيط</span><div class="ac"><a href="menu.html" target="_blank">شوفه</a><button>اختاره</button></div></div>
+      <div class="sc" data-s="البلدي (العمدة)"><div class="im" style="background-image:url(offer/omda.jpg)"></div><b>البلدي</b><span>نيون وقهوة شعبي</span><div class="ac"><a href="omda/menu.html" target="_blank">شوفه</a><button>اختاره</button></div></div>
+      <div class="sc" data-s="المودرن (بن ولبن)"><div class="im" style="background-image:url(offer/bonn.jpg)"></div><b>المودرن</b><span>نضيف وفاتح</span><div class="ac"><a href="bonn/menu.html" target="_blank">شوفه</a><button>اختاره</button></div></div>
+      <div class="idea"><span class="ic">💡</span><b>عندك فكرة تانية؟</b><span>ابعت صورة منيو أو صفحة عاجباك، أو قولنا الألوان اللي بتحبها</span><a class="btn b-wa" id="ideaBtn" href="#">ابعت فكرتك</a></div>
+    </div>
+    <div class="picked">اخترت: <b id="pk">الفاتح (C)</b> — اسحب يمين وشمال ←→</div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section id="price" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kick">السعر</div>
+    <h2>مرة واحدة. <em>من غير اشتراك.</em></h2>
+    <div class="price rv" id="pbox">
+      <div class="old">1100 ج</div>
+      <div class="now"><span id="nowN">900</span> <small>ج</small></div>
+      <div class="once">مرة واحدة بس — والاستضافة علينا</div>
+      <div id="cdWrap">
+        <div class="cd" id="cd"><div><b id="cdD">7</b><small>يوم</small></div><div><b id="cdH">0</b><small>ساعة</small></div><div><b id="cdM">0</b><small>دقيقة</small></div></div>
+        <div class="until" id="until"></div>
+      </div>
+      <ul class="inc">
+        <li>منيو بأصناف كافيهك وأسعاره وصوره</li>
+        <li>الشكل اللي تختاره، بألوانك ولوجوك</li>
+        <li>لوحة تغيّر منها الأسعار من موبايلك</li>
+        <li>طلبات واتساب على رقمك</li>
+        <li>QR جاهز للطباعة على الترابيزات</li>
+        <li>الاستضافة علينا، مش هتدفع حاجة شهري</li>
+      </ul>
+      <a class="btn b-wa wa-link" href="#" style="width:100%">احجز بالعرض على واتساب</a>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="steps" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kick">هنمشي إزاي</div>
+    <h2>جاهز في <em>48 ساعة</em></h2>
+    <div class="steps" id="stp">
+      <div class="st" data-n="1"><b>تكلمنا واتساب</b><span>تختار الشكل وتبعت صورة المنيو بتاعك واللوجو.</span></div>
+      <div class="st" data-n="2"><b>عربون 300 ج</b><span>علشان نبدأ شغل. <em>بيرجعلك لو الشغل معجبكش</em></span></div>
+      <div class="st" data-n="3"><b>خلال 48 ساعة</b><span>نبعتلك المنيو جاهز تشوفه وتجربه.</span></div>
+      <div class="st" data-n="4"><b>تعديلاتك</b><span>تقولنا تغيّر إيه ونظبطه.</span></div>
+      <div class="st" data-n="5"><b>تدفع الباقي وتستلم</b><span>لينك المنيو، الـQR، ولوحة صاحب المكان.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:10px">
+  <div class="wrap">
+    <h2>أسئلة <em>بتتسأل</em></h2>
+    <div class="fq">
+      <details><summary>الزبون محتاج ينزّل برنامج؟</summary><p>لا. بيصوّر الـQR بالكاميرا والمنيو يفتح على طول.</p></details>
+      <details><summary>أنا مش بعرف في التكنولوجيا</summary><p>لو بتعرف تبعت واتساب هتعرف تغيّر سعر. ولو وقفت في حاجة، كلمنا وإحنا معاك.</p></details>
+      <details><summary>عندي منيو ورق خلاص</summary><p>خليه زي ما هو. الإلكتروني بيوفّر عليك الطباعة الجاية، والزبون بيشوف صور وأسعار مظبوطة.</p></details>
+      <details><summary>900 كتير</summary><p>حرّك الحاسبة فوق بأرقام كافيهك. وفي الغالب المنيو الورق بيكلف أكتر من كده كل سنة، والإلكتروني مرة واحدة.</p></details>
+      <details><summary>هيدفع شهري بعد كده؟</summary><p>لا. 900 مرة واحدة، والاستضافة علينا.</p></details>
+      <details><summary>لو الشكل معجبنيش؟</summary><p>تختار شكل تاني أو تبعتلنا فكرتك. ولو معجبكش الشغل خالص، العربون بيرجعلك.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="end wrap">
+  <div class="ruq">يلا نبدأ؟</div>
+  <p class="sub" style="margin-bottom:16px">ابعتلنا "عايز المنيو" وهنرد عليك على طول.</p>
+  <a class="btn b-wa wa-link" href="#">كلمنا واتساب</a>
+</div>
+<div class="foot">تيم الشركسي · 01039742521</div>
+</main>
+
+<div class="bar" id="bar">
+  <div class="pp"><b>900 ج</b><s>1100</s><small id="barT">العرض لمدة أسبوع</small></div>
+  <a class="btn b-wa wa-link" href="#"><svg class="wai" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>احجز</a>
+</div>
+
+<!-- Link maker for the team: offer.html?make -->
+<div class="mk" id="mk">
+  <div class="kick">للتيم بس</div>
+  <h2>جهّز لينك لكافيه</h2>
+  <label>اسم الكافيه</label>
+  <input id="mkN" placeholder="مثلاً: قهوة العمدة">
+  <label>اسم صاحب المكان (لو تعرفه)</label>
+  <input id="mkP" placeholder="اختياري">
+  <label>الرسالة الأولى</label>
+  <textarea id="mkT"></textarea>
+  <div class="row2">
+    <button class="btn b-acc" id="mkC">انسخ الرسالة</button>
+    <a class="btn b-ghost" id="mkO" target="_blank" style="color:var(--acc)">شوف صفحة العرض</a>
+  </div>
+  <p class="note" style="text-align:start">العرض بيبدأ من النهاردة ويخلص بعد 7 أيام. لازم تلتزم بيه فعلاً مع الكافيه ده.</p>
+</div>
+
+<script>
+(function(){
+const WA='201039742521',BASE='https://mosabelsharksy.github.io/elsharksy-cafe/';
+const q=new URLSearchParams(location.search);
+const low=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+if(low)document.documentElement.classList.add('lite');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clean=s=>(s||'').replace(/[<>]/g,'').trim().slice(0,40);
+const fmtD=d=>d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+
+/* ---------- maker ---------- */
+if(q.has('make')){
+  document.body.classList.add('maker');
+  const n=$('#mkN'),p=$('#mkP'),t=$('#mkT'),o=$('#mkO');
+  const build=()=>{
+    const name=clean(n.value)||'الكافيه',per=clean(p.value);
+    const link=BASE+'offer.html?c='+encodeURIComponent(name)+'&d='+ymd(new Date());
+    t.value='السلام عليكم'+(per?' يا أستاذ '+per:'')+' 👋\nمعاك تيم الشركسي.\nعملنا منيو إلكتروني للكافيهات، الزبون يفتحه من موبايله ويطلب، وإنت تغيّر أسعارك من موبايلك.\n\nجرّبه زي الزبون 👇\n'+BASE+'menu-c.html\n\nوده عرض مخصوص لـ'+name+' فيه الشكل والتكلفة 👇\n'+link;
+    o.href=link;
+  };
+  n.oninput=p.oninput=build;build();
+  $('#mkC').onclick=async e=>{try{await navigator.clipboard.writeText(t.value)}catch(_){t.select();document.execCommand('copy')}e.target.textContent='اتنسخت ✓';setTimeout(()=>e.target.textContent='انسخ الرسالة',1500)};
+  return;
+}
+
+/* ---------- name ---------- */
+const cafe=clean(q.get('c'));
+if(cafe){
+  $('#cn').textContent=cafe;
+  $('#hFor').textContent='عرض مخصوص لـ'+cafe;
+  $('#topFor').textContent='لـ'+cafe;
+  document.title='منيو '+cafe+' — تيم الشركسي';
+}
+
+/* ---------- offer deadline (real: 7 days from the day we sent it) ---------- */
+let start;
+const d=q.get('d');
+if(d&&/^\d{8}$/.test(d)){start=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8));}
+else{
+  const k='els_offer_'+(cafe||'x');let s=+localStorage.getItem(k);
+  if(!s){s=Date.now();try{localStorage.setItem(k,s)}catch(_){}}
+  start=new Date(s);start.setHours(0,0,0,0);
+}
+const end=new Date(start);end.setDate(end.getDate()+7);end.setHours(23,59,59,0);
+const expired=()=>Date.now()>end;
+function tick(){
+  if(expired()){
+    $('#pbox').classList.add('exp');$('#cdWrap').style.display='none';
+    $('#nowN').textContent='1100';$('.old').style.display='none';
+    $('#chipT').textContent='العرض خلص';$('.pchip b').textContent='1100 ج';$('.pchip s').style.display='none';
+    $('#barT').textContent='مرة واحدة';$('.bar .pp b').textContent='1100 ج';$('.bar .pp s').style.display='none';
+    return false;
+  }
+  const ms=end-Date.now();
+  $('#cdD').textContent=Math.floor(ms/864e5);
+  $('#cdH').textContent=Math.floor(ms/36e5)%24;
+  $('#cdM').textContent=Math.floor(ms/6e4)%60;
+  return true;
+}
+$('#until').textContent='العرض لحد '+fmtD(end);
+$('#chipT').textContent='لحد '+end.toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
+$('#barT').textContent='العرض لحد '+end.toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
+if(tick())setInterval(tick,30000);
+
+/* ---------- whatsapp ---------- */
+let style='الفاتح (C)';
+const waUrl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+function setWa(){
+  const who=cafe?'أنا من '+cafe+'. ':'';
+  const deal=expired()?'':'بعرض الـ900 ';
+  const msg='السلام عليكم 👋 '+who+'شوفت صفحة العرض وعايز المنيو الإلكتروني '+deal+'\nالشكل اللي عاجبني: '+style;
+  $$('.wa-link').forEach(a=>{a.href=waUrl(msg);a.target='_blank';a.rel='noopener'});
+  $('#ideaBtn').href=waUrl('السلام عليكم 👋 '+who+'عندي فكرة لشكل المنيو، هبعتلكم صورة/لينك:');$('#ideaBtn').target='_blank';
+}
+setWa();
+
+/* ---------- styles pick ---------- */
+$$('.sc').forEach(c=>c.querySelector('button').onclick=()=>{
+  $$('.sc').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  style=c.dataset.s;$('#pk').textContent=style;setWa();
+});
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%2)*.08+'s';io.observe(el)});
+
+/* ---------- story ---------- */
+const stage=$('#stage'),cap=$('#cap');
+let sT=[];
+function story(){
+  sT.forEach(clearTimeout);sT=[];
+  stage.classList.remove('go','fly');
+  cap.innerHTML='أسعار متشطّبة بالقلم، ومنيو مبهدل<small>والزبون بيسأل: هو السعر كام بالظبط؟</small>';
+  sT.push(setTimeout(()=>stage.classList.add('go'),300));
+  sT.push(setTimeout(()=>{cap.innerHTML='وكل زيادة = طباعة جديدة<small>فلوس ووقت… وبرضه بيتبهدل</small>'},2600));
+  sT.push(setTimeout(()=>{stage.classList.add('fly');cap.innerHTML='أو… منيو واحد على موبايل الزبون<small>السعر يتغيّر من موبايلك في ثانية ✨</small>'},5000));
+}
+if(low){stage.classList.add('go','fly');cap.innerHTML='بدل الورق والقلم… منيو على موبايل الزبون<small>السعر يتغيّر من موبايلك في ثانية ✨</small>'}
+else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){story();o.disconnect()}}),{threshold:.5}).observe(stage);
+$('#replay').onclick=()=>low?0:story();
+
+/* ---------- live iframe (load on tap or when near, to keep weak phones fast) ---------- */
+function loadDev(){const dv=$('#dev');if(dv.querySelector('iframe'))return;const f=document.createElement('iframe');f.src='menu-c.html?nocover';f.title='منيو تجريبي';f.setAttribute('loading','lazy');dv.innerHTML='';dv.appendChild(f)}
+$('#ldBtn').onclick=loadDev;
+if(!low)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){loadDev();o.disconnect()}}),{rootMargin:'200px'}).observe($('#dev'));
+
+/* ---------- owner demo loop ---------- */
+const pv=$('#pv'),pin=$('#pin'),cz=$('#cz'),sw=$('#sw'),tea=$('#tea'),save=$('#save'),sync=$('#sync');
+let oT=[],cur=document.createElement('span');cur.className='cur';
+const w=(ms,f)=>oT.push(setTimeout(f,ms));
+function ownerLoop(){
+  oT.forEach(clearTimeout);oT=[];
+  pv.textContent='45';cz.textContent='45';sw.classList.remove('off');tea.classList.remove('so');pin.classList.remove('f');
+  w(600,()=>{pin.classList.add('f');pv.after(cur)});
+  w(1100,()=>pv.textContent='4');
+  w(1400,()=>pv.textContent='');
+  w(1800,()=>pv.textContent='5');
+  w(2100,()=>pv.textContent='55');
+  w(2700,()=>{pin.classList.remove('f');cur.remove();sw.classList.add('off')});
+  w(3300,()=>save.classList.add('p'));
+  w(3500,()=>{save.classList.remove('p');sync.textContent='⚡'});
+  w(3900,()=>{sync.textContent='';cz.textContent='55';cz.classList.remove('fl');void cz.offsetWidth;cz.classList.add('fl');tea.classList.add('so')});
+  w(7500,ownerLoop);
+}
+if(low){pv.textContent='55';cz.textContent='55';sw.classList.add('off');tea.classList.add('so')}
+else new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!oT.length)ownerLoop();if(!e.isIntersecting){oT.forEach(clearTimeout);oT=[]}}),{threshold:.3}).observe($('.own'));
+
+/* ---------- calculator ---------- */
+const r1=$('#r1'),r2=$('#r2'),r3=$('#r3');
+let shown=0,raf;
+function count(el,to){cancelAnimationFrame(raf);const from=shown,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/500);shown=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=shown.toLocaleString('ar-EG');if(k<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
+const months=n=>n==1?'شهر واحد':n==2?'شهرين':n<=10?n+' شهور':n+' شهر';
+function calc(){
+  const a=+r1.value,b=+r2.value,c=+r3.value,y=a*b*c,price=expired()?1100:900;
+  $('#v1').textContent=a;$('#v2').textContent=b+' ج';$('#v3').textContent=c;
+  count($('#o1'),y);$('#o2').textContent=price.toLocaleString('ar-EG');
+  const vd=$('#vd');
+  if(y>=price)vd.innerHTML='المنيو الإلكتروني بيرجع تمنه في '+months(Math.max(1,Math.ceil(price/(y/12))))+' 👌<small>وفي سنتين بتوفّر حوالي '+(y*2-price).toLocaleString('ar-EG')+' ج</small>';
+  else vd.innerHTML='في سنتين الورق بيكلف '+(y*2).toLocaleString('ar-EG')+' ج<small>والإلكتروني '+price.toLocaleString('ar-EG')+' مرة واحدة، غير إن السعر يتغيّر في ثانية</small>';
+}
+[r1,r2,r3].forEach(r=>r.oninput=calc);calc();
+
+/* ---------- steps progress ---------- */
+const stp=$('#stp'),sts=$$('.st');
+function stepP(){const r=stp.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.75-r.top)/r.height));stp.style.setProperty('--p',p*100+'%');sts.forEach((s,i)=>s.classList.toggle('on',p>=(i/(sts.length))+.02))}
+
+/* ---------- sticky bar ---------- */
+const bar=$('#bar'),hero=$('.hero');
+let tk=false;
+addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{bar.classList.toggle('on',scrollY>hero.offsetHeight*.7);stepP();tk=false})},{passive:true});
+stepP();
+})();
+</script>
+</body>
+</html>
