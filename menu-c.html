@@ -620,6 +620,7 @@ html.dark .mpin{filter:invert(.88) hue-rotate(180deg) drop-shadow(0 6px 4px rgba
 (()=>{
 // A client's copy defines window.CAFE={slug,project,key,seed} (see new-cafe.py). Without it this is the public demo: saved on this phone only.
 const CFG=window.CAFE||null,KEY=CFG?'menu_'+CFG.slug:'elsharksy_menu_v2',PASS='1234',SELLER='201000000000',IMG='img/';
+const SK=CFG?'_'+CFG.slug:'';
 const SALES=!CFG; // sales page and its login shortcut: demo only
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -732,7 +733,9 @@ function tidy(d){
   ['on','from','to','pct'].forEach(k=>d.hh[k]=num(d.hh[k]));
   if(!/^https?:\/\//i.test(d.info.map||''))d.info.map='#';
   return d}
-const FIRST=()=>CFG&&CFG.seed&&tidy(JSON.parse(JSON.stringify(CFG.seed)))||DEF();
+// A client page never shows the demo cafe's contacts, Wi-Fi, happy hour or descriptions.
+const FIRST=()=>{const s=CFG&&CFG.seed&&tidy(JSON.parse(JSON.stringify(CFG.seed)));if(s)return s;const d=DEF();
+  if(CFG){Object.assign(d.info,{wa:'',phone:'',map:'#',addr:'',wifiN:'',wifiP:''},CFG.info);d.hh.on=0;d.items.forEach(x=>x.d='')}return d};
 let D;try{D=tidy(JSON.parse(localStorage.getItem(KEY)))||FIRST()}catch(e){D=FIRST()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 
@@ -789,6 +792,8 @@ let L=localStorage.getItem('els_lang')||'ar';
 const T={ar:{open:'افتح المنيو',hint:'اضغط في أي حتة',menuWord:'المنيو',popular:'الناس بتطلب إيه',swipe:'اسحب ←',wifi:'باسورد الواي فاي',owner:'🔑 دخول صاحب المكان',wa:'واتساب',map:'المكان',call:'اتصل',search:'دوّر على مشروب أو أكلة...',nores:'مش لاقيين حاجة بالاسم ده 🤔',soldout:'خلص النهارده',pop:'الأكتر طلب',new:'جديد',size:'الحجم',sugar:'السكر',sugars:['سادة','مظبوط','زيادة'],extras:'إضافات',total:'الإجمالي',show:'اعرضها على الويتر',back:'رجوع',table:'ترابيزة',welcome:'أهلاً بيك',hhOn:p=>`🔥 هابي آور دلوقتي: خصم ${p}%`,hhOff:(f,t)=>`⏰ الهابي آور كل يوم من ${f} لـ ${t}`,hhLeft:m=>`فاضل ${m}`,on:t=>`فاتحين لحد ${t}`,off:t=>`قافلين.. بنفتح ${t}`,svc:['الأسعار شاملة الضريبة والخدمة','الأسعار شاملة الضريبة · يضاف 12% خدمة','يضاف 14% ضريبة و12% خدمة'],net:'الشبكة',pass:'الباسورد',copy:'الباسورد اتنسخ ✓',cur:'ج',extrasT:'الإضافات',pour:'ثواني.. بنصبّلك',seeAll:'المنيو كله',tour:'اتفرّج الأول ↓',fullMenu:'المنيو كله',seeSec:'شوف القسم كله ←',tag:'قهوة على الرملة · وقعدة على مزاجك',greet:h=>h>=5&&h<12?'صباح الفل ☀️':h>=12&&h<17?'نهارك فل يا باشا 🌤️':'مساء الفل 🌙',lines:['اتفضل.. الكرسي مستنيك','الشاي بالنعناع بـ 30 بس 🌿','القهوة التركي على الرملة ☕','الماتش الليلة على الشاشة الكبيرة ⚽'],dmOn:'الوضع الليلي 🌙',dmOff:'الوضع النهاري ☀️',addTray:'حطها على الصينية',trayName:'الصينية',items:n=>n===1?'صنف واحد':n===2?'صنفين':n<=10?n+' أصناف':n+' صنف',viewTray:'اطلب ←',yourTray:'صينيتك',note:'ملاحظة للويتر (اختياري)',notePh:'مثلاً: من غير تلج، السكر على جنب..',tableQ:'رقم الترابيزة',howSend:'تحب تطلب إزاي؟',toWaiter:'اعرضها على الويتر',toWaiterS:'هيظهر بون كبير توريه للويتر',toWa:'ابعتها واتساب',toWaS:'الطلب يوصل للكاشير على طول',empty:'الصينية لسه فاضية.. اختار حاجة حلوة',pick:'يلا نختار',clear:'فضّي الصينية',sure:'متأكد؟ دوس تاني',langL:'اللغة',themeL:'المظهر',cancel:'إلغاء',place:'المكان',plLink:'المواعيد والمكان والواي فاي',hours:'المواعيد',everyday:'كل يوم',where:'إحنا فين',openMap:'افتح على الخريطة',showPass:'وريني الباسورد',talk:'كلّمنا',left:d=>`فاضل ${d} ونقفل`,opensIn:d=>`بنفتح كمان ${d}`,cheap:'أقل من 50 ج',fHH:'عليها خصم',tryT:'جرّب تدوّر على',bySec:'أو اختار قسم',found:n=>`لقينا ${n} ${n===1?'صنف':n<=10?'أصناف':'صنف'}`,sugg:['قهوة','مانجا','لاتيه','شيك','فراولة','وافل'],hint1:'💡 تقدر تحط كذا حاجة على الصينية وتطلبهم مرة واحدة',coach:'اتحطت على الصينية 👌 كمّل اختار براحتك، ولما تخلص دوس هنا واطلب',order:'طلب',showHint:'وري الشاشة دي للويتر 👆',waHead:'طلب جديد',waSent:'فتحنالك واتساب.. دوس إرسال ✓',cleared:'الصينية فضيت'},
 en:{open:'Open the menu',hint:'Tap anywhere',menuWord:'MENU',popular:'Most ordered',swipe:'Swipe →',wifi:'Wi-Fi password',owner:'🔑 Owner login',wa:'WhatsApp',map:'Info',call:'Call',search:'Search drinks or food...',nores:'Nothing found 🤔',soldout:'Sold out today',pop:'Popular',new:'New',size:'Size',sugar:'Sugar',sugars:['No sugar','Medium','Sweet'],extras:'Extras',total:'Total',show:'Show it to the waiter',back:'Back',table:'Table',welcome:'Welcome',hhOn:p=>`🔥 Happy hour now: ${p}% off`,hhOff:(f,t)=>`⏰ Happy hour daily ${f} – ${t}`,hhLeft:m=>`${m} left`,on:t=>`Open until ${t}`,off:t=>`Closed · opens ${t}`,svc:['Prices include tax & service','Prices include tax · 12% service added','14% VAT & 12% service added'],net:'Network',pass:'Password',copy:'Password copied ✓',cur:'EGP',extrasT:'Extras',pour:'Pouring your cup...',seeAll:'Full menu',tour:'Take a look ↓',fullMenu:'Full menu',seeSec:'See all →',tag:'Sand-brewed coffee · stay as long as you like',greet:h=>h>=5&&h<12?'Good morning ☀️':h>=12&&h<17?'Good afternoon 🌤️':'Good evening 🌙',lines:['Have a seat.. we\'ve got you','Mint tea for 30 only 🌿','Turkish coffee on hot sand ☕','Tonight\'s match on the big screen ⚽'],dmOn:'Night mode 🌙',dmOff:'Day mode ☀️',addTray:'Add to tray',trayName:'Your tray',items:n=>n===1?'1 item':n+' items',viewTray:'Order →',yourTray:'Your tray',note:'Note for the waiter (optional)',notePh:'e.g. no ice, sugar on the side..',tableQ:'Table number',howSend:'How do you want to order?',toWaiter:'Show the waiter',toWaiterS:'A big receipt to show the waiter',toWa:'Send on WhatsApp',toWaS:'Goes straight to the cashier',empty:'Your tray is empty.. pick something nice',pick:'Let\'s pick',clear:'Clear the tray',sure:'Sure? Tap again',langL:'Language',themeL:'Theme',cancel:'Cancel',place:'Info',plLink:'Hours, location & Wi-Fi',hours:'Opening hours',everyday:'Every day',where:'Find us',openMap:'Open in Maps',showPass:'Show password',talk:'Contact us',left:d=>`${d} until closing`,opensIn:d=>`Opens in ${d}`,cheap:'Under 50 EGP',fHH:'On discount',tryT:'Try searching',bySec:'Or pick a section',found:n=>`${n} found`,sugg:['coffee','mango','latte','shake','strawberry','waffle'],hint1:'💡 Add several things to the tray and order them together',coach:'Added to your tray 👌 keep picking, then tap here to order',order:'Order',showHint:'Show this screen to the waiter 👆',waHead:'New order',waSent:'WhatsApp opened.. tap send ✓',cleared:'Tray cleared'}};
 const SZEN={'سنجل':'Single','دبل':'Double','صغير':'Small','كبير':'Large','وسط':'Medium'};
+if(CFG){T.ar.tag=CFG.tag||'أهلاً بيك.. نوّرتنا';T.en.tag='Welcome';
+  T.ar.lines=['اتفضل.. مكانك مستنيك','اطلب اللي على مزاجك','كل حاجة بتتعمل على طلبك'];T.en.lines=['Have a seat','Order what you feel like','Made when you order']}
 const t=k=>T[L][k];
 const nm=o=>L==='en'&&o.en?o.en:o.n;
 const szn=z=>L==='en'?SZEN[z]||z:z;
@@ -830,6 +835,8 @@ function renderInfo(){
   const h=new Date().getHours(),o=+i.open,c=+i.close,on=o<c?(h>=o&&h<c):(h>=o||h<c);
   $('#st').className='st'+(on?' on':'');$('#st span').textContent=on?T[L].on(hTxt(c)):T[L].off(hTxt(o));
   $('#bWa').href='https://wa.me/'+i.wa;$('#bCall').href='tel:'+i.phone;renderPlace();
+  [['#bWa',i.wa],['#plWa',i.wa],['#bCall',i.phone],['#plCall',i.phone],['#plMap',i.map!=='#'&&i.map]].forEach(([q,v])=>$(q).style.display=v?'':'none');
+  $('#wN').closest('.pc2').style.display=i.wifiP?'':'none';
   $('#svc').textContent=t('svc')[+i.svc]||'';
   $('#wifiBtn').style.display=i.wifiP?'':'none';
   $('#wifiV').innerHTML=`${t('net')}: <b>${esc(i.wifiN)}</b><br>${t('pass')}: <b>${esc(i.wifiP)}</b>`;
@@ -957,8 +964,8 @@ $('#sheet').addEventListener('touchend',e=>{if($('#sheet').scrollTop<=0&&e.chang
 $('#app').addEventListener('click',e=>{const b=e.target.closest('.it,.pc');if(b)openItem(b.dataset.id)});
 const TRAY_SVG='<svg viewBox="0 0 48 44"><path class="sm" d="M21 9c-2-2.5 2-4 0-7M27 9c-2-2.5 2-4 0-7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M16 12h16l-2.2 9c-.5 2 .8 3.2.8 5.5 0 2.8-2.4 4.5-6.6 4.5s-6.6-1.7-6.6-4.5c0-2.3 1.3-3.5.8-5.5z" fill="rgba(255,255,255,.92)"/><path d="M18.4 21.5h11.2c-.4 1.6.9 2.8.9 5 0 2.1-2 3.4-6.5 3.4s-6.5-1.3-6.5-3.4c0-2.2 1.3-3.4.9-5z" fill="#c0392b" opacity=".85"/><ellipse cx="24" cy="37" rx="22" ry="5.5" fill="#f3c27a"/><ellipse cx="24" cy="36" rx="16" ry="3" fill="#d29a4f"/></svg>';
 /* ---------- tray ---------- */
-let TR=[];try{TR=JSON.parse(sessionStorage.getItem('els_tray')||'[]')}catch(e){}
-const saveTR=()=>sessionStorage.setItem('els_tray',JSON.stringify(TR));
+let TR=[];try{TR=JSON.parse(sessionStorage.getItem('els_tray'+SK)||'[]')}catch(e){}
+const saveTR=()=>sessionStorage.setItem('els_tray'+SK,JSON.stringify(TR));
 const itm=id=>D.items.find(x=>x.id===id);
 function lineP(l){const it=itm(l.id);if(!it)return 0;const base=it.p[Math.min(l.sz,it.p.length-1)],ex=l.ex.reduce((a,e)=>a+(D.extras.find(x=>x.id===e)?.p||0),0);return((inHH(it)?disc(base):base)+ex)*l.q}
 function lineOpts(l){const it=itm(l.id),s=sec(it.c),o=[];if(s.sz&&it.p.length>1)o.push(szn(s.sz[Math.min(l.sz,s.sz.length-1)]));if(s.sugar)o.push(t('sugars')[l.sug]);l.ex.forEach(id=>{const e=D.extras.find(x=>x.id===id);if(e)o.push('+ '+nm(e))});return o}
@@ -989,13 +996,13 @@ const WA_SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 
 function drawTray(){validTR();const n=trCount();
   $('#tray').innerHTML=`<div class="trh"><span class="grab"></span><div class="trt"><span class="tic">${TRAY_SVG}</span><div><h3 class="ruq">${t('yourTray')}</h3><small>${t('items')(n)}</small></div><button class="x2" data-tx>✕</button></div></div>`+
   (n?`<div class="tls">${TR.map((l,i)=>{const it=itm(l.id);return `<div class="tli" data-i="${i}"><div class="th">${it.img?`<img src="${IMG}${esc(it.img)}.webp" alt="">`:''}</div><div class="ib"><div class="nm">${esc(nm(it))}</div><div class="ds w">${lineOpts(l).map(esc).join(' · ')}</div><b class="lp">${lineP(l)} ${t('cur')}</b></div><div class="qty"><button data-q="1">+</button><span>${l.q}</span><button data-q="-1">${l.q>1?'−':'🗑'}</button></div></div>`}).join('')}</div>
-  <div class="tfo"><label>${t('tableQ')}<input class="f" id="tTable" inputmode="numeric" maxlength="6" value="${esc(TABLE||sessionStorage.getItem('els_tbl')||'')}"></label><label>${t('note')}<textarea class="f" id="tNote" rows="2" maxlength="200" placeholder="${t('notePh')}">${esc(sessionStorage.getItem('els_note')||'')}</textarea></label></div>
+  <div class="tfo"><label>${t('tableQ')}<input class="f" id="tTable" inputmode="numeric" maxlength="6" value="${esc(TABLE||sessionStorage.getItem('els_tbl'+SK)||'')}"></label><label>${t('note')}<textarea class="f" id="tNote" rows="2" maxlength="200" placeholder="${t('notePh')}">${esc(sessionStorage.getItem('els_note'+SK)||'')}</textarea></label></div>
   <div class="ttot"><span>${t('total')}</span><b>${trTotal()} ${t('cur')}</b></div><div class="svc2">${esc(t('svc')[D.info.svc]||'')}</div>
   <div class="sendh">${t('howSend')}</div>
   <div class="sends"><button class="snd w" data-send="waiter"><span class="si">🧾</span><b>${t('toWaiter')}</b><small>${t('toWaiterS')}</small></button><button class="snd g" data-send="wa"><span class="si">${WA_SVG}</span><b>${t('toWa')}</b><small>${t('toWaS')}</small></button></div>
   <button class="clr" data-clr>${t('clear')}</button>`
   :`<div class="tempty"><span class="tic">${TRAY_SVG}</span><p>${t('empty')}</p><button class="btn b1" data-tx>${t('pick')}</button></div>`)}
-$('#tray').addEventListener('input',e=>{if(e.target.id==='tTable')sessionStorage.setItem('els_tbl',e.target.value);if(e.target.id==='tNote')sessionStorage.setItem('els_note',e.target.value)});
+$('#tray').addEventListener('input',e=>{if(e.target.id==='tTable')sessionStorage.setItem('els_tbl'+SK,e.target.value);if(e.target.id==='tNote')sessionStorage.setItem('els_note'+SK,e.target.value)});
 let clrT;
 $('#tray').addEventListener('click',e=>{
   if(e.target.closest('[data-tx]'))return closeTray();
@@ -1023,9 +1030,9 @@ $('#wifiBtn').onclick=()=>{const v=$('#wifiV');v.classList.toggle('on');if(v.cla
 /* ---------- cover ---------- */
 function intro(){
   const c=$('#intro'),play=()=>{document.body.classList.add('play');typeLoop()};
-  if(sessionStorage.getItem('els_cv')||P.has('nocover')||FROM){c.classList.add('gone');play();return}
+  if(sessionStorage.getItem('els_cv'+SK)||P.has('nocover')||FROM){c.classList.add('gone');play();return}
   if(TABLE){$('#cvTable').hidden=false;$('#cvTable').textContent=`${t('table')} ${TABLE} · ${t('welcome')}`}
-  let done=false;const go=()=>{if(done)return;done=true;sessionStorage.setItem('els_cv','1');c.classList.add('go');play();setTimeout(()=>c.classList.add('gone'),950)};
+  let done=false;const go=()=>{if(done)return;done=true;sessionStorage.setItem('els_cv'+SK,'1');c.classList.add('go');play();setTimeout(()=>c.classList.add('gone'),950)};
   c.addEventListener('click',go);setTimeout(go,low?900:1900);
 }
 let tyT,li=0,ci=0;
