@@ -520,10 +520,11 @@ const waUrl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 /* ---------- maker ---------- */
 if(q.has('make')){
   document.body.classList.add('maker');
-  const n=$('#mkN'),p=$('#mkP'),t=$('#mkT'),o=$('#mkO');let kind='first';
+  const n=$('#mkN'),p=$('#mkP'),t=$('#mkT'),o=$('#mkO');let kind='first';n.value=clean(q.get('c'));p.value=clean(q.get('p'));
+  const d0=/^\d{8}$/.test(q.get('d')||'')?q.get('d'):'';
   const build=()=>{
     const name=clean(n.value),per=clean(p.value);
-    const link=BASE+'offer.html?'+(name?'c='+encodeURIComponent(name)+'&':'')+'d='+ymd(new Date());
+    const link=BASE+'offer.html?'+(name?'c='+encodeURIComponent(name)+'&':'')+'d='+(d0||ymd(new Date()));
     const hi='السلام عليكم'+(per?' يا أستاذ '+per:'')+' 👋',who=name?forName(name):'ليك';
     if(kind==='first')t.value=hi+'\nمعاك تيم الشركسي.\nبنعمل منيو إلكتروني للكافيهات، الزبون يفتحه من موبايله ويطلب، وإنت تغيّر أسعارك من موبايلك.\n\nجرّبه زي الزبون 👇\n'+BASE+'menu-c.html\n\nوده عرض مخصوص '+who+' فيه الشكل والتكلفة 👇\n'+link;
     else if(kind==='after')t.value=hi+'\nمعاك تيم الشركسي، اللي كلمناك من شوية 🙏\nدي صفحة مخصوص '+who+'، فيها فيديو دقيقة وتقدر تجرب المنيو بنفسك 👇\n'+link+'\n\nولو عجبك، ابعتلنا «عايز المنيو».';
