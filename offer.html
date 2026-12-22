@@ -52,8 +52,18 @@ section{padding:56px 0}
 .pchip b{color:#f3c27a;font-size:20px}
 .hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .steam{position:absolute;bottom:0;inset-inline:0;height:70px;background:linear-gradient(transparent,var(--bg));}
-.hph{margin:34px auto 0;width:210px;height:300px;border-radius:30px;border:7px solid #0b0806;background:#000 url(offer/c-light.jpg) top/cover;box-shadow:0 30px 60px #0008,0 0 0 1px #f3c27a33;position:relative;z-index:2;transform:perspective(800px) rotateX(10deg);animation:float 5s ease-in-out infinite}
-@keyframes float{50%{transform:perspective(800px) rotateX(4deg) translateY(-8px)}}
+.vid{margin:26px auto 0;width:270px;max-width:78vw;aspect-ratio:9/16;border-radius:30px;border:6px solid #0b0806;background:#140d08;box-shadow:0 30px 60px #0008,0 0 0 1px #f3c27a55;position:relative;z-index:2;overflow:hidden}
+.vid video{width:100%;height:100%;display:block;object-fit:cover;background:#140d08}
+.vplay{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#0000,#1c130caa);color:#fff;font-weight:800;font-size:15px}
+.vplay i{width:76px;height:76px;border-radius:50%;background:#f3c27a;color:#24170e;display:grid;place-items:center;font-style:normal;font-size:30px;padding-left:5px;animation:vp 1.8s ease-out infinite}
+.vplay span{background:#000a;padding:4px 14px;border-radius:99px}
+@keyframes vp{0%{box-shadow:0 0 0 0 #f3c27a88}100%{box-shadow:0 0 0 26px #f3c27a00}}
+.vid.on .vplay{display:none}
+.vid.done .vplay{background:none;justify-content:flex-end;padding-bottom:26px}.vid.done .vplay i{display:none}
+.vwa{margin-top:20px;position:relative;z-index:2;width:270px;max-width:78vw}
+.vwa.hi{animation:hi .7s ease-in-out 6 alternate}
+@keyframes hi{to{transform:scale(1.07);box-shadow:0 0 0 10px #25d36633}}
+.hmenu{display:block;position:relative;z-index:2;margin:14px 0 34px;color:#f3c27a;font-weight:700;font-size:15px}
 
 /* story: paper -> phone */
 .story{display:grid;place-items:center;height:400px;position:relative}
@@ -234,11 +244,12 @@ body.maker .mk{display:block}
     <h1>منيو <span class="cn" id="cn">كافيهك</span>على موبايل كل زبون</h1>
     <p>الزبون يفتح المنيو من موبايله ويطلب، وإنت تغيّر أسعارك من موبايلك في ثواني. من غير طباعة تاني.</p>
     <div class="pchip"><s>1100</s> <b>900 ج</b> <span id="chipT">لمدة أسبوع</span></div>
-    <div class="hbtns">
-      <a class="btn b-acc" href="#live">جرّب المنيو بنفسك 👇</a>
-      <a class="btn b-ghost wa-link" href="#">كلمنا واتساب</a>
+    <div class="vid" id="vid">
+      <video id="vd1" src="offer/demo.mp4" poster="offer/demo-poster.jpg" preload="none" playsinline></video>
+      <button class="vplay" id="vplay" aria-label="شغّل الفيديو"><i>▶</i><span>شوفه في دقيقة 🔊</span></button>
     </div>
-    <div class="hph"></div>
+    <a class="btn b-wa wa-link vwa" id="vwa" href="#">كلمنا واتساب</a>
+    <a class="hmenu" href="#live">أو جرّب المنيو بنفسك 👇</a>
   </div>
   <div class="steam"></div>
 </header>
@@ -521,6 +532,11 @@ function setWa(){
   $('#ideaBtn').href=waUrl('السلام عليكم 👋 '+who+'عندي فكرة لشكل المنيو، هبعتلكم صورة/لينك:');$('#ideaBtn').target='_blank';
 }
 setWa();
+
+/* ---------- video ---------- */
+const vd1=$('#vd1');
+$('#vplay').onclick=()=>{$('#vid').classList.add('on');vd1.controls=true;vd1.play().catch(()=>{})};
+vd1.onended=()=>{vd1.controls=false;$('#vid').classList.add('done');$('#vid').classList.remove('on');$('#vplay span').textContent='شوفه تاني ↺';$('#vwa').classList.add('hi')};
 
 /* ---------- styles pick ---------- */
 $$('.sc').forEach(c=>c.querySelector('button').onclick=()=>{
