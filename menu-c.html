@@ -831,7 +831,7 @@ function renderList(){
 function renderCats(){$('#cats').innerHTML=D.secs.filter(s=>D.items.some(i=>i.c===s.id)).map((s,i)=>`<button class="cat ${i?'':'on'}" data-s="${s.id}">${esc(nm(s))}</button>`).join('')}
 function renderPop(){$('#pop').innerHTML=D.items.filter(i=>i.b==='pop'&&!i.off).map(i=>`<button class="pc" data-id="${i.id}">${img(i)}<div class="ov"><b>${esc(nm(i))}</b><span>${inHH(i)?disc(i.p[0]):i.p[0]} ${t('cur')}</span></div></button>`).join('')}
 function renderInfo(){
-  const i=D.info;$$('.nmA').forEach(e=>e.textContent=i.name);document.title=(L==='en'?'Menu · ':'منيو ')+i.name;
+  const i=D.info;$$('.nmA').forEach(e=>e.textContent=i.name);document.title=CFG&&CFG.title&&L==='ar'?CFG.title:(L==='en'?'Menu · ':'منيو ')+i.name;
   const h=new Date().getHours(),o=+i.open,c=+i.close,on=o<c?(h>=o&&h<c):(h>=o||h<c);
   $('#st').className='st'+(on?' on':'');$('#st span').textContent=on?T[L].on(hTxt(c)):T[L].off(hTxt(o));
   $('#bWa').href='https://wa.me/'+i.wa;$('#bCall').href='tel:'+i.phone;renderPlace();
