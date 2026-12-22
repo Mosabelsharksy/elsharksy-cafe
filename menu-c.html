@@ -214,6 +214,7 @@ img{display:block}
 .adm{position:fixed;inset:0;z-index:85;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.adm.on{transform:none}
 .adm .w{max-width:520px;margin:0 auto}
 .ah{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}.ah b{font-size:24px;color:var(--acc2)}
+.sync{min-height:30px;font-size:13px;font-weight:700;text-align:center;padding:4px 10px;border-radius:10px;margin-bottom:8px;color:var(--mut)}.sync.ok{color:var(--ok)}.sync.off,.sync.out{color:var(--bad);background:rgba(198,59,43,.09)}
 .xx{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:18px}
 .ab{padding:16px 16px 60px}
 .tabs{display:flex;gap:6px;background:var(--card);padding:4px;border-radius:14px;margin-bottom:14px;border:1px solid var(--line)}
@@ -613,8 +614,9 @@ html.dark .mpin{filter:invert(.88) hue-rotate(180deg) drop-shadow(0 6px 4px rgba
 
 <script>
 (()=>{
-const KEY='elsharksy_menu_v2',PASS='1234',SELLER='201000000000',IMG='img/';
-const SALES=true; // demo only: set false in a client's copy (turns off the sales page and its login shortcut)
+// A client's copy defines window.CAFE={slug,project,key,seed} (see new-cafe.py). Without it this is the public demo: saved on this phone only.
+const CFG=window.CAFE||null,KEY=CFG?'menu_'+CFG.slug:'elsharksy_menu_v2',PASS='1234',SELLER='201000000000',IMG='img/';
+const SALES=!CFG; // sales page and its login shortcut: demo only
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,8);
@@ -716,8 +718,67 @@ function DEF(){
     I('shisha','تغيير حجر','Refill','حجر جديد',[20],'shisha')
   ]};
 }
-let D;try{D=JSON.parse(localStorage.getItem(KEY));if(!D||D.v!==2)D=DEF()}catch(e){D=DEF()}
+// Data that came from outside this file: keep only the shapes the page expects (ids, numbers, http links).
+function tidy(d){
+  if(!d||d.v!==2||!Array.isArray(d.items)||!Array.isArray(d.secs)||!Array.isArray(d.extras)||!d.info||!d.hh||!Array.isArray(d.hh.cats))return null;
+  const id=v=>String(v||'').replace(/[^\w-]/g,''),num=v=>Math.max(0,Math.round(+v)||0);
+  d.secs.forEach(x=>x.id=id(x.id));d.extras.forEach(x=>{x.id=id(x.id);x.p=num(x.p)});
+  d.items=d.items.filter(x=>x&&Array.isArray(x.p)&&x.p.length&&d.secs.some(k=>k.id===id(x.c)));
+  d.items.forEach(x=>{x.id=id(x.id);x.c=id(x.c);x.p=x.p.map(num);x.img=id(x.img);x.off=x.off?1:0});
+  ['on','from','to','pct'].forEach(k=>d.hh[k]=num(d.hh[k]));
+  if(!/^https?:\/\//i.test(d.info.map||''))d.info.map='#';
+  return d}
+const FIRST=()=>CFG&&CFG.seed&&tidy(JSON.parse(JSON.stringify(CFG.seed)))||DEF();
+let D;try{D=tidy(JSON.parse(localStorage.getItem(KEY)))||FIRST()}catch(e){D=FIRST()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+
+/* ---------- online copy (client menus only): Firestore over plain REST, no SDK, so weak phones stay fast ---------- */
+const CL=CFG&&(()=>{
+  const emu=CFG.emu,FS=emu?'http://127.0.0.1:8080':'https://firestore.googleapis.com',AU=(emu?'http://127.0.0.1:9099/':'https://')+'identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+CFG.key,TK=(emu?'http://127.0.0.1:9099/':'https://')+'securetoken.googleapis.com/v1/token?key='+CFG.key;
+  const DOC=`${FS}/v1/projects/${CFG.project}/databases/(default)/documents/menus/${CFG.slug}`;
+  const get=k=>localStorage.getItem(KEY+k)||'',set=(k,v)=>{try{v?localStorage.setItem(KEY+k,v):localStorage.removeItem(KEY+k)}catch(e){}};
+  let tok='',tokEnd=0,tm,busy=false,again=false,seen=get('_t'),st='';
+  const state=x=>{st=x;const e=$('#sync');if(e){e.className='sync '+x;e.textContent={ok:'✓ الزباين شايفين آخر تعديل',busy:'بيتحفظ…',off:'⏳ مفيش نت، هيتحفظ لما يرجع',out:'ادخل تاني عشان التعديل يوصل للزباين'}[x]||''}};
+  const post=async(u,b,type)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':type||'application/json'},body:b});return{ok:r.ok,status:r.status,j:await r.json().catch(()=>({}))}};
+  async function token(){
+    if(tok&&Date.now()<tokEnd)return tok;const rt=get('_r');if(!rt)throw{out:1};
+    const r=await post(TK,'grant_type=refresh_token&refresh_token='+encodeURIComponent(rt),'application/x-www-form-urlencoded');
+    if(!r.ok){if(r.status===400||r.status===401||r.status===403){set('_r','');throw{out:1}}throw{}}
+    tok=r.j.id_token;tokEnd=Date.now()+(+r.j.expires_in-120)*1e3;set('_r',r.j.refresh_token);return tok}
+  // Returns true when the page data changed.
+  async function pull(force){
+    if(get('_p')&&!force)return false;
+    const r=await fetch(DOC+'?key='+CFG.key,{cache:'no-store'});if(r.status===404){if(!force)return false;seen='';set('_t','');return false}if(!r.ok)throw{};
+    const j=await r.json();if(j.updateTime===seen&&!force)return false;if(get('_p')&&!force)return false;
+    const d=tidy(JSON.parse(j.fields.data.stringValue));if(!d)return false;
+    D=d;save();seen=j.updateTime;set('_t',seen);return true}
+  async function push(){
+    if(busy){again=true;return}if(!get('_p'))return;busy=true;again=false;state('busy');const mark=get('_p');
+    try{
+      const send=async()=>fetch(DOC.split('/menus/')[0]+':commit?key='+CFG.key,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await token()},body:JSON.stringify({writes:[{update:{name:DOC.split('/v1/')[1],fields:{data:{stringValue:JSON.stringify(D)}}},currentDocument:seen?{updateTime:seen}:{exists:false}}]})});
+      let r=await send();if(r.status===401){tok='';r=await send()}
+      const j=await r.json().catch(()=>({}));
+      if(r.ok){seen=j.writeResults[0].updateTime;set('_t',seen);if(get('_p')===mark)set('_p','');state(get('_p')?'busy':'ok')}
+      else if(r.status===409||r.status===412||(r.status===400&&/PRECONDITION/.test(j.error&&j.error.status||''))){
+        // Someone else saved first: take the newest copy instead of wiping their work.
+        await pull(true);set('_p','');renderAll();if($('#adm').classList.contains('on'))drawAdm();state('ok');ask('📱','فيه تعديل اتعمل من موبايل تاني قبلك. جبنالك آخر نسخة، راجع آخر حاجة غيّرتها.','تمام',()=>{},false)}
+      else if(r.status===403)throw{out:1};else throw{}
+    }catch(e){state(e&&e.out?'out':'off');if(!(e&&e.out)){clearTimeout(tm);tm=setTimeout(push,15000)}}
+    busy=false;if(again)push()}
+  function edit(){set('_p',Date.now()+'-'+uid());state('busy');clearTimeout(tm);tm=setTimeout(push,900)}
+  async function login(pw){
+    let r;try{r=await post(AU,JSON.stringify({email:CFG.slug+'@'+CFG.project+'.web.app',password:pw,returnSecureToken:true}))}catch(e){return'مفيش نت'}
+    if(!r.ok)return/TOO_MANY/.test(r.j.error&&r.j.error.message||'')?'محاولات كتير. استنى شوية وجرّب تاني':r.status===400?'كلمة السر غلط':'فيه مشكلة، جرّب تاني';
+    tok=r.j.idToken;tokEnd=Date.now()+(+r.j.expiresIn-120)*1e3;set('_r',r.j.refreshToken);
+    if(get('_p'))push();else try{if(await pull())renderAll();state('ok')}catch(e){state('off')}return''}
+  // Customer phones: bring new prices in, but never swap them under an open item or while the owner is typing.
+  async function check(){
+    if(document.hidden)return;if($('#sheet').classList.contains('on')){setTimeout(check,5000);return}
+    const a=$('#adm').classList.contains('on');if(a&&document.activeElement&&document.activeElement.matches('#adm .f,#adm .p'))return;
+    try{const was=trTotal();if(await pull()){renderAll();if($('#tray').classList.contains('on'))drawTray();if(a)drawAdm();if(was&&was!==trTotal())toast(L==='ar'?'الأسعار اتحدّثت':'Prices updated')}if(a&&!get('_p'))state('ok')}catch(e){}}
+  addEventListener('online',()=>get('_p')?push():check());document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();else if(get('_p')){clearTimeout(tm);push()}});
+  return{edit,login,check,start(){if(get('_p')&&get('_r'))push();else check();setInterval(check,90000)},in:()=>!!get('_r'),out(){tok='';set('_r','')},show:()=>state(st||(get('_p')?'busy':'')),waiting:()=>!!get('_p')}
+})();
 
 /* ---------- i18n ---------- */
 let L=localStorage.getItem('els_lang')||'ar';
@@ -918,7 +979,7 @@ function fly(im,from,done){
 let coT;function coach(){if(localStorage.getItem('els_coach'))return;localStorage.setItem('els_coach','1');const c=$('#coach');c.textContent=t('coach');c.classList.add('on');clearTimeout(coT);coT=setTimeout(()=>c.classList.remove('on'),5000)}
 $('#coach').onclick=()=>$('#coach').classList.remove('on');
 $('#tbar').onclick=()=>{$('#coach').classList.remove('on');openTray()};
-function openTray(){drawTray();$('#tray').scrollTop=0;$('#shade').classList.add('on');$('#tray').classList.add('on')}
+function openTray(){if(CL)CL.check();drawTray();$('#tray').scrollTop=0;$('#shade').classList.add('on');$('#tray').classList.add('on')}
 function closeTray(){$('#tray').classList.remove('on');if(!$('#sheet').classList.contains('on'))$('#shade').classList.remove('on')}
 const WA_SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
 function drawTray(){validTR();const n=trCount();
@@ -1008,14 +1069,14 @@ lg.addEventListener('touchstart',lpStart,{passive:true});lg.addEventListener('to
 lg.addEventListener('mousedown',lpStart);lg.addEventListener('mouseup',lpEnd);lg.addEventListener('contextmenu',e=>e.preventDefault());
 
 /* ---------- admin ---------- */
-let authed=sessionStorage.getItem('els_auth')==='1',tab=P.has('inst')?'info':'items';
+let authed=CFG?CL.in():sessionStorage.getItem('els_auth')==='1',tab=P.has('inst')?'info':'items';
 function openAdm(){$('#adm').classList.add('on');document.body.style.overflow='hidden';drawAdm()}
 $('#admX').onclick=()=>{$('#adm').classList.remove('on');document.body.style.overflow=''};
 const hOpts=v=>{const l=L;L='ar';const r=[...Array(24)].map((_,x)=>`<option value="${x}" ${+v===x?'selected':''}>${hTxt(x)}</option>`).join('');L=l;return r};
 function drawAdm(){
   const B=$('#admB');
-  if(!authed){B.innerHTML=`<div class="login"><div class="logo ruq">${esc(D.info.name)}</div><p>من هنا بتغيّر الأسعار، وتعلّم اللي خلص، وتشغّل الهابي آور من تليفونك.<br>${SALES?'<span style="color:var(--gold)">كلمة سر التجربة: 1234</span>':''}</p><form id="lf"><input class="f" type="password" id="pw" inputmode="numeric" placeholder="كلمة السر" autocomplete="off"><button class="btn b1 full">ادخل</button></form></div>`;return}
-  let h=`<div class="tabs">${[['items','الأسعار والأصناف'],['hh','الهابي آور'],['info','بيانات المكان']].map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>`;
+  if(!authed){B.innerHTML=`<div class="login"><div class="logo ruq">${esc(D.info.name)}</div><p>من هنا بتغيّر الأسعار، وتعلّم اللي خلص، وتشغّل الهابي آور من تليفونك.<br>${SALES?'<span style="color:var(--gold)">كلمة سر التجربة: 1234</span>':''}</p><form id="lf"><input class="f" type="password" id="pw" ${CFG?'autocomplete="current-password"':'inputmode="numeric" autocomplete="off"'} placeholder="كلمة السر"><button class="btn b1 full">ادخل</button></form></div>`;return}
+  let h=(CL?'<div class="sync" id="sync"></div>':'')+`<div class="tabs">${[['items','الأسعار والأصناف'],['hh','الهابي آور'],['info','بيانات المكان']].map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>`;
   if(tab==='items'){
     h+=`<details class="box"><summary>+ ضيف صنف جديد</summary><form id="addF"><input class="f" name="n" placeholder="اسم الصنف" required><input class="f" name="en" placeholder="الاسم بالإنجليزي (اختياري)" dir="ltr"><input class="f" name="d" placeholder="وصف صغير (اختياري)"><select class="f" name="c">${D.secs.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('')}</select><div class="row2"><input class="f" name="p1" type="number" inputmode="numeric" placeholder="السعر" required><input class="f" name="p2" type="number" inputmode="numeric" placeholder="الكبير (لو فيه)"></div><button class="btn b1 full">ضيف</button></form></details><p class="note">اكتب السعر الجديد وهيتحفظ لوحده. الزرار الأخضر يعني موجود، اقفله لو الصنف خلص.</p>`;
     D.secs.forEach(s=>{const its=D.items.filter(i=>i.c===s.id);if(!its.length)return;
@@ -1023,9 +1084,9 @@ function drawAdm(){
   }else if(tab==='hh'){const x=D.hh;
     h+=`<form id="hhF" class="box"><div class="cks"><label><input type="checkbox" name="on" ${x.on?'checked':''}> الهابي آور شغال</label></div><div class="row2"><label>من<select class="f" name="from">${hOpts(x.from)}</select></label><label>لحد<select class="f" name="to">${hOpts(x.to)}</select></label></div><label>نسبة الخصم %<input class="f" name="pct" type="number" min="5" max="70" value="${x.pct}"></label><label>على أنهي أقسام؟<div class="cks">${D.secs.map(s=>`<label><input type="checkbox" name="cats" value="${s.id}" ${x.cats.includes(s.id)?'checked':''}> ${esc(s.n)}</label>`).join('')}</div></label><button class="btn b1 full">احفظ</button></form><p class="note">الأسعار بتنزل لوحدها في المعاد ده كل يوم وترجع لوحدها.</p>`;
   }else{const i=D.info;
-    h+=`<form id="infoF" class="box"><label>اسم المكان<input class="f" name="name" value="${esc(i.name)}"></label><div class="row2"><label>بتفتحوا<select class="f" name="open">${hOpts(i.open)}</select></label><label>بتقفلوا<select class="f" name="close">${hOpts(i.close)}</select></label></div><label>سطر الضريبة والخدمة<select class="f" name="svc">${T.ar.svc.map((s,k)=>`<option value="${k}" ${+i.svc===k?'selected':''}>${s}</option>`).join('')}</select></label><div class="row2"><label>اسم الواي فاي<input class="f" name="wifiN" value="${esc(i.wifiN)}" dir="ltr"></label><label>باسورد الواي فاي<input class="f" name="wifiP" value="${esc(i.wifiP)}" dir="ltr"></label></div><label>رقم الواتساب اللي هتوصله الطلبات<input class="f" name="wa" value="${esc(waLocal(i.wa))}" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"><span class="hint2">اكتبه عادي زي 01012345678. طلبات الصينية وزرار واتساب بيروحوا عليه.</span></label><label>التليفون<input class="f" name="phone" value="${esc(i.phone)}" dir="ltr"></label><label>العنوان (بيظهر للزبون)<input class="f" name="addr" value="${esc(i.addr||'')}" placeholder="مثلاً: سموحة، شارع فوزي معاذ"></label><label>لينك اللوكيشن<input class="f" name="map" value="${esc(i.map)}" dir="ltr"></label><button class="btn b1 full">احفظ</button></form><div class="box olink"><b>🔑 لينك لوحة التحكم بتاعتك</b><p class="note">احفظه عندك ومتبعتهوش لحد. الزباين مش بيشوفوا أي زرار دخول في المنيو.</p><code>${esc(location.origin+location.pathname)}?admin</code><button class="btn b2 full" data-copyl>انسخ اللينك</button>${isApp?'':'<button class="btn b1 full" style="margin-top:8px" data-inst="owner">📲 نزّل اللوحة كتطبيق على موبايلك</button>'}</div>${SALES?'<button class="btn b2 full" id="reset">رجّع النسخة التجريبية زي ما كانت</button>':''}`;
+    h+=`<form id="infoF" class="box"><label>اسم المكان<input class="f" name="name" value="${esc(i.name)}"></label><div class="row2"><label>بتفتحوا<select class="f" name="open">${hOpts(i.open)}</select></label><label>بتقفلوا<select class="f" name="close">${hOpts(i.close)}</select></label></div><label>سطر الضريبة والخدمة<select class="f" name="svc">${T.ar.svc.map((s,k)=>`<option value="${k}" ${+i.svc===k?'selected':''}>${s}</option>`).join('')}</select></label><div class="row2"><label>اسم الواي فاي<input class="f" name="wifiN" value="${esc(i.wifiN)}" dir="ltr"></label><label>باسورد الواي فاي<input class="f" name="wifiP" value="${esc(i.wifiP)}" dir="ltr"></label></div><label>رقم الواتساب اللي هتوصله الطلبات<input class="f" name="wa" value="${esc(waLocal(i.wa))}" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"><span class="hint2">اكتبه عادي زي 01012345678. طلبات الصينية وزرار واتساب بيروحوا عليه.</span></label><label>التليفون<input class="f" name="phone" value="${esc(i.phone)}" dir="ltr"></label><label>العنوان (بيظهر للزبون)<input class="f" name="addr" value="${esc(i.addr||'')}" placeholder="مثلاً: سموحة، شارع فوزي معاذ"></label><label>لينك اللوكيشن<input class="f" name="map" value="${esc(i.map)}" dir="ltr"></label><button class="btn b1 full">احفظ</button></form><div class="box olink"><b>🔑 لينك لوحة التحكم بتاعتك</b><p class="note">احفظه عندك ومتبعتهوش لحد. الزباين مش بيشوفوا أي زرار دخول في المنيو.</p><code>${esc(location.origin+location.pathname)}?admin</code><button class="btn b2 full" data-copyl>انسخ اللينك</button>${isApp?'':'<button class="btn b1 full" style="margin-top:8px" data-inst="owner">📲 نزّل اللوحة كتطبيق على موبايلك</button>'}</div>${SALES?'<button class="btn b2 full" id="reset">رجّع النسخة التجريبية زي ما كانت</button>':'<button class="btn b2 full" id="lout">اخرج من اللوحة على الموبايل ده</button>'}`;
   }
-  B.innerHTML=h;
+  B.innerHTML=h;if(CL)CL.show();
 }
 const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 function admCard(i,s){const multi=s.sz&&i.p.length>1,mx=Math.max(...i.p),bad=multi&&i.p.some((v,k)=>k&&v<i.p[k-1]);
@@ -1041,14 +1102,15 @@ function showUndo(){const u=$('#undo');u.innerHTML=`<span>اتشال «${esc(las
 $('#undo').onclick=e=>{if(!e.target.closest('[data-undo]')||!lastDel)return;D.items.splice(lastDel.idx,0,lastDel.it);lastDel=null;refresh();drawAdm();$('#undo').classList.remove('on');toast('رجع تاني ✓')};
 const waNorm=v=>{let d=String(v||'').replace(/\D/g,'');if(d.startsWith('0020'))d=d.slice(2);if(d.startsWith('0'))d='2'+d;else if(d.length===10&&d.startsWith('1'))d='20'+d;return d};
 const waLocal=v=>String(v||'').startsWith('20')?'0'+String(v).slice(2):v;
-const refresh=()=>{save();renderAll()};
+const refresh=()=>{save();if(CL)CL.edit();renderAll()};
 $('#admB').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target),f=Object.fromEntries(fd);
-  if(e.target.id==='lf'){if($('#pw').value===PASS){authed=true;sessionStorage.setItem('els_auth','1');drawAdm()}else toast('كلمة السر غلط');return}
+  if(e.target.id==='lf'){if(CL){const b=e.target.querySelector('button');b.disabled=true;b.textContent='ثواني…';CL.login($('#pw').value).then(m=>{if(m){b.disabled=false;b.textContent='ادخل';toast(m)}else{authed=true;drawAdm()}});return}if($('#pw').value===PASS){authed=true;sessionStorage.setItem('els_auth','1');drawAdm()}else toast('كلمة السر غلط');return}
   if(e.target.id==='addF'){const p=[Math.max(0,+f.p1||0)];if(+f.p2)p.push(+f.p2);D.items.unshift({id:uid(),c:f.c,n:f.n.trim(),en:(f.en||'').trim(),d:(f.d||'').trim(),p,img:'',b:'new',off:0});toast('الصنف نزل ✓')}
   if(e.target.id==='hhF'){D.hh={on:fd.has('on')?1:0,from:+f.from,to:+f.to,pct:Math.min(70,Math.max(5,+f.pct||20)),cats:fd.getAll('cats')};toast()}
   if(e.target.id==='infoF'){const w=waNorm(f.wa);if(!/^201[0125]\d{8}$/.test(w)){toast('رقم الواتساب مش مظبوط');return}f.wa=w;Object.assign(D.info,f);toast()}
   refresh();drawAdm()});
 $('#admB').addEventListener('click',e=>{
+  if(e.target.id==='lout'){const go=()=>{CL.out();authed=false;drawAdm()};ask('🔒',CL.waiting()?'فيه تعديل لسه موصلش للزباين. تخرج برضه؟':'تخرج من لوحة التحكم على الموبايل ده؟','أيوه اخرج',go);return}
   if(e.target.id==='reset'){ask('↩️','ترجّع كل الأسعار والأصناف زي النسخة الأصلية؟','أيوه رجّعها',()=>{D=DEF();hhForce=false;refresh();drawAdm();toast('رجعت زي الأول')});return}
   const ins=e.target.closest('[data-inst]');if(ins){install(ins.dataset.inst);return}
   if(e.target.closest('[data-copyl]')){const l=location.origin+location.pathname+'?admin';(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast('اللينك اتنسخ ✓')).catch(()=>toast(l));return}
@@ -1064,7 +1126,7 @@ $('#admB').addEventListener('input',e=>{if(!e.target.matches('input.p'))return;c
   const s=sec(it.c);c.querySelector('.warn').hidden=!(s.sz&&it.p.length>1&&it.p.some((v,k)=>k&&v<it.p[k-1]));refresh()});
 $('#admB').addEventListener('change',e=>{if(e.target.matches('input.p')){const f=e.target.closest('.pf');f.classList.remove('ok');void f.offsetWidth;f.classList.add('ok');toast('السعر اتغيّر ✓')}if(e.target.matches('.bsel')){const it=D.items.find(x=>x.id===e.target.closest('.ar').dataset.id);it.b=e.target.value;refresh();toast()}});
 
-renderAll();intro();onScroll();
+renderAll();intro();onScroll();if(CL)CL.start();
 if(FROM)$('#backSite').hidden=false;
 if(P.has('admin'))openAdm();
 if(location.hash==='#place')openPlace(false);
