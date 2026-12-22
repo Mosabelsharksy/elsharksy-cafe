@@ -1,0 +1,31 @@
+{
+ "id": "tajriba-menu",
+ "name": "كافيه التجربة",
+ "short_name": "كافيه التجربة",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "../cafe-tajriba.html?app=1",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#24170e",
+ "theme_color": "#24170e",
+ "icons": [
+  {
+   "src": "menu-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "menu-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "menu-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
