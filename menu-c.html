@@ -431,17 +431,21 @@ body.hastray #app{padding-bottom:176px}
 .av .avk:after{content:"✕"}
 .av.on{background:#dcf3e5;color:var(--ok)}.av.on .avk{background:var(--ok);transform:rotate(360deg)}.av.on .avk:after{content:"✓"}
 html.dark .av{background:#3a1f1a}html.dark .av.on{background:#17321f}
-.apr{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
-.pf{display:grid;gap:4px;font-size:12px;font-weight:800;color:var(--mut)}
-.pf span i{font-style:normal;background:var(--acc);color:#fff;border-radius:10px;padding:0 7px;font-size:10px;margin-inline-start:4px}
-.pf div{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:0 10px;transition:border-color .2s,box-shadow .2s}
-.pf.s1 div,.pf.s2 div{border-color:#e6b98f;background:#fff6ec}
+.apr{display:grid;gap:8px;margin-top:12px}
+.pf{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:6px 12px 6px 6px;background:var(--bg);border-radius:16px;font-size:13px;font-weight:800;color:var(--ink)}
+.pf>span{min-width:0}
+.pf span i{font-style:normal;color:var(--mut);font-size:10px;font-weight:700;margin-inline-start:6px}
+.pf div{direction:ltr;display:flex;align-items:center;flex:0 1 200px;min-width:150px;background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:3px;transition:border-color .2s,box-shadow .2s}
 .pf div:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(181,86,42,.15)}
-.pf input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:19px;font-weight:900;color:var(--acc);padding:8px 0;text-align:center}
-.pf b{color:var(--mut);font-size:12px}
+.pf .stp{flex:0 0 38px;height:38px;border-radius:50%;background:var(--bg);color:var(--acc);font-size:22px;font-weight:900;line-height:1;display:grid;place-items:center;transition:transform .12s,background .2s;touch-action:manipulation;user-select:none}
+.pf .stp.up{background:var(--acc);color:#fff}
+.pf .stp:active{transform:scale(.88)}
+.pf input{flex:1;width:100%;min-width:0;border:0;background:none;outline:0;font-size:21px;font-weight:900;color:var(--acc);padding:0;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.pf input::-webkit-inner-spin-button,.pf input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pf b{color:var(--mut);font-size:12px;margin-right:6px}
 .pf.ok div{animation:okf .7s}
 @keyframes okf{30%{border-color:var(--ok);box-shadow:0 0 0 4px rgba(47,158,91,.2)}}
-html.dark .pf div{background:#2a2118}html.dark .pf.s1 div,html.dark .pf.s2 div{background:#33261a;border-color:#6b4a2c}
+html.dark .pf div{background:#2a2118}
 .warn{margin-top:6px;font-size:12px;color:var(--bad);font-weight:700}.warn[hidden]{display:none}
 .abd{display:flex;gap:6px;margin-top:10px;align-items:center}
 .bdc{padding:6px 12px;border-radius:20px;border:1.5px dashed #cdb595;font-size:12px;font-weight:700;color:var(--mut);transition:background .2s,color .2s,border-color .2s}
@@ -1091,7 +1095,7 @@ function drawAdm(){
 const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 function admCard(i,s){const multi=s.sz&&i.p.length>1,mx=Math.max(...i.p),bad=multi&&i.p.some((v,k)=>k&&v<i.p[k-1]);
   return `<div class="ac ${i.off?'isoff':''}" data-id="${i.id}"><div class="ach"><div class="th">${i.img?`<img src="${IMG}${esc(i.img)}.webp" alt="" loading="lazy">`:'<span class="ph">☕</span>'}</div><div class="an2"><b>${esc(i.n)}</b><small>${i.off?'الزباين شايفينه "خلص النهارده"':'ظاهر للزباين'}</small></div><button class="av ${i.off?'':'on'}" data-av><i class="avk"></i><em>${i.off?'خلص':'موجود'}</em></button></div>
-  <div class="apr">${i.p.map((v,k)=>`<label class="pf s${multi?k:0}"><span>${multi?esc(s.sz[k]||''):'السعر'}${multi&&v===mx&&i.p.filter(x=>x===mx).length===1?' <i>الأغلى</i>':''}</span><div><input class="p" data-k="${k}" type="number" inputmode="numeric" value="${v}"><b>ج</b></div></label>`).join('')}</div>
+  <div class="apr">${i.p.map((v,k)=>`<div class="pf"><span>${multi?esc(s.sz[k]||''):'السعر'}${multi&&v===mx&&i.p.filter(x=>x===mx).length===1?' <i>الأغلى</i>':''}</span><div><button type="button" class="stp" data-step="-5" aria-label="نقّص 5">−</button><input class="p" data-k="${k}" type="number" inputmode="numeric" value="${v}" aria-label="السعر"><b>ج</b><button type="button" class="stp up" data-step="5" aria-label="زوّد 5">+</button></div></div>`).join('')}</div>
   <p class="warn" ${bad?'':'hidden'}>⚠️ الحجم الأكبر سعره أقل من الأصغر.. راجعه</p>
   <div class="abd"><button class="bdc ${i.b==='pop'?'on':''}" data-b="pop">🔥 الأكثر طلب</button><button class="bdc nw ${i.b==='new'?'on':''}" data-b="new">✨ جديد</button><button class="dlb" data-del aria-label="مسح">${TRASH}</button></div>
   <div class="cfm"><p>تشيل <b>${esc(i.n)}</b> من المنيو؟</p><div><button data-cy>أيوه شيله</button><button data-cn>لأ خلاص</button></div></div></div>`}
@@ -1124,6 +1128,7 @@ $('#admB').addEventListener('click',e=>{
 });
 $('#admB').addEventListener('input',e=>{if(!e.target.matches('input.p'))return;const c=e.target.closest('.ac'),it=D.items.find(x=>x.id===c.dataset.id);it.p[+e.target.dataset.k]=Math.max(0,parseInt(e.target.value)||0);
   const s=sec(it.c);c.querySelector('.warn').hidden=!(s.sz&&it.p.length>1&&it.p.some((v,k)=>k&&v<it.p[k-1]));refresh()});
+$('#admB').addEventListener('click',e=>{const b=e.target.closest('.stp');if(!b)return;const i=b.parentNode.querySelector('input');i.value=Math.max(0,(parseInt(i.value)||0)+ +b.dataset.step);['input','change'].forEach(t=>i.dispatchEvent(new Event(t,{bubbles:true})))});
 $('#admB').addEventListener('change',e=>{if(e.target.matches('input.p')){const f=e.target.closest('.pf');f.classList.remove('ok');void f.offsetWidth;f.classList.add('ok');toast('السعر اتغيّر ✓')}if(e.target.matches('.bsel')){const it=D.items.find(x=>x.id===e.target.closest('.ar').dataset.id);it.b=e.target.value;refresh();toast()}});
 
 renderAll();intro();onScroll();if(CL)CL.start();
