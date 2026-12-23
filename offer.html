@@ -180,6 +180,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:26px}
 .sc .im{height:260px;border-radius:24px;border:5px solid #060403;background:#000 top/cover;box-shadow:0 0 0 1px var(--line),0 12px 26px #0006;transition:transform .35s var(--e),box-shadow .3s;position:relative}
 .sc.on .im{transform:translateY(-8px);box-shadow:0 0 0 3px var(--acc),0 18px 34px #000a}
 .sc.on .im:after{content:"✓";position:absolute;top:-10px;left:-10px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#2b1905;display:grid;place-items:center;font-weight:900;border:3px solid var(--bg)}
+.sc .d3{position:absolute;top:12px;right:12px;font:900 13px/1 Cairo,sans-serif;padding:6px 9px;border-radius:9px;background:var(--acc);color:#2b1905}
 .sc b{display:block;margin-top:8px;font-size:15px}
 .sc a{font-size:13px;color:var(--acc);font-weight:700;padding:4px 10px;display:inline-block}
 .idea{flex:0 0 170px;scroll-snap-align:center;border:2px dashed var(--acc);border-radius:24px;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;background:#f3b95f0d}
@@ -253,7 +254,8 @@ details p{padding:0 16px 14px;color:var(--mut);font-size:15px}
   .dev{width:340px;height:680px;max-height:82vh;margin-top:0}
   .calc{margin-top:0}
   .sty{justify-content:center;flex-wrap:nowrap;margin:0;padding:24px 0 10px}
-  .sc{flex:0 1 160px}
+  .sty{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:26px}
+  .sc{flex:0 0 170px}.sc .im{height:290px}
   #styles h2,#styles .sub{text-align:center}
   .swipe{display:none}
   #faq .wrap{max-width:760px}
@@ -412,16 +414,20 @@ body.maker .mk{display:block}
 <section id="styles" style="padding-top:10px">
   <div class="wrap">
     <h2>اختار شكلك، <em>أو ابعت فكرتك</em></h2>
-    <p class="sub">دوس على الشكل اللي يعجبك. وكله بيتعمل بألوانك ولوجوك.</p>
+    <p class="sub">دوس على الشكل اللي يعجبك. وكله بيتعمل باسمك ولوجوك.</p>
     <div class="sty" id="sty">
-      <div class="sc on" data-s="الفاتح"><div class="im" style="background-image:url(offer/c-light.jpg)"></div><b>الفاتح</b><a href="menu-c.html" target="_blank">افتحه ↗</a></div>
-      <div class="sc" data-s="الليلي"><div class="im" style="background-image:url(offer/c-dark.jpg)"></div><b>الليلي</b><a href="menu-c.html?theme=dark" target="_blank">افتحه ↗</a></div>
-      <div class="sc" data-s="الغامق الكلاسيك"><div class="im" style="background-image:url(offer/d-dark.jpg)"></div><b>الغامق الكلاسيك</b><a href="menu.html" target="_blank">افتحه ↗</a></div>
-      <div class="sc" data-s="البلدي"><div class="im" style="background-image:url(offer/omda.jpg)"></div><b>البلدي</b><a href="omda/menu.html" target="_blank">افتحه ↗</a></div>
-      <div class="sc" data-s="المودرن"><div class="im" style="background-image:url(offer/bonn.jpg)"></div><b>المودرن</b><a href="bonn/menu.html" target="_blank">افتحه ↗</a></div>
+      <div class="sc on" data-s="المودرن" data-k="laban"><div class="im" style="background-image:url(offer/s-laban.webp)"><i class="d3">3D</i></div><b>المودرن</b><a href="cafe-laban.html" target="_blank">افتحه ↗</a></div>
+      <div class="sc" data-s="البلدي" data-k="omda"><div class="im" style="background-image:url(offer/s-omda.webp)"><i class="d3">3D</i></div><b>البلدي</b><a href="cafe-omda.html" target="_blank">افتحه ↗</a></div>
+      <div class="sc" data-s="الكلاسيك" data-k="lady"><div class="im" style="background-image:url(offer/s-lady.webp)"><i class="d3">3D</i></div><b>الكلاسيك</b><a href="cafe-lady.html" target="_blank">افتحه ↗</a></div>
+      <div class="sc" data-s="السهر" data-k="night"><div class="im" style="background-image:url(offer/s-night.webp)"><i class="d3">3D</i></div><b>السهر</b><a href="cafe-night.html" target="_blank">افتحه ↗</a></div>
+      <div class="sc" data-s="البحر" data-k="wave"><div class="im" style="background-image:url(offer/s-wave.webp)"><i class="d3">3D</i></div><b>البحر</b><a href="cafe-wave.html" target="_blank">افتحه ↗</a></div>
+      <div class="sc" data-s="الحلو" data-k="sugar"><div class="im" style="background-image:url(offer/s-sugar.webp)"><i class="d3">3D</i></div><b>الحلو</b><a href="cafe-sugar.html" target="_blank">افتحه ↗</a></div>
+      <div class="sc" data-s="الفرعوني" data-k="nefer"><div class="im" style="background-image:url(offer/s-nefer.webp)"><i class="d3">3D</i></div><b>الفرعوني</b><a href="cafe-nefer.html" target="_blank">افتحه ↗</a></div>
+      <div class="sc" data-s="الفاتح" data-k="light"><div class="im" style="background-image:url(offer/c-light.jpg)"></div><b>الفاتح</b><a href="menu-c.html" target="_blank">افتحه ↗</a></div>
+      <div class="sc" data-s="الليلي" data-k="dark"><div class="im" style="background-image:url(offer/c-dark.jpg)"></div><b>الليلي</b><a href="menu-c.html?theme=dark" target="_blank">افتحه ↗</a></div>
       <div class="idea"><i>💡</i><b>في دماغك حاجة تانية؟</b><span>ابعت صورة لمنيو عاجبك</span><a class="btn b-wa" id="ideaBtn" href="#">ابعت فكرتك</a></div>
     </div>
-    <div class="picked">اخترت: <b id="pk">الفاتح</b><span class="swipe"> · اسحب وشوف الباقي</span></div>
+    <div class="picked">اخترت: <b id="pk">المودرن</b><span class="swipe"> · اسحب وشوف الباقي</span></div>
   </div>
 </section>
 
@@ -437,7 +443,7 @@ body.maker .mk{display:block}
       </div>
       <ul class="inc">
         <li>منيو بأصنافك وأسعارك وصورك</li>
-        <li>الشكل اللي تختاره، بألوانك ولوجوك</li>
+        <li>الشكل اللي تختاره، باسمك ولوجوك</li>
         <li>لوحة تغيّر منها الأسعار</li>
         <li>QR جاهز للطباعة على الترابيزات</li>
         <li>صفحة باسمك جاهزة لجوجل</li>
@@ -522,11 +528,12 @@ if(q.has('make')){
   document.body.classList.add('maker');
   const n=$('#mkN'),p=$('#mkP'),t=$('#mkT'),o=$('#mkO');let kind='first';n.value=clean(q.get('c'));p.value=clean(q.get('p'));
   const d0=/^\d{8}$/.test(q.get('d')||'')?q.get('d'):'';
+  const st=/^(omda|laban|lady|night|wave|sugar|nefer)$/.test(q.get('s')||'')?q.get('s'):'';
   const build=()=>{
     const name=clean(n.value),per=clean(p.value);
-    const link=BASE+'offer.html?'+(name?'c='+encodeURIComponent(name)+'&':'')+'d='+(d0||ymd(new Date()));
+    const link=BASE+'offer.html?'+(name?'c='+encodeURIComponent(name)+'&':'')+'d='+(d0||ymd(new Date()))+(st?'&s='+st:'');
     const hi='السلام عليكم'+(per?' يا أستاذ '+per:'')+' 👋',who=name?forName(name):'ليك';
-    if(kind==='first')t.value=hi+'\nمعاك تيم الشركسي.\nبنعمل منيو إلكتروني للكافيهات، الزبون يفتحه من موبايله ويطلب، وإنت تغيّر أسعارك من موبايلك.\n\nجرّبه زي الزبون 👇\n'+BASE+'menu-c.html\n\nوده عرض مخصوص '+who+' فيه الشكل والتكلفة 👇\n'+link;
+    if(kind==='first')t.value=hi+'\nمعاك تيم الشركسي.\nبنعمل منيو إلكتروني للكافيهات، الزبون يفتحه من موبايله ويطلب، وإنت تغيّر أسعارك من موبايلك.\n\nجرّبه زي الزبون 👇\n'+BASE+(st?'cafe-'+st+'.html'+(name?'?c='+encodeURIComponent(name):''):'menu-c.html')+'\n\nوده عرض مخصوص '+who+' فيه الشكل والتكلفة 👇\n'+link;
     else if(kind==='after')t.value=hi+'\nمعاك تيم الشركسي، اللي كلمناك من شوية 🙏\nدي صفحة مخصوص '+who+'، فيها فيديو دقيقة وتقدر تجرب المنيو بنفسك 👇\n'+link+'\n\nولو عجبك، ابعتلنا «عايز المنيو».';
     else t.value=hi+' معاك تيم الشركسي.\nده اللي قلنالك عليه 👇\n'+link;
     o.href=link;$('#mkW').href='https://wa.me/?text='+encodeURIComponent(t.value);
@@ -569,13 +576,16 @@ function tick(){
 if(tick())setInterval(tick,30000);
 
 /* ---------- whatsapp + style pick ---------- */
-let style='الفاتح';
+let style='المودرن';
 function setWa(){
   const who=cafe?'أنا من '+cafe+'. ':'';
   $$('.wa-link').forEach(a=>{a.href=waUrl('السلام عليكم 👋 '+who+'شوفت صفحة العرض وعايز المنيو الإلكتروني'+(expired()?'.':' بعرض الـ900.')+'\nالشكل اللي عاجبني: '+style);a.target='_blank';a.rel='noopener'});
   const i=$('#ideaBtn');i.href=waUrl('السلام عليكم 👋 '+who+'عندي فكرة لشكل المنيو، هبعتلكم صورة:');i.target='_blank';
 }
 setWa();
+// the 3D styles open under this cafe's name; ?s=<style> comes from the team page and picks the style for him
+if(cafe)$$('.sc a').forEach(x=>{const h=x.getAttribute('href');if(h.startsWith('cafe-'))x.href=h+'?c='+encodeURIComponent(cafe)});
+{const c=$$('.sc').find(x=>x.dataset.k===q.get('s'));if(c){$$('.sc').forEach(x=>x.classList.toggle('on',x===c));style=c.dataset.s;$('#pk').textContent=style;c.parentNode.prepend(c);setWa()}}
 $$('.sc').forEach(c=>c.onclick=e=>{if(e.target.closest('a'))return;$$('.sc').forEach(x=>x.classList.toggle('on',x===c));style=c.dataset.s;$('#pk').textContent=style;setWa()});
 
 /* ---------- video ---------- */

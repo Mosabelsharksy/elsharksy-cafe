@@ -1,0 +1,31 @@
+{
+ "id": "nefer-menu",
+ "name": "نفر",
+ "short_name": "نفر",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "../cafe-nefer.html?app=1",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0a1236",
+ "theme_color": "#0a1236",
+ "icons": [
+  {
+   "src": "menu-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "menu-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "menu-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
