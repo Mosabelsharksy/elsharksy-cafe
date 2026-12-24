@@ -222,7 +222,7 @@ body.maker>:not(.mk):not(script){display:none!important}body.maker .mk{display:b
 </section>
 
 <section class="night" id="styles">
-  <div class="wrap"><h2 class="rv">اختار لبس <span class="nm">كافيهك</span></h2><p class="lead rv">9 أشكال، وكلها بتتعمل باسمك ولوجوك. اسحب، واللي يعجبك جرّبه كأنك زبون.</p></div>
+  <div class="wrap"><h2 class="rv">اختار لبس <span class="nm">كافيهك</span></h2><p class="lead rv">12 شكل، وكلها بتتعمل باسمك ولوجوك. اسحب، واللي يعجبك جرّبه كأنك زبون.</p></div>
   <div class="flow" id="flow" tabindex="0" aria-label="أشكال المنيو"></div>
   <div class="wrap pk">
     <p id="pd"></p>
@@ -341,7 +341,7 @@ if(q.has('make')){
   B.classList.add('maker');
   const n=$('#mkN'),p=$('#mkP'),t=$('#mkT'),o=$('#mkO');let kind='first';n.value=clean(q.get('c'));p.value=clean(q.get('p'));
   const d0=/^\d{8}$/.test(q.get('d')||'')?q.get('d'):'';
-  const st=/^(omda|laban|lady|night|wave|sugar|nefer)$/.test(q.get('s')||'')?q.get('s'):'';
+  const st=/^(omda|laban|lady|night|wave|sugar|nefer|swing|level|paper)$/.test(q.get('s')||'')?q.get('s'):'';
   const build=()=>{
     const name=clean(n.value),per=clean(p.value);
     const link=BASE+'offer.html?'+(name?'c='+encodeURIComponent(name)+'&':'')+'d='+(d0||ymd(new Date()))+(st?'&s='+st:'');
@@ -371,7 +371,7 @@ let was=null;function offer(){const x=expired();if(x===was)return;was=x;$$('.prc
 {const n=new Date(),r=new Date();r.setDate(r.getDate()+2);$('#d1').textContent='النهاردة، '+loc(n,{weekday:'long'});$('#d2').textContent='بالكتير '+loc(r,{weekday:'long',day:'numeric',month:'long'})}
 
 /* ---- styles ---- */
-const ST=[['laban','المودرن','للقهوة المختصة وكافيهات الشباب','#1d49b8'],['omda','البلدي','للقهوة البلدي والقعدة على أصولها','#12716a'],['lady','الكلاسيك','للأماكن الهادية والعائلات','#7c1522'],['night','السهر','للشيشة والماتشات','#6b2bd1'],['wave','البحر','للمصيف والكورنيش','#0b7192'],['sugar','الحلو','للحلويات والعصاير','#c92560'],['nefer','الفرعوني','للسياحي والطابع المصري','#94540f'],['light','الفاتح','هادي وبلون كافيهك','#7a4a22'],['dark','الليلي','غامق وبلون كافيهك','#3a2a1e']];
+const ST=[['laban','المودرن','للقهوة المختصة وكافيهات الشباب','#1d49b8'],['omda','البلدي','للقهوة البلدي والقعدة على أصولها','#12716a'],['lady','الكلاسيك','للأماكن الهادية والعائلات','#7c1522'],['night','السهر','للشيشة والماتشات','#6b2bd1'],['wave','البحر','للمصيف والكورنيش','#0b7192'],['sugar','الحلو','للحلويات والعصاير','#c92560'],['nefer','الفرعوني','للسياحي والطابع المصري','#94540f'],['swing','الجنينة','للقعدة الخضرا والمكان المفتوح','#2c6f2e'],['level','الجيمنج','للبلايستيشن وقعدة الشباب','#2340c8'],['paper','المذاكرة','للمذاكرة والشغل باللابتوب','#c23410'],['light','الفاتح','هادي وبلون كافيهك','#7a4a22'],['dark','الليلي','غامق وبلون كافيهك','#3a2a1e']];
 {const i=ST.findIndex(s=>s[0]===q.get('s'));if(i>0)ST.unshift(ST.splice(i,1)[0]);ST.unshift(ST.pop())}
 const pic=k=>k==='light'||k==='dark'?'offer/c-'+k+'.jpg':'offer/s-'+k+'.webp',demo=(k,a)=>{const p=new URLSearchParams();if(k==='dark')p.set('theme','dark');if(cafe&&k!=='light'&&k!=='dark')p.set('c',cafe);let s=p.toString();if(a)s+=(s?'&':'')+'admin';s+=(s?'&':'')+'nocover';return(k==='light'||k==='dark'?'menu-c.html?':'cafe-'+k+'.html?')+s};
 let pick=0,day=null;const flow=$('#flow');

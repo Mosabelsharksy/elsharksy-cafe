@@ -1,0 +1,31 @@
+{
+ "id": "level-menu",
+ "name": "ليفل",
+ "short_name": "ليفل",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "../cafe-level.html?app=1",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#20123c",
+ "theme_color": "#20123c",
+ "icons": [
+  {
+   "src": "menu-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "menu-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "menu-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

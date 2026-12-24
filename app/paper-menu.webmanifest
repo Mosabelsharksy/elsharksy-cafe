@@ -1,0 +1,31 @@
+{
+ "id": "paper-menu",
+ "name": "ورقة وقلم",
+ "short_name": "ورقة وقلم",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "../cafe-paper.html?app=1",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1b2a6b",
+ "theme_color": "#1b2a6b",
+ "icons": [
+  {
+   "src": "menu-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "menu-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "menu-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "level-owner",
+ "name": "لوحة ليفل",
+ "short_name": "لوحة ليفل",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "../cafe-level.html?admin&nocover&app=1",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#20123c",
+ "theme_color": "#20123c",
+ "icons": [
+  {
+   "src": "owner-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "owner-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "owner-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
