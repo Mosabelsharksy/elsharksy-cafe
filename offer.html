@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>منيو إلكتروني لكافيهك | تيم الشركسي</title>
+<title>منيو إلكتروني لكافيهك | الشركسي</title>
 <meta name="description" content="منيو إلكتروني لكافيهك: الزبون يطلب من موبايله، وإنت تغيّر الأسعار في ثواني. جاهز في 48 ساعة.">
 <meta property="og:title" content="كافيهك، والمنيو على موبايل كل زبون">
 <meta property="og:description" content="افتحه وشوف اسم كافيهك على اليافطة.">
@@ -18,7 +18,7 @@
 :root{--ink:#17173f;--sky:#bfe6ea;--sun:#ffd977;--cor:#f47350;--night:#17184a;--red:#cf3726;--teal:#12716a;--paper:#fff8ec;--wa:#1fa855;--e:cubic-bezier(.2,.8,.2,1);--vh:100vh}
 @supports(height:100svh){:root{--vh:100svh}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font:400 17px/1.75 'Readex Pro',Tahoma,sans-serif;color:var(--ink);background:var(--night);overflow-x:clip}
+body{font:400 17px/1.75 'Readex Pro',Tahoma,sans-serif;color:var(--ink);background:var(--night);overflow-x:hidden;overflow-x:clip}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 :focus-visible{outline:3px solid #ff9d62;outline-offset:3px}
 h1,h2{font-family:Rakkas,'Aref Ruqaa',serif;font-weight:400;line-height:1.25;text-wrap:balance}
@@ -46,7 +46,7 @@ h2{font-size:clamp(38px,10.5vw,64px)}
 .wait{position:absolute;inset:auto 0 0;height:62%;background:url(offer/day-wait.webp) 50% 40%/contain no-repeat;transition:opacity .5s .3s}#cv.on~.wait{opacity:0;visibility:hidden}
 .no3d.n .wait{filter:brightness(.6)}.no3d .beat:not(.first){background:linear-gradient(#0000 45%,var(--sky) 62%)}.no3d .beat.nt{background:linear-gradient(#0000 40%,var(--night) 60%)}
 .beat{position:absolute;inset-inline:0;top:0;height:var(--vh);pointer-events:none;display:flex;flex-direction:column;padding:0 22px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.beat:not(.first){background:linear-gradient(#0000 48%,color-mix(in srgb,var(--c) 88%,#0000) 74%)}
+.beat:not(.first){background:linear-gradient(#0000 48%,var(--c) 78%);background:linear-gradient(#0000 48%,color-mix(in srgb,var(--c) 88%,#0000) 74%)}
 .beat>*{pointer-events:auto}
 .beat.on{opacity:1;visibility:visible}
 .beat:not(.first){justify-content:flex-end;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
@@ -57,7 +57,9 @@ h2{font-size:clamp(38px,10.5vw,64px)}
 .beat.nt{color:#fff}
 .first{padding-top:calc(66px + env(safe-area-inset-top))}
 .first h1{font-size:clamp(31px,8.7vw,60px);overflow-wrap:anywhere}
-.first h1{line-height:1.12}.first h1 span{display:block;font-size:var(--nz,1.5em);line-height:1.12;color:var(--red)}
+.first h1{line-height:1.12}.first h1 .nm{display:block;font-size:var(--nz,1.6em);line-height:1.16;padding:2px 0 7px;color:var(--red);text-shadow:0 2px 0 #8f2116,0 3px 0 #8f2116,0 4px 0 #8f2116}
+.first h1 .nm i{display:block;text-align:right;font-style:normal;white-space:nowrap}.first .go{margin-top:12px}
+.night h2 .nm{color:#ffd98a}.sh h2 .nm{color:var(--red)}
 .first p{margin:6px 0 12px;max-width:25em}
 .go{align-self:flex-start;display:flex;align-items:center;gap:12px}
 .go .btn{white-space:nowrap}.go small{flex:1;min-width:150px;font-size:14.5px;font-weight:600;line-height:1.5}
@@ -82,7 +84,8 @@ h2{font-size:clamp(38px,10.5vw,64px)}
 .pk{text-align:center;display:grid;gap:12px;justify-items:center}
 .pk p{min-height:1.75em;color:#d3d4f5}
 .pk .r{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.pk .ln{font-weight:600;text-decoration:underline;text-underline-offset:5px;padding:8px}
+.idea{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;max-width:430px;margin-top:10px;background:#ffd98a;color:var(--ink);border-radius:20px;padding:13px 18px;box-shadow:0 5px 0 #b98a35;text-align:start;transition:transform .15s}.idea:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a35}
+.idea b{font:400 clamp(23px,6.9vw,30px)/1.4 Rakkas,serif}.idea span{flex:none;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-weight:700;font-size:15.5px}
 
 /* video */
 .vsec{display:grid;gap:22px;justify-items:center;text-align:center;margin-top:70px}
@@ -160,7 +163,7 @@ details p{padding:0 0 18px;max-width:60ch}
 .ov iframe{flex:1;width:100%;max-width:520px;margin:0 auto;border:0;background:#fff;border-radius:18px 18px 0 0}
 .sh{position:fixed;inset:0;z-index:70;background:#07082ab8;display:none;align-items:flex-end;justify-content:center}
 .sh.on{display:flex}
-.sh>div{background:var(--paper);color:var(--ink);width:100%;max-width:520px;max-height:94dvh;overflow:auto;overscroll-behavior:contain;border-radius:28px 28px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));animation:ov .4s var(--e)}
+.sh>div{background:var(--paper);color:var(--ink);width:100%;max-width:520px;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;border-radius:28px 28px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));animation:ov .4s var(--e)}
 .sh .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.sh .x{background:#17173f14}
 .sh h2{font-size:33px;overflow-wrap:anywhere}
 .sh ol{list-style:none;counter-reset:s;display:grid;gap:16px;margin:12px 0 0}
@@ -193,25 +196,23 @@ details p{padding:0 0 18px;max-width:60ch}
 
 /* maker (team only) */
 .mk{display:none;padding:40px 20px;max-width:600px;margin:auto;background:var(--paper);min-height:100vh}
-.mk label{display:block;font-weight:600;font-size:15px}.mk input,.mk textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:2px solid #17173f3a;background:#fff;margin:6px 0 12px}.mk textarea{height:270px;font-size:15px}
-.row2,.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs{margin:6px 0 14px}.tabs button{border:2px solid #17173f3a;border-radius:99px;padding:5px 14px;font-size:14px;font-weight:600}.tabs button.on{background:var(--ink);color:#fff}
-.mk p{font-size:14px;margin-top:14px}
+.mk label{display:block;font-weight:600;font-size:15px}.mk input{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:2px solid #17173f3a;background:#fff;margin:6px 0 12px}
+.row2{display:flex;gap:10px}.row2 .btn{flex:1}.mk #mkN{font-size:21px;font-weight:600;padding:15px}.mk #mkL{margin-top:18px;font-size:14px;color:#17173fb0;background:#17173f0d;border-color:transparent;text-overflow:ellipsis}
 body.maker>:not(.mk):not(script){display:none!important}body.maker .mk{display:block}
 </style>
 </head>
 <body>
-<div class="top"><b>تيم الشركسي</b><button data-book>احجز بـ300 ج</button></div>
+<div class="top"><b>الشركسي</b><button data-book>احجز بـ300 ج</button></div>
 <main>
 <section id="day" aria-label="يوم في كافيهك بالمنيو الإلكتروني">
   <div class="pin">
     <div id="cv" aria-hidden="true"></div><div class="wait"></div>
     <div class="beat first on">
       <h1>منيو <span class="nm" id="cn">كافيهك</span> على موبايل كل زبون</h1>
-      <p>الزبون يصوّر الكود ويطلب من مكانه، وإنت تغيّر أسعارك من موبايلك.</p>
       <div class="go"><button class="btn red" data-to="styles">جرّبه بنفسك</button><small><span class="prc">900</span> ج مرة واحدة<br><span class="us"></span></small></div>
       <span class="dn">انزل وشوف يومك هيمشي إزاي</span>
     </div>
-    <div class="beat" style="--c:#ffe19a"><h2>قعد، وصوّر الكود</h2><p>بكاميرا موبايله. مش هينزّل برنامج ولا هيستنى حد يجيبله المنيو.</p></div>
+    <div class="beat" style="--c:#ffe19a"><h2>اقعد، وصوّر الكود</h2><p>بكاميرا موبايله. مش هينزّل برنامج ولا هيستنى حد يجيبله المنيو.</p></div>
     <div class="beat" style="--c:#ffd58a"><h2>المنيو يفتح نفسه</h2><p>صور وأسعار، عربي وإنجليزي. واللي عينه تشوفه، نفسه تطلبه.</p></div>
     <div class="beat" style="--c:#ffb587"><h2>الطلب وصلك</h2><p>على واتساب، برقم الترابيزة والحساب. أو يوريه للويتر جاهز على الشاشة.</p></div>
     <div class="beat" style="--c:#f79a78"><h2>السعر زاد؟ غيّره إنت</h2><p>جرّب دلوقتي، وبص على الموبايل:</p>
@@ -227,7 +228,7 @@ body.maker>:not(.mk):not(script){display:none!important}body.maker .mk{display:b
   <div class="wrap pk">
     <p id="pd"></p>
     <div class="r"><button class="btn red" id="tryB">جرّبه كأنك زبون</button><button class="btn line" id="admB">افتح لوحة صاحب المكان</button></div>
-    <a class="ln" id="ideaB" target="_blank" rel="noopener" href="#">في دماغك شكل تاني؟ ابعت صورته</a>
+    <a class="idea" id="ideaB" target="_blank" rel="noopener" href="#"><b>في دماغك شكل تاني؟</b><span>ابعت صورته</span></a>
   </div>
   <div class="wrap vsec">
     <div><h2 class="rv">كله في دقيقة</h2><p class="lead rv">فيديو بالصوت، من أول الكود لحد تغيير السعر.</p></div>
@@ -243,7 +244,6 @@ body.maker>:not(.mk):not(script){display:none!important}body.maker .mk{display:b
     <div class="tk"><b>الأكثر طلب</b><span>علامة تحطها إنت على الصنف اللي عايز تبيعه.</span></div>
     <div class="tk"><b>صنف جديد</b><span>تضيفه من موبايلك باسمه وسعره في ثواني.</span></div>
     <div class="tk"><b>الواي فاي</b><span>الباسورد جوه المنيو، ومحدش يسأل عليه تاني.</span></div>
-    <div class="tk"><b>جوجل</b><span>صفحة باسمك وعنوانك متسجلة عنده، وبنساعدك تحط المنيو على مكانك في الخريطة.</span></div>
     <div class="tk"><b>كروت الكود</b><span>ملف جاهز للطباعة، كل ترابيزة برقمها.</span></div>
   </div>
 </section>
@@ -276,7 +276,7 @@ body.maker>:not(.mk):not(script){display:none!important}body.maker .mk{display:b
       <ol><li><em id="d1"></em><span>تحوّل العربون، وتبعت صورة المنيو بتاعك واللوجو على واتساب.</span></li>
       <li><em id="d2"></em><span>المنيو يوصلك شغال بأصنافك. تجربه وتقولنا نعدّل إيه.</span></li>
       <li><em>يوم ما توافق</em><span>تدفع الباقي وتستلم اللينك واللوحة وملف الكود للطباعة.</span></li></ol>
-      <ul class="get" style="margin-bottom:0"><li>منيو بأصنافك وأسعارك</li><li>الشكل اللي اخترته، باسمك ولوجوك</li><li>لوحة تغيّر منها الأسعار بنفسك</li><li>كود جاهز للطباعة على كل ترابيزة</li><li>صفحة باسمك جاهزة لجوجل</li></ul>
+      <ul class="get" style="margin-bottom:0"><li>منيو بأصنافك وأسعارك</li><li>الشكل اللي اخترته، باسمك ولوجوك</li><li>لوحة تغيّر منها الأسعار بنفسك</li><li>كود جاهز للطباعة على كل ترابيزة</li></ul>
     </div>
   </div>
 </section>
@@ -286,8 +286,8 @@ body.maker>:not(.mk):not(script){display:none!important}body.maker .mk{display:b
   <details><summary>أضمن منين؟</summary><p>بتدفع 300 بس في الأول. وخلال 48 ساعة من ما حاجتك توصلنا بتشوف المنيو شغال بأصنافك، ولو معجبكش بترجعلك كاملة. ونفس الرقم اللي بتحوّل عليه هو اللي بتكلمنا عليه، فكلمنا الأول لو تحب.</p></details>
   <details><summary>أنا مليش في التكنولوجيا</summary><p>لو بتبعت رسالة واتساب، هتعرف تغيّر سعر. تفتح اللوحة، تكتب الرقم الجديد، وخلاص. ولو وقفت في حاجة كلمنا.</p></details>
   <details><summary>والزباين اللي مش هتعرف؟</summary><p>المنيو الورق يفضل موجود للي عايزه. والباقي بيفتح الكاميرا على الكود، والمنيو يفتح.</p></details>
-  <details><summary>فيه أي مصاريف بعد كده؟</summary><p>لا. <span class="prc">900</span> ج مرة واحدة، وتغيير الأسعار والاستضافة من غير فلوس.</p></details>
-  <details><summary>هظهر على جوجل؟</summary><p>بنجهّز صفحتك باسمك وعنوانك ونسجّلها عنده. الظهور بياخد من أيام لأسابيع، والترتيب جوجل اللي بيحدده.</p></details>
+  <details><summary>فيه أي مصاريف بعد كده؟</summary><p>لا. <span class="prc">900</span> ج مرة واحدة، وتغيير الأسعار والاستضافة من غير فلوس. الدومين الخاص بس اللي عليك، ولو إنت عايزه.</p></details>
+  <details><summary>طب لو عايز دومين باسمي؟</summary><p>زي <bdi dir="ltr">yourcafe.com</bdi>. بنساعدك تختاره وتحجزه، ونركّبه على المنيو بتاعك. تمن الدومين نفسه عليك، بتدفعه كل سنة للشركة اللي بتحجزه منها. ومن غيره المنيو شغال عادي على اللينك بتاعنا.</p></details>
   <details><summary>لو عايز شكل مش موجود؟</summary><p>ابعتلنا صورته، ونقولك هياخد وقت قد إيه قبل ما تدفع أي حاجة.</p></details>
 </div></section>
 
@@ -295,7 +295,7 @@ body.maker>:not(.mk):not(script){display:none!important}body.maker .mk{display:b
   <img id="fin" alt="" src="offer/day.webp" width="620" height="520" loading="lazy">
   <div class="wrap"><h2>اليافطة منوّرة. توكلنا على الله؟</h2>
   <div class="r"><button class="btn red" data-book>احجز بـ300 ج</button><button class="btn line" id="shr">ابعتها لشريكك</button></div>
-  <small>تيم الشركسي، 01039742521</small></div>
+  <small>الشركسي، 01039742521</small></div>
 </section>
 </main>
 
@@ -317,14 +317,10 @@ body.maker>:not(.mk):not(script){display:none!important}body.maker .mk{display:b
 
 <!-- Link maker for the team: ?make -->
 <div class="mk" id="mk">
-  <h2>جهّز لينك لكافيه</h2>
-  <label for="mkN">اسم الكافيه</label><input id="mkN" placeholder="مثلاً: قهوة العمدة">
-  <label for="mkP">اسم صاحب المكان (لو تعرفه)</label><input id="mkP" placeholder="اختياري">
-  <label>نوع الرسالة</label>
-  <div class="tabs" id="mkK"><button data-k="first" class="on">أول رسالة</button><button data-k="after">بعد مكالمة أو زيارة</button><button data-k="short">قصيرة</button></div>
-  <textarea id="mkT" aria-label="الرسالة"></textarea>
-  <div class="row2"><button class="btn red" id="mkC">انسخ الرسالة</button><a class="btn green" id="mkW" target="_blank">افتحها في واتساب</a><a class="btn line" id="mkO" target="_blank">شوف الصفحة</a></div>
-  <p>العرض بيبدأ من النهاردة ويخلص بعد 7 أيام. لازم تلتزم بيه فعلاً مع الكافيه ده.</p>
+  <h2>صفحة باسم الكافيه</h2>
+  <label for="mkN">اسم الكافيه</label><input id="mkN" placeholder="مثلاً: قهوة العمدة" autocomplete="off">
+  <div class="row2"><button class="btn red" id="mkC">انسخ الصفحة</button><a class="btn line" id="mkO" target="_blank" rel="noopener">افتحها</a></div>
+  <input id="mkL" readonly aria-label="اللينك" dir="ltr">
 </div>
 
 <script>
@@ -336,32 +332,26 @@ const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.get
 const waUrl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const weak=(navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* ---- maker: unchanged from the first page ---- */
+/* ---- link maker: a name in, a link out. The offer starts today unless the team page sent its own day (d) ---- */
 if(q.has('make')){
   B.classList.add('maker');
-  const n=$('#mkN'),p=$('#mkP'),t=$('#mkT'),o=$('#mkO');let kind='first';n.value=clean(q.get('c'));p.value=clean(q.get('p'));
-  const d0=/^\d{8}$/.test(q.get('d')||'')?q.get('d'):'';
-  const st=/^(omda|laban|lady|night|wave|sugar|nefer|swing|level|paper)$/.test(q.get('s')||'')?q.get('s'):'';
-  const build=()=>{
-    const name=clean(n.value),per=clean(p.value);
-    const link=BASE+'offer.html?'+(name?'c='+encodeURIComponent(name)+'&':'')+'d='+(d0||ymd(new Date()))+(st?'&s='+st:'');
-    const hi='السلام عليكم'+(per?' يا أستاذ '+per:'')+' 👋',who=name?forName(name):'ليك';
-    if(kind==='first')t.value=hi+'\nمعاك تيم الشركسي.\nبنعمل منيو إلكتروني للكافيهات، الزبون يفتحه من موبايله ويطلب، وإنت تغيّر أسعارك من موبايلك.\n\nجرّبه زي الزبون 👇\n'+BASE+(st?'cafe-'+st+'.html'+(name?'?c='+encodeURIComponent(name):''):'menu-c.html')+'\n\nوده عرض مخصوص '+who+' فيه الشكل والتكلفة 👇\n'+link;
-    else if(kind==='after')t.value=hi+'\nمعاك تيم الشركسي، اللي كلمناك من شوية 🙏\nدي صفحة مخصوص '+who+'، فيها فيديو دقيقة وتقدر تجرب المنيو بنفسك 👇\n'+link+'\n\nولو عجبك، ابعتلنا «عايز المنيو».';
-    else t.value=hi+' معاك تيم الشركسي.\nده اللي قلنالك عليه 👇\n'+link;
-    o.href=link;$('#mkW').href='https://wa.me/?text='+encodeURIComponent(t.value);
-  };
-  $$('#mkK button').forEach(b=>b.onclick=()=>{$$('#mkK button').forEach(x=>x.classList.toggle('on',x===b));kind=b.dataset.k;build()});
-  n.oninput=p.oninput=build;build();
-  t.oninput=()=>{$('#mkW').href='https://wa.me/?text='+encodeURIComponent(t.value)};
-  $('#mkC').onclick=async e=>{try{await navigator.clipboard.writeText(t.value)}catch(_){t.select();document.execCommand('copy')}e.target.textContent='اتنسخت ✓';setTimeout(()=>e.target.textContent='انسخ الرسالة',1500)};
+  const n=$('#mkN'),l=$('#mkL'),o=$('#mkO'),c=$('#mkC');n.value=clean(q.get('c'));
+  const d0=/^\d{8}$/.test(q.get('d')||'')?q.get('d'):'',st=/^[a-z]{2,9}$/.test(q.get('s')||'')?q.get('s'):'';
+  const build=()=>{const name=clean(n.value);l.value=BASE+'offer.html?'+(name?'c='+encodeURIComponent(name)+'&':'')+'d='+(d0||ymd(new Date()))+(st?'&s='+st:'');o.href=l.value;return name};
+  const need=e=>{if(build())return true;e.preventDefault();n.focus();n.placeholder='اكتب الاسم هنا الأول';return false};
+  n.oninput=build;build();if(!n.value)n.focus();o.onclick=need;
+  c.onclick=async e=>{if(!need(e))return;try{await navigator.clipboard.writeText(l.value)}catch(_){l.select();document.execCommand('copy')}c.textContent='اتنسخ ✓';setTimeout(()=>c.textContent='انسخ الصفحة',1500)};
   return;
 }
 
-
 /* ---- name and offer date (real: 7 days from the day the link was sent) ---- */
 let cafe=clean(q.get('c'));
-const setName=()=>{$$('.nm').forEach(e=>e.textContent=cafe||'كافيهك');const l=(cafe||'').length;$('#cn').style.setProperty('--nz',l>22?'1.05em':l>14?'1.25em':'1.6em');if(cafe)document.title='منيو '+cafe+' | تيم الشركسي'};setName();
+// The name fills the line whatever it is: short names grow, long ones split into two even lines.
+const mx=document.createElement('canvas').getContext('2d');
+function fitName(){const e=$('#cn'),n=cafe||'كافيهك',W=e.clientWidth,w=n.split(' '),wide=innerWidth>=900,low=innerHeight<=640,cap=wide?112:low?62:84;if(!W)return;mx.font='100px Rakkas,"Aref Ruqaa",serif';const m=t=>mx.measureText(t).width/100+.12;
+  let L=[n],z=Math.min(cap,W/m(n));if(w.length>1){let b=1e9,k=1;for(let i=1;i<w.length;i++){const x=Math.max(m(w.slice(0,i).join(' ')),m(w.slice(i).join(' ')));if(x<b){b=x;k=i}}const y=Math.min(cap*.62,W/b);if(y>z*1.12){z=y;L=[w.slice(0,k).join(' '),w.slice(k).join(' ')]}}
+  e.style.setProperty('--nz',z.toFixed(1)+'px');e.textContent='';L.forEach((t,i)=>{if(i)e.append(' ');const s=document.createElement('i');s.dir='auto';s.textContent=t;e.append(s)})}
+const setName=()=>{$$('.nm').forEach(e=>e.textContent=cafe||'كافيهك');fitName();document.fonts&&document.fonts.load&&document.fonts.load('40px Rakkas',cafe||'كافيهك').then(fitName,()=>{});addEventListener('resize',fitName);if(cafe)document.title='منيو '+cafe+' | الشركسي'};setName();
 let start;const d=q.get('d');
 if(d&&/^\d{8}$/.test(d))start=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8));
 else{const k='els_offer_'+(cafe||'x');let s=0;try{s=+localStorage.getItem(k);if(!s){s=Date.now();localStorage.setItem(k,s)}}catch(_){}start=new Date(s||Date.now());start.setHours(0,0,0,0)}
